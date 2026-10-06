@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --nav-h: 5rem;
+    color-scheme: light;
+  }
+
+  html {
+    @apply bg-cream text-forest antialiased;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Lenis recommended styles */
+  html.lenis,
+  html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+
+  body {
+    @apply font-sans text-[1.0625rem] leading-relaxed;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 { @apply font-serif font-medium text-forest; text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  ::selection { @apply bg-sage-200 text-forest; }
+
+  /* One consistent, highly visible focus ring for every interactive element */
+  :focus-visible {
+    outline: 2px solid theme("colors.terra.600");
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  input, textarea, select { @apply font-sans; }
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-sage-700;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-8 bg-gold-400;
+  }
+  /* Makes one link cover its whole positioned card while staying a single, labelled tab stop */
+  .stretched-link::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+  .lead { @apply text-lg leading-relaxed text-forest-600 md:text-xl; }
+
+  .field {
+    @apply w-full rounded-2xl border border-sand-300 bg-cream-50 px-4 py-3.5 text-base text-forest placeholder:text-forest-600/60
+      transition-colors duration-300 focus:border-sage-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-400/60;
+  }
+  .field[aria-invalid="true"] { @apply border-terra-500; }
+  .label { @apply mb-2 block text-sm font-medium text-forest; }
+  .field-error { @apply mt-1.5 text-sm text-terra-700; }
+}
+
+@layer utilities {
+  /* Gentle gradient movement: an oversized gradient layer drifts via transform only. */
+  .bg-gradient-move { position: relative; isolation: isolate; overflow: hidden; }
+  .bg-gradient-move::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    z-index: -1;
+    background:
+      radial-gradient(40% 35% at 30% 30%, rgba(168, 187, 160, 0.55), transparent 70%),
+      radial-gradient(35% 30% at 70% 40%, rgba(226, 178, 150, 0.45), transparent 70%),
+      radial-gradient(45% 40% at 50% 75%, rgba(220, 195, 138, 0.35), transparent 70%),
+      linear-gradient(160deg, #faf6ef 0%, #efe6d6 100%);
+    animation: gradientShift 22s ease-in-out infinite;
+    will-change: transform;
+  }
+  .bg-gradient-move-dark::before {
+    background:
+      radial-gradient(40% 35% at 30% 30%, rgba(111, 140, 106, 0.55), transparent 70%),
+      radial-gradient(35% 30% at 75% 35%, rgba(201, 164, 92, 0.28), transparent 70%),
+      radial-gradient(45% 40% at 45% 80%, rgba(154, 81, 54, 0.3), transparent 70%),
+      linear-gradient(160deg, #24402f 0%, #142720 100%);
+  }
+
+  .blob { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+  .blob-2 { border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; }
+
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* Larger reading scale for the seniors page */
+  .senior-scale { font-size: 1.1875rem; line-height: 1.7; }
+  @media (min-width: 768px) { .senior-scale { font-size: 1.25rem; } }
+}
+
+/* Grain overlay: a single fixed SVG noise layer, non-interactive */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Respect reduced motion globally: stop decorative keyframes and smooth scrolling */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .bg-gradient-move::before { animation: none; }
+}
