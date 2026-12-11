@@ -5,16 +5,32 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  Apple,
   ArrowRight,
+  BookOpen,
   CalendarDays,
   ChevronDown,
+  CircleHelp,
+  ClipboardList,
+  Droplets,
+  Flower2,
+  HandHeart,
   LayoutGrid,
   Menu,
+  MessageSquareQuote,
+  Mountain,
+  Salad,
   Sparkles,
+  Stethoscope,
+  Sunset,
+  Tag,
   UserRound,
+  Users,
+  Utensils,
+  Video,
 } from "lucide-react";
 import { AnimatePresence, motion, type Variants } from "motion/react";
-import { bookNowLink, classesMenuFeature, mainNav, type NavItem } from "@/data/navigation";
+import { bookNowLink, mainNav, type NavItem } from "@/data/navigation";
 import { useScrollDirection } from "@/hooks/useScrollDirection";
 import { cn, EASE } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
@@ -26,7 +42,30 @@ const childIcons: Record<string, typeof CalendarDays> = {
   "/classes#styles": LayoutGrid,
   "/private-sessions": UserRound,
   "/workshops": Sparkles,
+  "/online-studio": Video,
+  "/retreats": Mountain,
+  "/nutrition#programs": Apple,
+  "/nutrition#plan-finder": ClipboardList,
+  "/nutrition#daily-guide": Droplets,
+  "/nutrition#recipes": Utensils,
+  "/wellness-plans": Salad,
+  "/wellness": Flower2,
+  "/pricing": Tag,
+  "/about": HandHeart,
+  "/teachers": Users,
+  "/testimonials": MessageSquareQuote,
+  "/journal": BookOpen,
+  "/faq": CircleHelp,
+  "/services#specialized": Stethoscope,
+  "/wellness-plans#programs": CalendarDays,
+  "/wellness-plans#plans": Salad,
+  "/health-programs/healthy-ageing": Sunset,
+  "/services": LayoutGrid,
+  "/#meet-jayanti": HandHeart,
+  "/resources": BookOpen,
 };
+
+const basePath = (href: string) => href.split("#")[0];
 
 const panel: Variants = {
   hidden: { opacity: 0, y: 10, scale: 0.97, filter: "blur(4px)" },
@@ -99,7 +138,13 @@ export function Header() {
   const hidden = direction === "down" && scrolled && !open;
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
-  const activeHref = mainNav.find((l) => isActive(l.href))?.href ?? null;
+  const activeHref =
+    mainNav.find(
+      (l) =>
+        isActive(l.href) ||
+        (l.href !== "/" &&
+          l.children?.some((c) => basePath(c.href) !== "/" && isActive(basePath(c.href)))),
+    )?.href ?? null;
   const pillTarget = hovered ?? menuOpen ?? activeHref;
 
   const linkClasses = cn(
@@ -137,10 +182,12 @@ export function Header() {
 
   const renderDropdown = (link: NavItem) => {
     const expanded = menuOpen === link.href;
+    const panelId = `menu-${link.href.replace(/\W+/g, "") || "home"}`;
+    const feature = link.feature;
     return (
       <li
         key={link.href}
-        ref={menuRef}
+        ref={expanded ? menuRef : undefined}
         className="relative flex items-center"
         onMouseEnter={() => {
           openMenu(link.href);
@@ -152,7 +199,7 @@ export function Header() {
           {renderPill(link.href)}
           <Link
             href={link.href}
-            aria-current={isActive(link.href) ? "page" : undefined}
+            aria-current={activeHref === link.href ? "page" : undefined}
             className={cn(linkClasses, "pr-1")}
           >
             {link.label}
@@ -160,7 +207,7 @@ export function Header() {
           <button
             type="button"
             aria-expanded={expanded}
-            aria-controls="classes-menu"
+            aria-controls={panelId}
             onClick={() => (expanded ? setMenuOpen(null) : openMenu(link.href))}
             className={cn(
               "relative z-10 grid size-9 place-items-center rounded-full transition-colors",
@@ -181,11 +228,11 @@ export function Header() {
         <AnimatePresence>
           {expanded && link.children && (
             <motion.div
-              key="classes-menu-wrap"
+              key={`${panelId}-wrap`}
               className="absolute left-1/2 top-full z-20 flex w-0 justify-center"
             >
               <motion.div
-                id="classes-menu"
+                id={panelId}
                 className="relative shrink-0 pt-4"
                 variants={panel}
                 initial="hidden"
@@ -197,7 +244,12 @@ export function Header() {
                   aria-hidden
                   className="absolute left-1/2 top-2.5 size-3.5 -translate-x-1/2 rotate-45 rounded-[3px] bg-white"
                 />
-                <div className="relative grid w-[min(640px,90vw)] grid-cols-[1.15fr_1fr] gap-2 rounded-[var(--radius-card)] bg-white p-2.5 text-charcoal shadow-[0_30px_70px_-25px_rgb(46_46_46/0.45)]">
+                <div
+                  className={cn(
+                    "relative grid gap-2 rounded-[var(--radius-card)] bg-white p-2.5 text-charcoal shadow-[0_30px_70px_-25px_rgb(46_46_46/0.45)]",
+                    feature ? "w-[min(640px,90vw)] grid-cols-[1.15fr_1fr]" : "w-[min(340px,90vw)]",
+                  )}
+                >
                   <ul className="flex flex-col">
                     {link.children.map((child) => {
                       const Icon = childIcons[child.href] ?? Sparkles;
@@ -228,43 +280,43 @@ export function Header() {
                       );
                     })}
                   </ul>
-                  <motion.div variants={panelItem}>
-                    <Link
-                      href={classesMenuFeature.href}
-                      onClick={() => setMenuOpen(null)}
-                      className="group/feature relative flex h-full min-h-64 flex-col justify-end overflow-hidden rounded-[calc(var(--radius-card)-6px)] p-5 text-white"
-                    >
-                      <Image
-                        src={classesMenuFeature.image.src}
-                        alt=""
-                        fill
-                        sizes="300px"
-                        className="object-cover transition-transform duration-700 ease-[var(--ease-calm)] group-hover/feature:scale-105"
-                      />
-                      <span
-                        aria-hidden
-                        className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/40 to-transparent"
-                      />
-                      <span className="relative">
-                        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/85">
-                          {classesMenuFeature.eyebrow}
+                  {feature && (
+                    <motion.div variants={panelItem}>
+                      <Link
+                        href={feature.href}
+                        onClick={() => setMenuOpen(null)}
+                        className="group/feature relative flex h-full min-h-64 flex-col justify-end overflow-hidden rounded-[calc(var(--radius-card)-6px)] p-5 text-white"
+                      >
+                        <Image
+                          src={feature.image.src}
+                          alt=""
+                          fill
+                          sizes="300px"
+                          className="object-cover transition-transform duration-700 ease-[var(--ease-calm)] group-hover/feature:scale-105"
+                        />
+                        <span
+                          aria-hidden
+                          className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/40 to-transparent"
+                        />
+                        <span className="relative">
+                          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/85">
+                            {feature.eyebrow}
+                          </span>
+                          <span className="mt-1 block font-display text-2xl leading-tight">
+                            {feature.title}
+                          </span>
+                          <span className="mt-1 block text-sm text-white/85">{feature.text}</span>
+                          <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold">
+                            {feature.cta}
+                            <ArrowRight
+                              aria-hidden
+                              className="size-4 transition-transform duration-300 group-hover/feature:translate-x-1"
+                            />
+                          </span>
                         </span>
-                        <span className="mt-1 block font-display text-2xl leading-tight">
-                          {classesMenuFeature.title}
-                        </span>
-                        <span className="mt-1 block text-sm text-white/85">
-                          {classesMenuFeature.text}
-                        </span>
-                        <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold">
-                          {classesMenuFeature.cta}
-                          <ArrowRight
-                            aria-hidden
-                            className="size-4 transition-transform duration-300 group-hover/feature:translate-x-1"
-                          />
-                        </span>
-                      </span>
-                    </Link>
-                  </motion.div>
+                      </Link>
+                    </motion.div>
+                  )}
                 </div>
               </motion.div>
             </motion.div>

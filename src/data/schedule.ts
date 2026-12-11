@@ -10,7 +10,16 @@ export const days: { key: DayKey; label: string; short: string }[] = [
   { key: "sun", label: "Sunday", short: "Sun" },
 ];
 
-type Row = [time: string, classSlug: string, teacherSlug: string, level: Level, mode: Mode, spacesLeft: number, durationMinutes: number, title?: string];
+type Row = [
+  time: string,
+  classSlug: string,
+  teacherSlug: string,
+  level: Level,
+  mode: Mode,
+  spacesLeft: number,
+  durationMinutes: number,
+  title?: string,
+];
 
 /** All times are Nepal time (UTC+5:45). Edit a row to change the week. */
 const week: Record<DayKey, Row[]> = {
@@ -58,18 +67,20 @@ const week: Record<DayKey, Row[]> = {
 };
 
 export const schedule: ScheduleItem[] = days.flatMap(({ key }) =>
-  week[key].map(([time, classSlug, teacherSlug, level, mode, spacesLeft, durationMinutes, title], i) => ({
-    id: `${key}-${i + 1}`,
-    day: key,
-    time,
-    classSlug,
-    teacherSlug,
-    level,
-    mode,
-    spacesLeft,
-    durationMinutes,
-    title,
-  })),
+  week[key].map(
+    ([time, classSlug, teacherSlug, level, mode, spacesLeft, durationMinutes, title], i) => ({
+      id: `${key}-${i + 1}`,
+      day: key,
+      time,
+      classSlug,
+      teacherSlug,
+      level,
+      mode,
+      spacesLeft,
+      durationMinutes,
+      title,
+    }),
+  ),
 );
 
 const dayOrder = days.map((d) => d.key);

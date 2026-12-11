@@ -12,12 +12,29 @@ export const classes: YogaClass[] = [
     level: "All levels",
     durationMinutes: 60,
     intensity: 2,
-    whatToBring: ["A yoga mat (props provided in person)", "Comfortable clothes", "A blanket for the final rest", "Water"],
+    whatToBring: [
+      "A yoga mat (props provided in person)",
+      "Comfortable clothes",
+      "A blanket for the final rest",
+      "Water",
+    ],
     flow: [
-      { title: "Arrive and breathe", text: "A few minutes seated or lying down, noticing the breath and letting the day settle." },
-      { title: "Warm up gently", text: "Easy movements for the spine, hips and shoulders to wake the body up." },
-      { title: "Steady postures", text: "Standing, balancing and seated postures, each held for a few breaths with clear guidance." },
-      { title: "Long rest", text: "Savasana: ten quiet minutes lying still, covered with a blanket if you like." },
+      {
+        title: "Arrive and breathe",
+        text: "A few minutes seated or lying down, noticing the breath and letting the day settle.",
+      },
+      {
+        title: "Warm up gently",
+        text: "Easy movements for the spine, hips and shoulders to wake the body up.",
+      },
+      {
+        title: "Steady postures",
+        text: "Standing, balancing and seated postures, each held for a few breaths with clear guidance.",
+      },
+      {
+        title: "Long rest",
+        text: "Savasana: ten quiet minutes lying still, covered with a blanket if you like.",
+      },
     ],
     image: {
       src: unsplash("1575052814086-f385e2e2ad1b", 1200),
@@ -37,9 +54,18 @@ export const classes: YogaClass[] = [
     whatToBring: ["A yoga mat", "Water", "A small towel"],
     flow: [
       { title: "Centre", text: "A short moment to arrive and find the steady Ujjayi breath." },
-      { title: "Sun Salutations", text: "Rounds of breath-linked movement to build warmth through the whole body." },
-      { title: "Flowing sequence", text: "Standing flows, balances and a peak posture, always with options." },
-      { title: "Cool down and rest", text: "Floor stretches, a gentle twist and a calm final rest." },
+      {
+        title: "Sun Salutations",
+        text: "Rounds of breath-linked movement to build warmth through the whole body.",
+      },
+      {
+        title: "Flowing sequence",
+        text: "Standing flows, balances and a peak posture, always with options.",
+      },
+      {
+        title: "Cool down and rest",
+        text: "Floor stretches, a gentle twist and a calm final rest.",
+      },
     ],
     image: {
       src: unsplash("1599901860904-17e6ed7083a0", 1200),
@@ -59,8 +85,14 @@ export const classes: YogaClass[] = [
     whatToBring: ["A yoga mat", "Two cushions or blocks", "A blanket", "A warm layer"],
     flow: [
       { title: "Settle", text: "Lie down, find comfort and let the breath slow." },
-      { title: "First holds", text: "Gentle postures for the hips and spine, held for three minutes each." },
-      { title: "Deeper stillness", text: "Longer holds with props, quiet guidance and space to simply be." },
+      {
+        title: "First holds",
+        text: "Gentle postures for the hips and spine, held for three minutes each.",
+      },
+      {
+        title: "Deeper stillness",
+        text: "Longer holds with props, quiet guidance and space to simply be.",
+      },
       { title: "Rest", text: "A long savasana to let everything settle." },
     ],
     image: {
@@ -80,9 +112,18 @@ export const classes: YogaClass[] = [
     intensity: 1,
     whatToBring: ["A yoga mat", "A sturdy chair", "A cushion", "Water"],
     flow: [
-      { title: "Hello and questions", text: "Your teacher explains the class and invites any questions." },
-      { title: "Chair warm-up", text: "Simple seated movements for the neck, shoulders and spine." },
-      { title: "Basic postures", text: "Mountain, cat-cow, gentle lunges and child's pose, taught step by step." },
+      {
+        title: "Hello and questions",
+        text: "Your teacher explains the class and invites any questions.",
+      },
+      {
+        title: "Chair warm-up",
+        text: "Simple seated movements for the neck, shoulders and spine.",
+      },
+      {
+        title: "Basic postures",
+        text: "Mountain, cat-cow, gentle lunges and child's pose, taught step by step.",
+      },
       { title: "Breath and rest", text: "A slow breathing practice and a comfortable final rest." },
     ],
     image: {
@@ -100,12 +141,23 @@ export const classes: YogaClass[] = [
     level: "All trimesters",
     durationMinutes: 60,
     intensity: 1,
-    whatToBring: ["A yoga mat", "Two cushions or a bolster", "Water", "Approval from your midwife or doctor"],
+    whatToBring: [
+      "A yoga mat",
+      "Two cushions or a bolster",
+      "Water",
+      "Approval from your midwife or doctor",
+    ],
     healthNote: true,
     flow: [
-      { title: "Check in", text: "A short circle to share how you feel today and anything your teacher should know." },
+      {
+        title: "Check in",
+        text: "A short circle to share how you feel today and anything your teacher should know.",
+      },
       { title: "Breath", text: "Slow, comfortable breathing practices you can use at home." },
-      { title: "Gentle movement", text: "Supported standing and seated postures, adapted to each trimester." },
+      {
+        title: "Gentle movement",
+        text: "Supported standing and seated postures, adapted to each trimester.",
+      },
       { title: "Side-lying rest", text: "A long, cosy rest on your side with plenty of cushions." },
     ],
     image: {
@@ -125,7 +177,10 @@ export const classes: YogaClass[] = [
     intensity: 1,
     whatToBring: ["A cushion or chair", "A warm shawl"],
     flow: [
-      { title: "Find your seat", text: "Get comfortable on a cushion or chair, with tips for an easy posture." },
+      {
+        title: "Find your seat",
+        text: "Get comfortable on a cushion or chair, with tips for an easy posture.",
+      },
       { title: "Learn the technique", text: "A short, clear explanation of today's practice." },
       { title: "Guided practice", text: "Around twenty minutes of gentle guidance and silence." },
       { title: "Close and share", text: "A quiet close and a moment for questions." },
@@ -150,7 +205,10 @@ export const classes: YogaClass[] = [
     flow: [
       { title: "Notice the breath", text: "Sit comfortably and observe your natural breath." },
       { title: "Lengthen", text: "Simple counting to make the out-breath a little longer." },
-      { title: "Traditional technique", text: "Learn Nadi Shodhana or Ujjayi, practised in short rounds." },
+      {
+        title: "Traditional technique",
+        text: "Learn Nadi Shodhana or Ujjayi, practised in short rounds.",
+      },
       { title: "Stillness", text: "A few minutes of quiet sitting to feel the effects." },
     ],
     image: {
@@ -172,7 +230,10 @@ export const classes: YogaClass[] = [
     flow: [
       { title: "Get cosy", text: "Lie down with a pillow and blanket and settle in." },
       { title: "Sankalpa", text: "Set a short, heartfelt intention for your practice." },
-      { title: "Guided journey", text: "Attention moves through the body, breath and gentle images." },
+      {
+        title: "Guided journey",
+        text: "Attention moves through the body, breath and gentle images.",
+      },
       { title: "Return slowly", text: "A soft return to waking, with time to stretch and sit up." },
     ],
     image: {

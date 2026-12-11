@@ -64,16 +64,28 @@ export default function AboutPage() {
           <div className="grid items-center gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
             <Reveal className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-image)] bg-sage-100">
               <Parallax offset={30} className="absolute -inset-y-10 inset-x-0">
-                <Image src={founder.image.src} alt={founder.image.alt} fill sizes="(min-width: 768px) 440px, 92vw" className="object-cover" />
+                <Image
+                  src={founder.image.src}
+                  alt={founder.image.alt}
+                  fill
+                  sizes="(min-width: 768px) 440px, 92vw"
+                  className="object-cover"
+                />
               </Parallax>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="eyebrow">{copy.founder.eyebrow}</p>
-              <h2 id="founder-heading" className="mt-3 text-4xl md:text-5xl">{copy.founder.title}</h2>
+              <h2 id="founder-heading" className="mt-3 text-4xl md:text-5xl">
+                {copy.founder.title}
+              </h2>
               <div className="measure mt-6 space-y-4 text-lg text-charcoal/90">
-                {founder.approach.map((para, i) => <p key={i}>{para}</p>)}
+                {founder.approach.map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
               </div>
-              <p className="mt-6 font-display text-2xl italic">{founder.name}, {founder.role}</p>
+              <p className="mt-6 font-display text-2xl italic">
+                {founder.name}, {founder.role}
+              </p>
               <Button href={`/teachers/${founder.slug}`} variant="secondary" className="mt-6">
                 Read Anjali&rsquo;s profile
               </Button>

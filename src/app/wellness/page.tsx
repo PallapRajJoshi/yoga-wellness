@@ -19,7 +19,10 @@ export default function WellnessPage() {
   return (
     <>
       <JsonLd
-        data={[breadcrumbSchema(crumbs), ...wellnessServices.map((s) => serviceSchema(s, getTeacher(s.practitionerSlug)))]}
+        data={[
+          breadcrumbSchema(crumbs),
+          ...wellnessServices.map((s) => serviceSchema(s, getTeacher(s.practitionerSlug))),
+        ]}
       />
       <PageHero eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} crumbs={crumbs} />
       <Section tone="sand-50" labelledBy="services-heading">

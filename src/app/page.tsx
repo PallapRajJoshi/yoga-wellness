@@ -1,95 +1,97 @@
-import { homeCopy, site } from "@/data/site";
-import { testimonials } from "@/data/testimonials";
+import { jayantiHome } from "@/data/jayanti";
 import { pageMetadata } from "@/lib/seo";
 import { localBusinessSchema, organizationSchema } from "@/lib/schema";
+import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Marquee } from "@/components/motion/Marquee";
-import { Hero } from "@/components/home/Hero";
-import { ThreePaths } from "@/components/home/ThreePaths";
-import { WeeklySchedulePreview } from "@/components/home/WeeklySchedulePreview";
-import { ExploreByFocus } from "@/components/home/ExploreByFocus";
-import { RetreatHighlights } from "@/components/home/RetreatHighlights";
-import { StatsBand } from "@/components/home/StatsBand";
-import { TeacherStrip } from "@/components/home/TeacherStrip";
-import { TestimonialCarousel } from "@/components/home/TestimonialCarousel";
-import { FreePlanCTA } from "@/components/home/FreePlanCTA";
-import { JournalPreview } from "@/components/home/JournalPreview";
-import { CTABand } from "@/components/shared/CTABand";
 import { JsonLd } from "@/components/shared/JsonLd";
-import { Button } from "@/components/ui/Button";
-import { BenefitsGrid } from "@/components/shared/BenefitsGrid";
-import { WellnessHighlights } from "@/components/home/WellnessHighlights";
-import { WorkshopStrip } from "@/components/home/WorkshopStrip";
-import { MountainReveal } from "@/components/home/MountainReveal";
-import { SnapStory } from "@/components/home/SnapStory";
+import { ConsultationForm } from "@/components/health/ConsultationForm";
+import { ClientStories } from "@/components/jayanti/ClientStories";
+import { HealthyAgeing } from "@/components/jayanti/HealthyAgeing";
+import { JayantiHero } from "@/components/jayanti/JayantiHero";
+import { MeetJayanti } from "@/components/jayanti/MeetJayanti";
+import { ProgramPlans } from "@/components/jayanti/ProgramPlans";
+import { ResourceGrid } from "@/components/jayanti/ResourceGrid";
+import { ServiceCategories } from "@/components/jayanti/ServiceCategories";
 
 export const metadata = pageMetadata({
-  title: "Yoga Classes Online & in Nepal | YogaWellness",
-  description: site.description,
+  title: "Yoga, Nutrition & Wellness with Jayanti",
+  description:
+    "Personal yoga and nutrition guidance with Jayanti: yoga and meditation, diet plans, healthy ageing and specialized nutrition support. Book a free consultation.",
   path: "/",
 });
 
-const styles = ["Hatha", "Vinyasa", "Yin", "Prenatal", "Meditation", "Pranayama"];
-
+/**
+ * Home: the eight-section layout.
+ * 01 Hero · 02 Meet Jayanti · 03 Services · 04 Healthy ageing · 05 Client stories
+ * 06 Programs · 07 Free consultation · 08 Educational resources
+ */
 export default function HomePage() {
-  const { schedule, focus, testimonials: t, cta, benefits } = homeCopy;
+  const { services, programs, consultation, resources } = jayantiHome;
   return (
     <>
       <JsonLd data={[organizationSchema(), localBusinessSchema()]} />
-      <Hero />
-      <SnapStory />
-      <ThreePaths />
-      <Marquee items={styles} />
+      <JayantiHero />
+      <MeetJayanti />
 
-      <Section tone="white" labelledBy="benefits-heading">
-        <SectionHeading id="benefits-heading" eyebrow={benefits.eyebrow} title={benefits.title} />
-        <BenefitsGrid />
+      <Section id="services" tone="sand-50" labelledBy="services-heading" className="scroll-mt-20">
+        <SectionHeading id="services-heading" {...services} align="center" />
+        <ServiceCategories />
       </Section>
 
-      <Section tone="sand-50" labelledBy="schedule-heading">
+      <HealthyAgeing />
+      <ClientStories />
+
+      <Section id="programs" tone="sand" labelledBy="programs-heading" className="scroll-mt-20">
+        <SectionHeading
+          id="programs-heading"
+          eyebrow={programs.eyebrow}
+          title={programs.title}
+          text={programs.text}
+          align="center"
+        />
+        <ProgramPlans />
+      </Section>
+
+      <Section
+        id="consultation"
+        tone="sage"
+        labelledBy="consultation-heading"
+        className="scroll-mt-20"
+      >
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <SectionHeading
+            id="consultation-heading"
+            eyebrow={consultation.eyebrow}
+            title={consultation.title}
+            text={consultation.text}
+          />
+          <ConsultationForm />
+        </div>
+      </Section>
+
+      <Section
+        id="resources"
+        tone="sand-50"
+        labelledBy="resources-heading"
+        className="scroll-mt-20"
+      >
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
-            id="schedule-heading"
-            eyebrow={schedule.eyebrow}
-            title={schedule.title}
-            text={schedule.text}
+            id="resources-heading"
+            eyebrow={resources.eyebrow}
+            title={resources.title}
+            text={resources.text}
             className="mb-0"
           />
-          <Button href="/classes" variant="secondary" className="shrink-0">
-            Full schedule
+          <Button href="/resources" variant="secondary" className="shrink-0">
+            All resources
           </Button>
         </div>
         <div className="mt-10">
-          <WeeklySchedulePreview />
+          <ResourceGrid />
         </div>
       </Section>
-
-      <Section labelledBy="focus-heading">
-        <SectionHeading id="focus-heading" eyebrow={focus.eyebrow} title={focus.title} />
-        <ExploreByFocus />
-      </Section>
-
-      <WorkshopStrip />
-      <MountainReveal />
-      <RetreatHighlights />
-      <StatsBand />
-      <TeacherStrip />
-      <WellnessHighlights />
-
-      <Section tone="sage" labelledBy="testimonials-heading">
-        <SectionHeading
-          id="testimonials-heading"
-          eyebrow={t.eyebrow}
-          title={t.title}
-          align="center"
-        />
-        <TestimonialCarousel items={testimonials} />
-      </Section>
-
-      <FreePlanCTA />
-      <JournalPreview />
-      <CTABand title={cta.title} text={cta.text} primary={cta.primary} secondary={cta.secondary} />
     </>
   );
 }

@@ -40,25 +40,69 @@ export default function PrivateSessionsPage() {
               <article
                 className={cn(
                   "relative flex h-full flex-col rounded-[var(--radius-card)] p-7 transition-[transform,box-shadow] duration-500 ease-[var(--ease-calm)] hover:-translate-y-1",
-                  p.highlighted ? "bg-charcoal text-white" : "bg-white hover:shadow-[0_24px_48px_-28px_rgb(46_46_46/0.3)]",
+                  p.highlighted
+                    ? "bg-charcoal text-white"
+                    : "bg-white hover:shadow-[0_24px_48px_-28px_rgb(46_46_46/0.3)]",
                 )}
               >
-                {p.highlighted && <Badge tone="terracotta" className="absolute right-6 top-6">Most booked</Badge>}
+                {p.highlighted && (
+                  <Badge tone="terracotta" className="absolute right-6 top-6">
+                    Most booked
+                  </Badge>
+                )}
                 <h3 className="pr-24 text-3xl">{p.title}</h3>
-                <p className={cn("mt-2 text-base", p.highlighted ? "text-white/85" : "text-charcoal/80")}>{p.description}</p>
-                <p className="mt-6 flex items-baseline gap-2">
-                  <span className="font-display text-5xl">{p.price === null ? "On request" : formatPrice(p.price)}</span>
-                  {p.price !== null && <span className={cn("text-sm", p.highlighted ? "text-white/85" : "text-charcoal/75")}>{p.unit}</span>}
+                <p
+                  className={cn(
+                    "mt-2 text-base",
+                    p.highlighted ? "text-white/85" : "text-charcoal/80",
+                  )}
+                >
+                  {p.description}
                 </p>
-                {p.extra && <p className={cn("mt-1 text-sm", p.highlighted ? "text-white/85" : "text-charcoal/75")}>or {p.extra}</p>}
+                <p className="mt-6 flex items-baseline gap-2">
+                  <span className="font-display text-5xl">
+                    {p.price === null ? "On request" : formatPrice(p.price)}
+                  </span>
+                  {p.price !== null && (
+                    <span
+                      className={cn(
+                        "text-sm",
+                        p.highlighted ? "text-white/85" : "text-charcoal/75",
+                      )}
+                    >
+                      {p.unit}
+                    </span>
+                  )}
+                </p>
+                {p.extra && (
+                  <p
+                    className={cn(
+                      "mt-1 text-sm",
+                      p.highlighted ? "text-white/85" : "text-charcoal/75",
+                    )}
+                  >
+                    or {p.extra}
+                  </p>
+                )}
                 <ul className="mt-6 flex-1 space-y-3">
                   {p.features.map((f) => (
                     <li key={f} className="flex gap-3 text-base">
-                      <Check aria-hidden className={cn("mt-1 size-4 shrink-0", p.highlighted ? "text-sage" : "text-sage-deep")} /> {f}
+                      <Check
+                        aria-hidden
+                        className={cn(
+                          "mt-1 size-4 shrink-0",
+                          p.highlighted ? "text-sage" : "text-sage-deep",
+                        )}
+                      />{" "}
+                      {f}
                     </li>
                   ))}
                 </ul>
-                <Button href={`${callHref}&option=${p.id}`} variant={p.highlighted ? "primary" : "secondary"} className="mt-8 w-full">
+                <Button
+                  href={`${callHref}&option=${p.id}`}
+                  variant={p.highlighted ? "primary" : "secondary"}
+                  className="mt-8 w-full"
+                >
                   {p.cta}
                 </Button>
               </article>
@@ -69,7 +113,12 @@ export default function PrivateSessionsPage() {
 
       <Section labelledBy="how-heading">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-          <SectionHeading id="how-heading" eyebrow="How it works" title="Four simple steps" className="lg:sticky lg:top-28 lg:self-start" />
+          <SectionHeading
+            id="how-heading"
+            eyebrow="How it works"
+            title="Four simple steps"
+            className="lg:sticky lg:top-28 lg:self-start"
+          />
           <ProcessSteps steps={privateHowItWorks} />
         </div>
       </Section>
@@ -78,7 +127,11 @@ export default function PrivateSessionsPage() {
         <SectionHeading id="suits-heading" eyebrow="Who it suits" title="Made for real lives" />
         <Stagger as="ul" className="grid gap-6 md:grid-cols-3">
           {privateWhoItSuits.map((w) => (
-            <StaggerItem as="li" key={w.title} className="rounded-[var(--radius-card)] bg-white p-7">
+            <StaggerItem
+              as="li"
+              key={w.title}
+              className="rounded-[var(--radius-card)] bg-white p-7"
+            >
               <h3 className="text-3xl">{w.title}</h3>
               <p className="mt-2 text-base text-charcoal/85">{w.text}</p>
             </StaggerItem>

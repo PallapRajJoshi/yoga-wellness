@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
-import { aboutNav, bookNowLink, classesMenu, mainNav } from "@/data/navigation";
+import { bookNowLink, mainNav } from "@/data/navigation";
 import { site } from "@/data/site";
 import { EASE } from "@/lib/utils";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -119,9 +119,9 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                   >
                     {link.label}
                   </Link>
-                  {link.href === "/classes" && (
+                  {link.children && (
                     <ul className="mb-2 ml-1 flex flex-wrap gap-x-5 gap-y-0">
-                      {classesMenu.map((c) => (
+                      {link.children.map((c) => (
                         <li key={c.href}>
                           <Link
                             href={c.href}
@@ -137,29 +137,6 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                 </motion.li>
               ))}
             </motion.ul>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5, duration: 0.5 }}
-              className="mt-8 border-t border-charcoal/15 pt-6"
-            >
-              <h2 className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-sage-deep">
-                About
-              </h2>
-              <ul className="mt-2 grid grid-cols-2 gap-x-4">
-                {aboutNav.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      onClick={onClose}
-                      className="inline-flex min-h-11 items-center text-lg"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
           </nav>
           <div className="mt-10 flex flex-col gap-3">
             <Button href={bookNowLink.href} onClick={onClose}>

@@ -4,8 +4,10 @@ import type {
   Post,
   PricingPlan,
   PrivateSession,
+  Recipe,
   Retreat,
   Teacher,
+  WellnessPlan,
   WellnessService,
   Workshop,
   YogaClass,
@@ -209,7 +211,11 @@ export function workshopEventSchema(w: Workshop, teacher?: Teacher): Json {
       : {
           "@type": "Place",
           name: `${site.name} studio`,
-          address: { "@type": "PostalAddress", addressLocality: site.address.city, addressCountry: "NP" },
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: site.address.city,
+            addressCountry: "NP",
+          },
         },
     performer: teacher ? { "@type": "Person", name: teacher.name } : undefined,
     organizer: provider(),
@@ -237,5 +243,52 @@ export function courseSchema(c: YogaClass): Json {
       courseMode: ["online", "onsite"],
       courseWorkload: `PT${c.durationMinutes}M`,
     },
+  };
+}
+
+export function recipeSchema(r: Recipe): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Recipe",
+    name: r.title,
+    description: r.summary,
+    image: r.image.src,
+    url: absoluteUrl(`/nutrition/recipes/${r.slug}`),
+    author: { "@type": "Organization", name: site.name },
+    recipeCategory: r.category,
+    suitableForDiet:
+      r.diet === "Vegan"
+        ? "https://schema.org/VeganDiet"
+        : r.diet === "Vegetarian"
+          ? "https://schema.org/VegetarianDiet"
+          : undefined,
+    prepTime: `PT${r.prepMinutes}M`,
+    cookTime: `PT${r.cookMinutes}M`,
+    totalTime: `PT${r.prepMinutes + r.cookMinutes}M`,
+    recipeYield: `${r.serves} serving${r.serves > 1 ? "s" : ""}`,
+    recipeIngredient: r.ingredients,
+    recipeInstructions: r.steps.map((text) => ({ "@type": "HowToStep", text })),
+    nutrition: {
+      "@type": "NutritionInformation",
+      calories: `${r.nutrition.calories} calories`,
+      proteinContent: `${r.nutrition.protein} g`,
+      carbohydrateContent: `${r.nutrition.carbs} g`,
+      fatContent: `${r.nutrition.fat} g`,
+      fiberContent: `${r.nutrition.fibre} g`,
+    },
+  };
+}
+
+export function wellnessPlanSchema(p: WellnessPlan): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: p.title,
+    description: p.description,
+    serviceType: "Yoga and nutrition program",
+    image: p.image.src,
+    url: absoluteUrl(`/wellness-plans#${p.slug}`),
+    provider: provider(),
+    offers: { "@type": "Offer", price: p.price, priceCurrency: site.currency.code },
   };
 }

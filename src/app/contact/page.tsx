@@ -2,6 +2,8 @@ import { Clock, Mail, MapPin } from "lucide-react";
 import { contactPage as copy } from "@/data/pages";
 import { getRetreat } from "@/data/retreats";
 import { getWellnessService } from "@/data/wellness";
+import { getNutritionProgram } from "@/data/nutrition";
+import { getWellnessPlan } from "@/data/wellnessPlans";
 import { workshops } from "@/data/workshops";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
@@ -24,6 +26,9 @@ type Search = {
   service?: string;
   workshop?: string;
   option?: string;
+  program?: string;
+  plan?: string;
+  message?: string;
 };
 
 const topicMap: Record<string, string> = {
@@ -34,6 +39,8 @@ const topicMap: Record<string, string> = {
   wellness: "Wellness services",
   workshops: "Workshops",
   teaching: "Teaching with us",
+  nutrition: "Diet and nutrition",
+  plans: "Wellness plans",
 };
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<Search> }) {
@@ -52,6 +59,15 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   } else if (sp.workshop) {
     const w = workshops.find((x) => x.slug === sp.workshop);
     if (w) initialMessage = `I would like to book a place on the ${w.title} workshop (${w.date}).`;
+  } else if (sp.program) {
+    const prog = getNutritionProgram(sp.program);
+    if (prog) initialMessage = `I would like to know more about the ${prog.title} program.`;
+  } else if (sp.plan) {
+    const plan = getWellnessPlan(sp.plan);
+    if (plan) initialMessage = `I would like to start the ${plan.title} (${plan.duration}).`;
+  } else if (sp.message) {
+    // Prefilled by the nutrition plan finder. Plain text only, capped in length.
+    initialMessage = sp.message.slice(0, 800);
   } else if (sp.class) initialMessage = `I would like to book a class (reference ${sp.class}).`;
 
   const crumbs = [{ name: "Contact", path: "/contact" }];

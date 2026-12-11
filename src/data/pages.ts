@@ -111,7 +111,8 @@ export const aboutPage = {
   },
   eyebrow: "Our story",
   title: "Rooted in the Himalayas, open to everyone",
-  intro: "YogaWellness began with a grandmother, a terrace in the foothills and a slow morning breath.",
+  intro:
+    "YogaWellness began with a grandmother, a terrace in the foothills and a slow morning breath.",
   story: [
     {
       title: "Where it began",
@@ -197,6 +198,8 @@ export const contactPage = {
     "Retreats",
     "Private sessions",
     "Wellness services",
+    "Diet and nutrition",
+    "Wellness plans",
     "Workshops",
     "Teaching with us",
     "Something else",

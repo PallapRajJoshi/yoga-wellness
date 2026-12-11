@@ -14,14 +14,18 @@ export const teachers: Teacher[] = [
     filterStyles: ["Hatha", "Pranayama", "Meditation"],
     languages: ["English", "Hindi", "Nepali"],
     yearsTeaching: 12,
-    training: ["E-RYT 500 (sample)", "Pranayama and meditation study in the Himalayan tradition (sample)"],
+    training: [
+      "E-RYT 500 (sample)",
+      "Pranayama and meditation study in the Himalayan tradition (sample)",
+    ],
     bio: "Anjali grew up in the Himalayan foothills, where yoga was part of every morning. She founded YogaWellness to share it as a gentle daily ritual: simple breath, steady postures and quiet attention, for complete beginners and lifelong students alike.",
     approach: [
       "I grew up in a small hill town where my grandmother began every day on the terrace, breathing slowly as the light reached the mountains. I sat beside her long before I knew the word pranayama. For me, yoga has always been a ritual rather than a workout: something small and steady you return to each day.",
       "In my classes I keep things simple. We arrive with the breath, move with care and finish in stillness. I explain why we do each practice, offer options for every body and never ask anyone to push. I would rather you leave feeling quiet and a little more at home in yourself than tired or sore.",
       "I founded YogaWellness so that people anywhere in the world could feel the warmth of a Himalayan practice. Whether you join from your living room or from a lakeside lodge in Pokhara, you are very welcome.",
     ],
-    quote: "Yoga is not something you perform. It is something you return to, one breath at a time.",
+    quote:
+      "Yoga is not something you perform. It is something you return to, one breath at a time.",
     favouritePractice: {
       title: "Nadi Shodhana at sunrise",
       text: "Five quiet minutes of alternate nostril breathing before anyone else is awake. It is the first thing I teach new students.",

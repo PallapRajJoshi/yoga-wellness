@@ -39,15 +39,17 @@ export function Stagger({ children, className, as = "div" }: StaggerProps) {
 export function StaggerItem({
   children,
   className,
+  id,
   as = "div",
 }: {
   children: ReactNode;
   className?: string;
+  id?: string;
   as?: "div" | "li";
 }) {
   const Tag = motion[as];
   return (
-    <Tag data-reveal className={className} variants={item}>
+    <Tag data-reveal id={id} className={className} variants={item}>
       {children}
     </Tag>
   );

@@ -56,15 +56,7 @@ export interface ScheduleItem {
 }
 
 export type FocusIcon =
-  | "wind"
-  | "moon"
-  | "spine"
-  | "stretch"
-  | "dumbbell"
-  | "sprout"
-  | "baby"
-  | "waves"
-  | "sunrise";
+  "wind" | "moon" | "spine" | "stretch" | "dumbbell" | "sprout" | "baby" | "waves" | "sunrise";
 
 export interface FocusArea {
   slug: string;
@@ -77,14 +69,7 @@ export interface FocusArea {
 /* ---------- Teachers ---------- */
 
 export type TeacherStyle =
-  | "Hatha"
-  | "Vinyasa"
-  | "Yin"
-  | "Prenatal"
-  | "Meditation"
-  | "Pranayama"
-  | "Ayurveda"
-  | "Sound";
+  "Hatha" | "Vinyasa" | "Yin" | "Prenatal" | "Meditation" | "Pranayama" | "Ayurveda" | "Sound";
 
 export type TeacherHelperTag = "beginner" | "relax" | "energy";
 
@@ -297,4 +282,205 @@ export interface Benefit {
   title: string;
   text: string;
   icon: BenefitIcon;
+}
+
+/* ------------------------------------------------------------------
+   Diet & Nutrition
+   ------------------------------------------------------------------ */
+
+export type NutritionIcon = "scale" | "trending" | "sprout" | "pie" | "leaf" | "dumbbell" | "heart";
+
+export type FitnessGoal = "lose" | "gain" | "habits" | "balance" | "performance" | "wellbeing";
+
+export type DietPreference = "Vegetarian" | "Vegan" | "Non-vegetarian";
+
+export type ActivityLevel = "low" | "light" | "moderate" | "high";
+
+export interface NutritionProgram {
+  slug: string;
+  title: string;
+  summary: string;
+  /** Who it suits, one line. */
+  forWho: string;
+  includes: string[];
+  duration: string;
+  icon: NutritionIcon;
+  image: ImageAsset;
+  /** Goals that point the plan finder to this program. */
+  goals: FitnessGoal[];
+}
+
+export interface MealIdea {
+  name: string;
+  note: string;
+  tags: DietPreference[];
+}
+
+export interface DailyMeal {
+  id: "breakfast" | "lunch" | "dinner" | "snacks";
+  label: string;
+  intro: string;
+  image: ImageAsset;
+  ideas: MealIdea[];
+}
+
+export interface Nutrient {
+  name: string;
+  role: string;
+  sources: string;
+  tip: string;
+}
+
+export type RecipeCategory = "Breakfast" | "Lunch" | "Dinner" | "Snacks" | "Smoothies";
+
+export interface Recipe {
+  slug: string;
+  title: string;
+  category: RecipeCategory;
+  summary: string;
+  image: ImageAsset;
+  prepMinutes: number;
+  cookMinutes: number;
+  serves: number;
+  diet: DietPreference;
+  ingredients: string[];
+  steps: string[];
+  /** Approximate values per serving. */
+  nutrition: { calories: number; protein: number; carbs: number; fat: number; fibre: number };
+  tip?: string;
+}
+
+export interface WellnessPlan {
+  slug: string;
+  title: string;
+  tagline: string;
+  description: string;
+  benefits: string[];
+  duration: string;
+  sessions: string;
+  /** Yoga side and nutrition side of the plan. */
+  yoga: string[];
+  nutrition: string[];
+  price: number;
+  priceUnit: string;
+  image: ImageAsset;
+  featured?: boolean;
+}
+
+/* ------------------------------------------------------------------
+   Jayanti personal wellness platform
+   ------------------------------------------------------------------ */
+
+/** Text that is still waiting for real details from the site owner. */
+export interface EditableItem {
+  text: string;
+  /** true while this is a placeholder. Rendered with a "to be updated" style. */
+  placeholder?: boolean;
+}
+
+export interface Profile {
+  name: string;
+  role: string;
+  photo: ImageAsset;
+  intro: string;
+  story: EditableItem[];
+  qualifications: EditableItem[];
+  experience: EditableItem[];
+  philosophy: string;
+  approach: { title: string; text: string }[];
+}
+
+export type ServiceCategoryId = "yoga" | "nutrition" | "ageing" | "specialized";
+
+export interface ServiceCategory {
+  id: ServiceCategoryId;
+  eyebrow: string;
+  title: string;
+  text: string;
+  image: ImageAsset;
+  items: NavLink[];
+  cta: NavLink;
+}
+
+export type AssessmentFieldType = "text" | "number" | "select" | "chips" | "textarea" | "file";
+
+export interface AssessmentField {
+  name: string;
+  label: string;
+  type: AssessmentFieldType;
+  required?: boolean;
+  options?: string[];
+  unit?: string;
+  min?: number;
+  max?: number;
+  hint?: string;
+  placeholder?: string;
+}
+
+export interface AssessmentSection {
+  title: string;
+  fields: AssessmentField[];
+}
+
+export type HealthProgramGroup = "Diet & Nutrition" | "Specialized Wellness" | "Healthy Ageing";
+
+export interface HealthProgram {
+  slug: string;
+  title: string;
+  group: HealthProgramGroup;
+  summary: string;
+  intro: string;
+  image: ImageAsset;
+  /** What Jayanti looks at together with you. */
+  focus: string[];
+  /** true when the program relates to a medical condition: needs professional review. */
+  medical: boolean;
+  assessment: AssessmentSection[];
+}
+
+export interface StructuredProgram {
+  slug: string;
+  months: number;
+  title: string;
+  description: string;
+  bestFor: string;
+  includes: string[];
+  yoga: string;
+  nutrition: string;
+  consultations: string;
+  /** Leave undefined until real prices are provided. */
+  price?: string;
+  featured?: boolean;
+}
+
+export interface ClientStory {
+  name: string;
+  /** Short context, e.g. "6-month program". */
+  context: string;
+  quote: string;
+  /** Lifestyle changes the client describes in their own words. */
+  highlights?: string[];
+  photo?: ImageAsset;
+  beforeAfter?: { before: ImageAsset; after: ImageAsset };
+  videoUrl?: string;
+  /** Must be true: written consent to publish, kept on file. */
+  consentOnFile: true;
+}
+
+export interface Resource {
+  title: string;
+  text: string;
+  icon:
+    | "flower"
+    | "apple"
+    | "utensils"
+    | "thermometer"
+    | "activity"
+    | "scale"
+    | "sparkles"
+    | "sunset"
+    | "brain";
+  href?: string;
+  /** "soon" until real articles exist for this topic. */
+  status: "available" | "soon";
 }

@@ -5,7 +5,8 @@ export const glossary: GlossaryTerm[] = [
   {
     term: "Asana",
     pronunciation: "AH-sah-nah",
-    definition: "A yoga posture. The word originally meant a steady, comfortable seat for meditation.",
+    definition:
+      "A yoga posture. The word originally meant a steady, comfortable seat for meditation.",
   },
   {
     term: "Pranayama",
@@ -19,7 +20,7 @@ export const glossary: GlossaryTerm[] = [
   {
     term: "Namaste",
     pronunciation: "nah-mah-STAY",
-    definition: "A respectful greeting used in Nepal and India, meaning roughly \"I bow to you\".",
+    definition: 'A respectful greeting used in Nepal and India, meaning roughly "I bow to you".',
   },
   {
     term: "Om",
@@ -33,12 +34,14 @@ export const glossary: GlossaryTerm[] = [
   {
     term: "Ujjayi",
     pronunciation: "oo-JAI-ee",
-    definition: "A soft, steady breath through the nose with a gentle ocean-like sound in the throat.",
+    definition:
+      "A soft, steady breath through the nose with a gentle ocean-like sound in the throat.",
   },
   {
     term: "Nadi Shodhana",
     pronunciation: "NAH-dee SHOH-dah-nah",
-    definition: "Alternate nostril breathing: a slow, balancing practice that many people find calming.",
+    definition:
+      "Alternate nostril breathing: a slow, balancing practice that many people find calming.",
   },
   {
     term: "Vinyasa",
@@ -74,7 +77,8 @@ export const glossary: GlossaryTerm[] = [
   {
     term: "Dinacharya",
     pronunciation: "dee-nah-CHAR-yah",
-    definition: "An Ayurvedic daily routine: simple habits for waking, eating and resting at steady times.",
+    definition:
+      "An Ayurvedic daily routine: simple habits for waking, eating and resting at steady times.",
   },
   {
     term: "Sattvic",
@@ -89,7 +93,8 @@ export const glossary: GlossaryTerm[] = [
   {
     term: "Yoga Nidra",
     pronunciation: "YOH-gah NID-rah",
-    definition: "\"Yogic sleep\": a guided relaxation practised lying down, while staying gently aware.",
+    definition:
+      '"Yogic sleep": a guided relaxation practised lying down, while staying gently aware.',
   },
   {
     term: "Sankalpa",

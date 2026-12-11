@@ -52,34 +52,52 @@ export default async function WellnessServicePage({ params }: Params) {
 
   return (
     <>
-      <JsonLd data={[serviceSchema(s, practitioner), faqSchema(s.faqs), breadcrumbSchema(crumbs)]} />
-      <PageHero eyebrow="Wellness" title={s.title} intro={s.summary} image={s.image} crumbs={crumbs} />
+      <JsonLd
+        data={[serviceSchema(s, practitioner), faqSchema(s.faqs), breadcrumbSchema(crumbs)]}
+      />
+      <PageHero
+        eyebrow="Wellness"
+        title={s.title}
+        intro={s.summary}
+        image={s.image}
+        crumbs={crumbs}
+      />
 
       <Section tone="sand-50" labelledBy="what-heading">
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
           <div className="flex min-w-0 flex-col gap-16">
             <Reveal>
-              <h2 id="what-heading" className="text-4xl md:text-5xl">What it is</h2>
+              <h2 id="what-heading" className="text-4xl md:text-5xl">
+                What it is
+              </h2>
               <p className="measure mt-6 text-lg text-charcoal/90">{s.whatItIs}</p>
             </Reveal>
 
             <section aria-labelledby="steps-heading">
-              <h2 id="steps-heading" className="mb-8 text-4xl md:text-5xl">What a session looks like</h2>
+              <h2 id="steps-heading" className="mb-8 text-4xl md:text-5xl">
+                What a session looks like
+              </h2>
               <ProcessSteps steps={s.steps} />
             </section>
 
             <Reveal as="section">
-              <h2 id="suits-heading" className="text-4xl md:text-5xl">May suit you if</h2>
+              <h2 id="suits-heading" className="text-4xl md:text-5xl">
+                May suit you if
+              </h2>
               <ul className="mt-6 space-y-3" aria-labelledby="suits-heading">
                 {s.maySuitYouIf.map((m) => (
-                  <li key={m} className="flex gap-3 text-lg"><Check aria-hidden className="mt-1.5 size-5 shrink-0 text-sage-deep" /> {m}</li>
+                  <li key={m} className="flex gap-3 text-lg">
+                    <Check aria-hidden className="mt-1.5 size-5 shrink-0 text-sage-deep" /> {m}
+                  </li>
                 ))}
               </ul>
             </Reveal>
 
             {practitioner && (
               <section aria-labelledby="practitioner-heading">
-                <h2 id="practitioner-heading" className="mb-6 text-4xl md:text-5xl">Your practitioner</h2>
+                <h2 id="practitioner-heading" className="mb-6 text-4xl md:text-5xl">
+                  Your practitioner
+                </h2>
                 <div className="grid items-start gap-6 sm:grid-cols-[240px_1fr]">
                   <TeacherCard teacher={practitioner} />
                   <div>
@@ -93,7 +111,9 @@ export default async function WellnessServicePage({ params }: Params) {
             )}
 
             <section aria-labelledby="faq-heading">
-              <h2 id="faq-heading" className="mb-6 text-4xl md:text-5xl">Questions</h2>
+              <h2 id="faq-heading" className="mb-6 text-4xl md:text-5xl">
+                Questions
+              </h2>
               <Accordion items={s.faqs} />
             </section>
             <HealthNote />
@@ -102,13 +122,21 @@ export default async function WellnessServicePage({ params }: Params) {
           <aside aria-label="Price and booking" className="lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-[var(--radius-card)] bg-white p-7 shadow-[0_24px_48px_-32px_rgb(46_46_46/0.3)]">
               <p className="eyebrow">Price</p>
-              <p className="mt-2 font-display text-6xl text-terracotta-deep">{formatPrice(s.price)}</p>
+              <p className="mt-2 font-display text-6xl text-terracotta-deep">
+                {formatPrice(s.price)}
+              </p>
               <p className="text-base text-charcoal/75">{s.priceUnit}</p>
               <ul className="mt-6 space-y-2 border-t border-charcoal/10 pt-5 text-base">
-                <li className="flex items-center gap-3"><Clock aria-hidden className="size-4 text-sage-deep" /> {s.duration}</li>
-                <li className="flex items-center gap-3"><MapPin aria-hidden className="size-4 text-sage-deep" /> {s.mode}</li>
+                <li className="flex items-center gap-3">
+                  <Clock aria-hidden className="size-4 text-sage-deep" /> {s.duration}
+                </li>
+                <li className="flex items-center gap-3">
+                  <MapPin aria-hidden className="size-4 text-sage-deep" /> {s.mode}
+                </li>
               </ul>
-              <Button href={bookHref} className="mt-7 w-full">Book a session</Button>
+              <Button href={bookHref} className="mt-7 w-full">
+                Book a session
+              </Button>
               <Button
                 href={whatsappLink(`Namaste! I would like to ask about the ${s.title}.`)}
                 variant="whatsapp"
@@ -117,7 +145,9 @@ export default async function WellnessServicePage({ params }: Params) {
                 Ask on WhatsApp
               </Button>
               {practitioner && (
-                <p className="mt-4 text-center text-sm text-charcoal/75">With {firstName(practitioner)}, a real person who replies.</p>
+                <p className="mt-4 text-center text-sm text-charcoal/75">
+                  With {firstName(practitioner)}, a real person who replies.
+                </p>
               )}
             </div>
           </aside>
@@ -127,7 +157,11 @@ export default async function WellnessServicePage({ params }: Params) {
       <Section labelledBy="more-heading">
         <SectionHeading id="more-heading" eyebrow="Explore" title="More wellness sessions" />
         <ul className="grid gap-6 md:grid-cols-3">
-          {others.map((o) => <li key={o.slug}><ServiceCard service={o} /></li>)}
+          {others.map((o) => (
+            <li key={o.slug}>
+              <ServiceCard service={o} />
+            </li>
+          ))}
         </ul>
       </Section>
 

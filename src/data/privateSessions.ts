@@ -8,7 +8,12 @@ export const privateSessions: PrivateSession[] = [
     price: 55,
     unit: "per 60 min",
     extra: "5-pack $250",
-    features: ["Any style, any level", "Times to suit your time zone", "Personal practice plan", "Follow-up notes by email"],
+    features: [
+      "Any style, any level",
+      "Times to suit your time zone",
+      "Personal practice plan",
+      "Follow-up notes by email",
+    ],
     cta: "Book a free call",
     highlighted: true,
   },
@@ -18,7 +23,12 @@ export const privateSessions: PrivateSession[] = [
     description: "Practise privately in our lakeside studio, with props and a cup of tea.",
     price: 65,
     unit: "per 60 min",
-    features: ["Our Pokhara studio or your hotel nearby", "All props provided", "Hands-on guidance if you wish", "Personal practice plan"],
+    features: [
+      "Our Pokhara studio or your hotel nearby",
+      "All props provided",
+      "Hands-on guidance if you wish",
+      "Personal practice plan",
+    ],
     cta: "Book a free call",
   },
   {
@@ -27,7 +37,12 @@ export const privateSessions: PrivateSession[] = [
     description: "Share a private class with a partner, friend or family member.",
     price: 80,
     unit: "per 60 min, for two",
-    features: ["Online or in person", "Partner and solo postures", "Great for travel companions", "Personal practice plan"],
+    features: [
+      "Online or in person",
+      "Partner and solo postures",
+      "Great for travel companions",
+      "Personal practice plan",
+    ],
     cta: "Book a free call",
   },
   {
@@ -36,20 +51,43 @@ export const privateSessions: PrivateSession[] = [
     description: "Regular yoga, breathwork or meditation for your team, online or on site.",
     price: null,
     unit: "on request",
-    features: ["Chair yoga for desk teams", "Breathwork and short meditations", "Weekly series or one-off sessions", "Any time zone"],
+    features: [
+      "Chair yoga for desk teams",
+      "Breathwork and short meditations",
+      "Weekly series or one-off sessions",
+      "Any time zone",
+    ],
     cta: "Ask for a quote",
   },
 ];
 
 export const privateHowItWorks: Step[] = [
   { title: "Book a free call", text: "A relaxed 15-minute chat to get to know each other." },
-  { title: "Set your goals", text: "Talk about your experience, routine, any injuries and what you would like from practice." },
-  { title: "Personalised plan", text: "Your teacher designs a plan and suggests the right number of sessions." },
-  { title: "Your sessions", text: "Practise at times that suit you, with notes after each session." },
+  {
+    title: "Set your goals",
+    text: "Talk about your experience, routine, any injuries and what you would like from practice.",
+  },
+  {
+    title: "Personalised plan",
+    text: "Your teacher designs a plan and suggests the right number of sessions.",
+  },
+  {
+    title: "Your sessions",
+    text: "Practise at times that suit you, with notes after each session.",
+  },
 ];
 
 export const privateWhoItSuits = [
-  { title: "Beginners wanting confidence", text: "Learn the basics properly before joining group classes." },
-  { title: "Returning after a break", text: "Ease back in gently, at your own pace and with personal attention." },
-  { title: "Needing schedule flexibility", text: "Practise at times that suit your work, family and time zone." },
+  {
+    title: "Beginners wanting confidence",
+    text: "Learn the basics properly before joining group classes.",
+  },
+  {
+    title: "Returning after a break",
+    text: "Ease back in gently, at your own pace and with personal attention.",
+  },
+  {
+    title: "Needing schedule flexibility",
+    text: "Practise at times that suit your work, family and time zone.",
+  },
 ];

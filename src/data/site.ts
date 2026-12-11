@@ -119,6 +119,50 @@ export const homeCopy = {
     title: "Care for the whole of you",
     text: "Ayurveda, sound and breath, offered gently by experienced practitioners. Online or in Pokhara.",
   },
+  twoPaths: {
+    eyebrow: "More than yoga",
+    title: "Care for body and mind, on the mat and at the table",
+    text: "YogaWellness brings together Himalayan yoga and simple, nourishing food, so the good work you do in class carries into every meal.",
+    paths: [
+      {
+        eyebrow: "Yoga & Mindfulness",
+        title: "Move, breathe, rest",
+        text: "Explore live yoga sessions, meditation, flexibility, breathing exercises and stress management.",
+        points: [
+          "Live classes daily",
+          "Meditation and breath",
+          "Flexibility and mobility",
+          "Stress management",
+        ],
+        cta: { label: "Explore yoga programs", href: "/classes" },
+        image: {
+          src: unsplash("1588286840104-8957b019727f", 1400),
+          alt: "A student resting in a supported forward fold with props",
+        },
+      },
+      {
+        eyebrow: "Diet & Nutrition",
+        title: "Eat well, feel steady",
+        text: "Explore healthy meal plans, nutrition guidance, recipes and balanced eating habits.",
+        points: [
+          "Nutrition programs",
+          "Personal plan finder",
+          "Daily eating guide",
+          "Healthy recipes",
+        ],
+        cta: { label: "Explore nutrition", href: "/nutrition" },
+        image: {
+          src: unsplash("1546069901-ba9599a7e63c", 1400),
+          alt: "A colourful bowl of grains, tofu, egg and fresh vegetables",
+        },
+      },
+    ],
+    combined: {
+      text: "Want both in one simple routine?",
+      label: "See our combined Wellness Plans",
+      href: "/wellness-plans",
+    },
+  },
   snap: [
     {
       id: "breathe",

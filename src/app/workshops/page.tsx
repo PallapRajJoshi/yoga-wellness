@@ -19,10 +19,17 @@ export default function WorkshopsPage() {
   const list = upcomingWorkshops();
   return (
     <>
-      <JsonLd data={[breadcrumbSchema(crumbs), ...list.map((w) => workshopEventSchema(w, getTeacher(w.teacherSlug)))]} />
+      <JsonLd
+        data={[
+          breadcrumbSchema(crumbs),
+          ...list.map((w) => workshopEventSchema(w, getTeacher(w.teacherSlug))),
+        ]}
+      />
       <PageHero eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} crumbs={crumbs} />
       <Section tone="sand-50" labelledBy="list-heading">
-        <h2 id="list-heading" className="sr-only">Upcoming workshops</h2>
+        <h2 id="list-heading" className="sr-only">
+          Upcoming workshops
+        </h2>
         <WorkshopList workshops={list} />
       </Section>
       <CTABand

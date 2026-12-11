@@ -119,7 +119,8 @@ export const faqGroups: FAQGroup[] = [
       },
       {
         question: "Are prices in USD?",
-        answer: "Yes, all prices are shown in US dollars. Your bank converts the amount if you pay in another currency.",
+        answer:
+          "Yes, all prices are shown in US dollars. Your bank converts the amount if you pay in another currency.",
       },
       {
         question: "Can I pay in instalments for retreats?",
@@ -144,7 +145,8 @@ export const faqGroups: FAQGroup[] = [
       },
       {
         question: "Can I pause my membership?",
-        answer: "Yes, for up to two months a year, for travel, illness or simply life. Just send us a message.",
+        answer:
+          "Yes, for up to two months a year, for travel, illness or simply life. Just send us a message.",
       },
       {
         question: "Can I practise if I am pregnant or injured?",
@@ -164,6 +166,7 @@ export const onlineStudioFaqs: FAQ[] = [
   faqGroups[1].items[3],
   {
     question: "Can I cancel my membership?",
-    answer: "Yes, any time from your account, with no fees. You keep access until the end of your billing period.",
+    answer:
+      "Yes, any time from your account, with no fees. You keep access until the end of your billing period.",
   },
 ];

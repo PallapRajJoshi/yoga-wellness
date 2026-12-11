@@ -17,8 +17,13 @@ export default function TeachersPage() {
     <>
       <JsonLd data={[breadcrumbSchema(crumbs), ...teachers.map(personSchema)]} />
       <PageHero eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} crumbs={crumbs}>
-        <Parallax offset={20} className="mt-10 text-sage" >
-          <svg aria-hidden viewBox="0 0 1200 80" preserveAspectRatio="none" className="h-14 w-full md:h-20">
+        <Parallax offset={20} className="mt-10 text-sage">
+          <svg
+            aria-hidden
+            viewBox="0 0 1200 80"
+            preserveAspectRatio="none"
+            className="h-14 w-full md:h-20"
+          >
             <path
               d="M0 70 L110 48 L180 58 L290 22 L370 44 L460 14 L550 40 L630 30 L750 6 L840 36 L920 28 L1020 50 L1110 24 L1200 46"
               fill="none"

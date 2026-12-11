@@ -75,9 +75,46 @@ New class styles, teachers, wellness services, retreats and posts get their own 
 | `/online-studio` | Online membership |
 | `/retreats`, `/retreats/[slug]` | Retreats in Nepal |
 | `/wellness`, `/wellness/[slug]` | Wellness services (6) |
+| `/nutrition` | Diet & Nutrition: 7 programs, plan finder, daily guide, nutrients, recipes |
+| `/nutrition/recipes/[slug]` | Recipe pages (12) with ingredients, method and nutrition |
+| `/wellness-plans` | Combined Yoga + Nutrition plans (5) |
 | `/teachers`, `/teachers/[slug]` | Teachers list with filters and helper; full profiles (8) |
 | `/journal`, `/journal/[slug]` | 12 posts, topic hubs, glossary, reading progress and live table of contents |
 | `/about`, `/testimonials`, `/faq`, `/pricing`, `/contact`, `/free-7-day-plan` | Supporting pages |
+
+## Jayanti platform (home page, services, assessments)
+
+| Route | What it is |
+| --- | --- |
+| `/` | Eight-section home: hero, Meet Jayanti, services, healthy ageing, client stories, programs, consultation, resources |
+| `/services` | Four service categories and every individual program |
+| `/health-programs/[slug]` | 10 program pages, each with its own assessment form |
+| `/consultation` | Free consultation booking (sent through WhatsApp) |
+| `/resources` | Educational topics |
+| `/api/assessment` | Receives assessments and checks them again on the server |
+
+Content files:
+- `src/data/jayanti.ts`: profile and home copy. Items with `placeholder: true` show as "To be updated" until replaced. Never add credentials Jayanti does not hold.
+- `src/data/services.ts`, `src/data/healthPrograms.ts` (programs and assessment questions), `src/data/structuredPrograms.ts` (1/2/4/6-month programs; add `price` only when confirmed; check the session counts), `src/data/resources.ts`.
+- `src/data/clientStories.ts`: empty on purpose. Add real stories only, with written consent on file.
+
+### Assessment storage (required before assessments go live)
+
+Nothing is stored yet. `/api/assessment` validates every submission (allowed fields only, number ranges, PDF/JPG/PNG checked by file contents, up to 3 files and 4 MB in total), then calls `storeAssessment()` in `src/lib/assessmentStorage.ts`. Until `ASSESSMENT_WEBHOOK_URL` (https) and `ASSESSMENT_WEBHOOK_SECRET` are set in Vercel, it refuses submissions and the form points visitors to a consultation or WhatsApp instead.
+
+Connect it only to a private, access-controlled service that encrypts data at rest and limits access to authorised staff. Never use a public bucket, a shared spreadsheet or an ordinary inbox. Check your local health-data rules too.
+
+### Forms that do not send yet
+
+The general contact form at `/contact` (and the nutrition plan finder's "send my answers") only shows a thank-you message; it is not connected to email or storage. The consultation form works today because it hands off to WhatsApp.
+
+## Diet & Nutrition content
+
+- Programs, daily guide, nutrients and plan-finder options: `src/data/nutrition.ts`
+- Recipes: `src/data/recipes.ts` (nutrition values are approximate, per serving)
+- Combined plans: `src/data/wellnessPlans.ts` (SAMPLE prices)
+- The plan finder runs in the browser only. It suggests an existing program and never shows calorie targets or medical advice. Visitors can send their answers to the team through the contact form.
+- Have a registered dietitian or qualified nutritionist review this content before launch.
 
 ## Before launch: replace the sample content
 

@@ -102,11 +102,13 @@ export const pricingFaqs: FAQ[] = [
   },
   {
     question: "Can I pause my membership?",
-    answer: "Yes, you can pause for up to two months a year, for travel, illness or simply life. Just send us a message.",
+    answer:
+      "Yes, you can pause for up to two months a year, for travel, illness or simply life. Just send us a message.",
   },
   {
     question: "Which payment methods do you accept?",
-    answer: "Major cards and PayPal online, and cash or card at our Pokhara studio. All prices are in US dollars.",
+    answer:
+      "Major cards and PayPal online, and cash or card at our Pokhara studio. All prices are in US dollars.",
   },
   {
     question: "Do class packs expire?",

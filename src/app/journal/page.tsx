@@ -28,7 +28,11 @@ export default function JournalPage() {
         <Glossary />
       </Section>
       <Section labelledBy="authors-heading">
-        <SectionHeading id="authors-heading" eyebrow="Our writers" title="Written by our teachers" />
+        <SectionHeading
+          id="authors-heading"
+          eyebrow="Our writers"
+          title="Written by our teachers"
+        />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {authors.map((t) => (
             <li key={t.slug}>

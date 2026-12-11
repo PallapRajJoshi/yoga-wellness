@@ -160,7 +160,9 @@ export default async function RetreatPage({ params }: Params) {
               <ul className="mt-3 flex flex-wrap gap-2">
                 {r.goodFor.map((g) => (
                   <li key={g}>
-                    <Badge tone="sage" className="px-4 py-1.5 text-base">{g}</Badge>
+                    <Badge tone="sage" className="px-4 py-1.5 text-base">
+                      {g}
+                    </Badge>
                   </li>
                 ))}
               </ul>

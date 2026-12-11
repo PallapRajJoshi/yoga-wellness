@@ -51,7 +51,11 @@ export default function OnlineStudioPage() {
       </Section>
 
       <Section tone="white" labelledBy="benefits-heading">
-        <SectionHeading id="benefits-heading" eyebrow="Why people practise with us" title="Simple practice, real roots" />
+        <SectionHeading
+          id="benefits-heading"
+          eyebrow="Why people practise with us"
+          title="Simple practice, real roots"
+        />
         <BenefitsGrid />
       </Section>
 
