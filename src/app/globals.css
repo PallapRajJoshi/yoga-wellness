@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --color-sand: #efe6d8;
+  --color-sand-50: #f8f4ee;
+  --color-white: #ffffff;
+  --color-charcoal: #2e2e2e;
+  --color-sage: #8fa98a;
+  --color-sage-100: #e6ede4;
+  --color-sage-deep: #4f6b4b;
+  --color-terracotta: #c47a5a;
+  --color-terracotta-deep: #9a5236;
+  --color-whatsapp: #1f7a45;
+  --color-whatsapp-deep: #17633a;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+
+  --radius-card: 24px;
+  --radius-image: 28px;
+
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 48s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-sand);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-terracotta-deep);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-sage-100);
+    color: var(--color-charcoal);
+  }
+}
+
+/* ---------- Utilities ---------- */
+@utility measure {
+  max-width: 68ch;
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+/* Subtle paper grain on sand surfaces */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Readable long-form article text */
+.prose-calm h2 {
+  font-size: 2rem;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  scroll-margin-top: 7rem;
+}
+.prose-calm p {
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* ---------- Hero word reveal (CSS only, works before hydration) ---------- */
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.hero-word {
+  animation: word-in 1.1s var(--ease-calm) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word {
+    animation: none;
+  }
+}
+
+/* Gentle full-screen snapping, only while the Home snap story is on the page */
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-snap-story]) {
+    scroll-snap-type: y proximity;
+  }
+}
+
+/* ------------------------------------------------------------------
+   CSS scroll-driven animations (animation-timeline). Runs off the main
+   thread; browsers without support simply show everything static.
+   ------------------------------------------------------------------ */
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Reading progress bar along the top of every page */
+    .scroll-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 60;
+      height: 3px;
+      background: var(--color-terracotta);
+      transform-origin: 0 50%;
+      animation: sda-grow linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    /* Section headings rise and come into focus as they enter */
+    main h2 {
+      animation: sda-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    /* Cards lift in, each on its own view timeline, so rows cascade naturally */
+    main article {
+      animation: sda-lift linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 25%;
+    }
+
+    /* Images inside cards settle from a slight zoom while crossing the screen */
+    main article img {
+      animation: sda-settle linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 60%;
+    }
+
+    /* Leave the full-screen snap story to its own motion */
+    [data-snap-story] h2,
+    [data-snap-story] article {
+      animation: none;
+    }
+  }
+}
+
+@keyframes sda-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes sda-rise {
+  from { opacity: 0; transform: translateY(40px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes sda-lift {
+  from { opacity: 0; transform: translateY(60px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sda-settle {
+  from { transform: scale(1.15); }
+  to { transform: scale(1); }
+}

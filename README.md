@@ -1,101 +1,127 @@
-# Yoga & Wellness — website
+# YogaWellness
 
-A premium, highly animated yoga & wellness site built with **Next.js 16 (App Router) + TypeScript**,
-Tailwind CSS, Motion, Lenis, GSAP ScrollTrigger and Lottie.
+*Breathe. Move. Belong.* This is the frontend for YogaWellness, built with Next.js (App Router), TypeScript, Tailwind CSS v4 and Motion.
 
-## Quick start
+There is no backend. All content lives in typed files in `src/data/`, so you can connect a CMS or booking tool later.
+
+## Run it
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm run build && npm start   # production
-npm run lint       # ESLint (flat config)
-npm run typecheck  # tsc --noEmit
+npm run build      # production build
+npm run start      # serve the production build
+npm run lint       # ESLint
+npm run format     # Prettier
 ```
 
-Requires Node 20.9+.
+Requires Node 20.9 or newer.
+
+## Folder structure
+
+```
+public/            favicon, images/ (logo, og-image), videos/ (hero video goes here)
+src/app/           routes (one folder per page), layout, template (page transition), sitemap, robots
+src/components/
+  layout/          Header, MobileMenu, Footer, WhatsAppFloat, SkipLink, Logo
+  ui/              Button, Container, Section, SectionHeading, Badge, Card, Input, Select, Accordion, Tabs, Divider
+  motion/          Reveal, Stagger, Parallax, ProcessSteps, MountainLayers, MagneticButton, Marquee, Counter, PageTransition, BreathingCircle
+  home/            the home page sections
+  classes/ retreats/ pricing/ journal/ teachers/ wellness/ workshops/ testimonials/ faq/   page-specific pieces
+  shared/          TeacherCard, TestimonialCard, HealthNote, NewsletterForm, ContactForm, FAQList, CTABand, PageHero, JsonLd…
+src/data/          ALL copy and content (edit these); journal post bodies are in src/data/journal/
+src/lib/           cn(), SEO metadata helper, JSON-LD builders, WhatsApp link, date and price formatting
+src/hooks/         useScrollDirection, useMediaQuery
+src/types/         shared TypeScript types
+```
+
+## Editing content
+
+You don't need to touch any layout code to change content:
+
+| What | File |
+| --- | --- |
+| Brand, contact details, currency, time zone, home page copy | `src/data/site.ts` |
+| Stats band (sample figures) | `src/data/stats.ts` |
+| "Why people practise with us" | `src/data/benefits.ts` |
+| Navigation, Classes dropdown, About links, footer | `src/data/navigation.ts` |
+| Class styles, class flow steps and "what to expect" | `src/data/classes.ts` |
+| Weekly timetable (Nepal time) | `src/data/schedule.ts` |
+| Focus areas (filter chips and Home grid) | `src/data/focusAreas.ts` |
+| Teachers | `src/data/teachers.ts` |
+| Retreats (dates, prices, highlights, itinerary, rooms, FAQ) | `src/data/retreats.ts` |
+| Workshops | `src/data/workshops.ts` |
+| Wellness services | `src/data/wellness.ts` |
+| Private sessions, how it works, who it suits | `src/data/privateSessions.ts` |
+| Prices and pricing FAQ | `src/data/pricing.ts` |
+| Testimonials | `src/data/testimonials.ts` |
+| Journal topic hubs and helpers | `src/data/posts.ts` |
+| Journal post bodies (by hub) | `src/data/journal/*.ts` |
+| Yoga glossary | `src/data/glossary.ts` |
+| FAQ groups | `src/data/faqs.ts` |
+| Inner page copy, legal pages, 404 | `src/data/pages.ts` |
+
+New class styles, teachers, wellness services, retreats and posts get their own pages and sitemap entries automatically.
 
 ## Pages
 
-| Route | What's there |
-|---|---|
-| `/` | Hero (word reveal, parallax, breathing circle, floating botanicals, Lottie lotus), benefits marquee, five-pillar bento grid, count-up stats, about preview, pinned horizontal testimonials, final CTA |
-| `/yoga` | Parallax hero, 8-class grid, Online Group / 1-to-1 tabs (Motion `layoutId`), 3-question class finder, weekly schedule accordion, FAQ, CTA |
-| `/nutrition` | **Priority page.** Hero + CTA, animated track switcher (Individual / Women's Wellness), scroll-drawn "How it works" timeline, sample plans, 4-step "Get Your Plan" form with progress, validation and success, testimonials, FAQ, sticky mobile CTA |
-| `/mind` | Slow breathing-guided hero, expandable practice cards (Motion layout), gradient ambient band, interactive 1-minute breathing exercise, cursor glow (desktop) |
-| `/seniors` | Accessibility-first: larger type, high contrast, big targets, slow fades only (no word-splitting or pinned scroll). Programs, For Families, day timeline, family testimonials, free intro booking form |
-| `/experiences` | Scale-in + parallax hero, categories, filterable events list (AnimatePresence reorder), masonry gallery + lightbox, corporate enquiry form, newsletter |
-| `/about`, `/contact` | Studio story, values, team; contact form (pre-fills topic from `?topic=` links), hours, details |
+| Route | What it is |
+| --- | --- |
+| `/` | Home |
+| `/classes` | Weekly schedule with focus chips and filters, local-time display, class style grid |
+| `/classes/[slug]` | One page per class style (10) |
+| `/private-sessions` | 1:1, couples and corporate sessions |
+| `/workshops` | Upcoming workshops with an online / in-person filter |
+| `/online-studio` | Online membership |
+| `/retreats`, `/retreats/[slug]` | Retreats in Nepal |
+| `/wellness`, `/wellness/[slug]` | Wellness services (6) |
+| `/teachers`, `/teachers/[slug]` | Teachers list with filters and helper; full profiles (8) |
+| `/journal`, `/journal/[slug]` | 12 posts, topic hubs, glossary, reading progress and live table of contents |
+| `/about`, `/testimonials`, `/faq`, `/pricing`, `/contact`, `/free-7-day-plan` | Supporting pages |
 
-## Where things live
+## Before launch: replace the sample content
 
-- **All copy is in `/data/*.ts`** — `site.ts` (brand, contact, nav, footer), `home.ts`, `yoga.ts`, `nutrition.ts`, `mind.ts`, `seniors.ts`, `experiences.ts`, `about.ts`, `contact.ts`. Components never hardcode content. Wrap words in `*asterisks*` inside titles for italic emphasis.
-- **Design tokens** — `tailwind.config.ts` (colours, type scale, shadows, keyframes) and `styles/globals.css`.
-- **Animations** — every effect is a reusable component in `components/animations/` or a hook in `hooks/`.
-- **Forms** — all forms post to `app/api/enquiry/route.ts` via `lib/forms.ts`. It validates and logs; connect it to your email/CRM there.
+Everything marked SAMPLE is placeholder content for layout only.
 
-## Animation map (all 20)
+- **Teachers** (`src/data/teachers.ts`): replace names, bios, credentials (all marked "sample"), photos and Instagram links with real, verified details. Keep each `slug` stable if pages are already shared, or update every reference to it: `schedule.ts`, `retreats.ts` (`teacherSlugs`), `workshops.ts`, `wellness.ts` (`practitionerSlug`), journal `authorSlug` and `about.founder.teacherSlug` in `pages.ts`. `filterStyles` drives the filter chips, `helperTags` drives "Find the right teacher" and `offersPrivate` controls who appears on Private sessions.
+- **Testimonials** (`src/data/testimonials.ts`): replace with real reviews, used with permission. Avoid health outcome claims.
+- **Stats** (`src/data/stats.ts`): replace with real figures.
+- **Prices** (`pricing.ts`, `privateSessions.ts`, `wellness.ts`, `workshops.ts`, `retreats.ts`): all are sample USD prices.
+- **Dates**: workshop and retreat dates, and the weekly schedule.
+- **Contact**: the WhatsApp number and social links in `site.ts` are placeholders.
+- **Images**: Unsplash photos chosen for layout. Check that each image and its `alt` text fits before launch, especially the teacher portraits, which are stock photos and not the real teachers.
 
-| # | Effect | Implementation | Used on |
-|---|---|---|---|
-| 1 | Hero fade + upward reveal | `Reveal` | every hero |
-| 2 | Slow parallax background | `Parallax` (GSAP ScrollTrigger scrub) | home hero, page heroes, mind ambient |
-| 3 | Word-by-word reveal | `WordReveal` | all headings via `SectionHeading` |
-| 4 | Image scale-in on scroll | `ScaleInImage` | about preview, experiences hero, contact |
-| 5 | Soft floating elements | `FloatingElement` + CSS `float`/`floatSlow` | home hero, about, nutrition note |
-| 6 | Card hover lift | `Card` (translateY(-8px) + shadow layer fade) | class, plan, pillar cards |
-| 7 | Image hover zoom | `CardImage`, pillars, gallery | — |
-| 8 | Smooth section reveal | `Reveal` + IntersectionObserver (`useInView`) | everywhere |
-| 9 | Staggered cards | `Stagger` / `StaggerItem` | grids |
-| 10 | Gentle gradient movement | `.bg-gradient-move` (transform-only drifting layer) | heroes, CTA banners |
-| 11 | Breathing / pulsing circle | `BreathingCircle` (CSS keyframes) | home hero, CTAs, mind, form |
-| 12 | Navbar blur + shrink | `Navbar` + `useScrollDirection` | global |
-| 13 | Magnetic button | `MagneticButton` (inside `Button`) | primary CTAs |
-| 14 | Testimonials horizontal reveal | `TestimonialsPinned` (GSAP pin; swipe on mobile) | home, nutrition |
-| 15 | Infinite marquee | `Marquee` (CSS, pauses on hover) | home benefits |
-| 16 | Count-up numbers | `CountUp` | stats band |
-| 17 | Page transition fade | `PageTransition` in `app/template.tsx` | every route |
-| 18 | Accordion height animation | `Accordion` | schedule, FAQs |
-| 19 | Cursor-follow glow | `CursorGlow` (desktop, fine pointer) | `/mind` |
-| 20 | Footer reveal | `FooterReveal` (sticky under content + rise) | global |
+### Content rules
+No medical claims: write "may help you feel" and "supports relaxation", never "cures", "treats", "heals", "detoxifies" or "guaranteed". Pages for prenatal, back care, breathwork, Ayurveda, nutrition, wellness and retreats show the standard `HealthNote`.
 
-**Motion rules followed:** only `transform` and `opacity` are animated (the accordion's height is the one deliberate exception you asked for). Every ScrollTrigger is created inside `gsap.context`/`gsap.matchMedia` and reverted on unmount; Lenis is destroyed on unmount. With `prefers-reduced-motion: reduce`, Lenis is off, reveals show instantly, parallax / marquee / floating / cursor glow / magnetic are disabled, and CSS keyframes stop.
+### WhatsApp number
+In `src/data/site.ts`, set `whatsappNumber` to your number in international format, digits only (for example `9779800000000`). It is currently a placeholder. The prefilled message is `whatsappMessage`.
 
-## Before launch — replace checklist
+### Site URL
+Set `siteUrl` in `src/data/site.ts` to your real domain. Canonical URLs, the sitemap and JSON-LD all use it.
 
-**Images** (`/public/images/` — every placeholder is labelled "Replace: filename"; keep the same filenames or update paths in `/data`):
-- [ ] `home-hero.jpg` (wide, 1920×1200+)
-- [ ] `pillar-yoga.jpg`, `pillar-nutrition.jpg` (wide), `pillar-mind.jpg`, `pillar-seniors.jpg`, `pillar-experiences.jpg`
-- [ ] `about-studio.jpg`, `contact-studio.jpg`
-- [ ] `yoga-hero.jpg` and `class-hatha|power|vinyasa|beginner|women|kids|chair|flexibility.jpg`
-- [ ] `nutrition-hero.jpg`, `plan-balance.jpg`, `plan-women.jpg`, `plan-energy.jpg`
-- [ ] `mind-hero.jpg`, `mind-ambient.jpg`
-- [ ] `seniors-hero.jpg`, `seniors-families.jpg` (use real, consented photos of older adults)
-- [ ] `experiences-hero.jpg`, `gallery-1` … `gallery-9.jpg`
-- [ ] `og.jpg` (1200×630 social share image)
-- [ ] Update every image `alt` text in `/data` to describe your real photos
-- [ ] If you host images on a CDN, add it to `images.remotePatterns` in `next.config.ts`
+### Currency
+Change `currency` in `src/data/site.ts` (for example `{ code: "EUR", locale: "de-DE" }`). All prices use `formatPrice()` in `src/lib/format.ts`.
 
-**Lottie:**
-- [ ] `/public/lottie/lotus.json` is a simple placeholder — swap for your own animation (same path, or change `home.hero.lottie`)
+### Hero video
+Put an MP4 file at `public/videos/hero-mountains.mp4` (see `public/videos/README.md`). Until that file exists, and for visitors who prefer reduced motion, the poster image (`heroPoster` in `site.ts`) is shown instead. The Online Studio sample class video goes at `public/videos/sample-class.mp4`.
 
-**Contact & brand details** (`data/site.ts`, all marked `REPLACE`):
-- [ ] Production domain (`site.url`) — used for canonical URLs, sitemap, Open Graph
-- [ ] Email, phone, `tel:` link, WhatsApp link
-- [ ] Street address, city, region, postal code, country, opening hours, geo coordinates (structured data)
-- [ ] Instagram / Facebook / YouTube URLs
-- [ ] Logo — `components/ui/Logo.tsx` is an SVG lotus + wordmark; swap for your brand mark
+### Images
+Images are Unsplash URLs kept in the data files. To swap one, change its photo id in the `unsplash("…")` call, or use any full `https://images.unsplash.com/...` URL. To use other hosts, add them to `images.remotePatterns` in `next.config.ts`. You can also put local files in `public/images/` and use paths like `/images/my-photo.jpg`. Always update the `alt` text.
 
-**Copy & numbers to verify:**
-- [ ] Stats on home (`2,400+ students`, `12 years`, `650+ plans`, `4.9/5`) and nutrition proof (`650+`, `92% on track`) — use only figures you can stand behind
-- [ ] All testimonials (home, nutrition, seniors) — replace with real, permissioned quotes
-- [ ] Prices (`From $59 / month`, `$45 / session`, `$69 / month`), class schedule and teacher names (`data/yoga.ts`)
-- [ ] Team names, roles and bios (`data/about.ts`)
-- [ ] Events, dates, venues and prices (`data/experiences.ts`)
-- [ ] Studio founding story (`data/home.ts` → `about`)
-- [ ] Have nutrition and women's-wellness copy reviewed by a qualified professional; the disclaimer "Wellness guidance, not a substitute for medical advice." appears on the nutrition page, its FAQ, its form and in the footer
+Replace `public/images/og-image.svg` with a 1200×630 PNG or JPG for the best social previews, then update `ogImage` in `site.ts`.
 
-**Forms:**
-- [ ] Connect `app/api/enquiry/route.ts` to your email service / CRM / newsletter tool (currently logs submissions only)
-- [ ] Add spam protection (e.g. Cloudflare Turnstile or hCaptcha) before going live
-- [ ] Add a privacy policy page and link it from the footer and forms
+## Forms
+The newsletter, free-plan and contact forms validate in the browser and show a success message, but they don't send data anywhere yet. To connect your email or CRM tool, update the `onSubmit` handlers in `src/components/shared/NewsletterForm.tsx` and `ContactForm.tsx`.
+
+## Motion and accessibility
+- All animation respects `prefers-reduced-motion`. When it's on, the video, parallax, marquee, magnetic buttons and reveals are switched off.
+- Content is visible without JavaScript. Hidden animation states are overridden in a `<noscript>` style, and the hero headline animates with CSS only.
+- Only `transform`, `opacity` and `filter` are animated.
+- Filter grids (teachers, workshops, testimonials, schedule) use Motion layout animations, and process steps draw a line as you scroll. Both are switched off with reduced motion, via `MotionConfig reducedMotion="user"`.
+- Online class times are stored in Nepal time (UTC+5:45). The visitor's own time is worked out in the browser (`LocalTime`, `toLocalSlot()` in `src/lib/format.ts`).
+
+## Deploy to Vercel
+1. Push this folder to a GitHub, GitLab or Bitbucket repository.
+2. At [vercel.com/new](https://vercel.com/new), import the repository. The framework is detected as Next.js, so no settings are needed.
+3. Click **Deploy**, then add your domain under Project → Settings → Domains and update `siteUrl`.
