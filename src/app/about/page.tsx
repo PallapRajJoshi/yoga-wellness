@@ -14,6 +14,8 @@ import { PageHero } from "@/components/shared/PageHero";
 import { TeacherCard } from "@/components/shared/TeacherCard";
 import { Button } from "@/components/ui/Button";
 import { Parallax } from "@/components/motion/Parallax";
+import { AboutJayanti } from "@/components/jayanti/AboutJayanti";
+import { CertificateShowcase } from "@/components/jayanti/CertificateShowcase";
 
 export const metadata = pageMetadata({ ...copy.meta, path: "/about" });
 
@@ -24,6 +26,8 @@ export default function AboutPage() {
     <>
       <JsonLd data={[organizationSchema(), breadcrumbSchema(crumbs)]} />
       <PageHero eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} crumbs={crumbs} />
+
+      <AboutJayanti />
 
       <Section tone="sand-50" labelledBy="story-heading">
         <h2 id="story-heading" className="sr-only">
@@ -87,7 +91,7 @@ export default function AboutPage() {
                 {founder.name}, {founder.role}
               </p>
               <Button href={`/teachers/${founder.slug}`} variant="secondary" className="mt-6">
-                Read Anjali&rsquo;s profile
+                Read {founder.name}&rsquo;s profile
               </Button>
             </Reveal>
           </div>
@@ -137,16 +141,22 @@ export default function AboutPage() {
           title="The people you will practise with"
         />
         <Stagger as="ul" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {teachers.map((t) => (
-            <StaggerItem as="li" key={t.slug}>
-              <TeacherCard teacher={t} detailed />
-            </StaggerItem>
-          ))}
+          {teachers
+            .filter((t) => t.slug !== founder?.slug)
+            .map((t) => (
+              <StaggerItem as="li" key={t.slug}>
+                <TeacherCard teacher={t} detailed />
+              </StaggerItem>
+            ))}
         </Stagger>
       </Section>
 
       <Section tone="sand-50" labelledBy="timeline-heading">
-        <SectionHeading id="timeline-heading" eyebrow="Our journey" title="Slowly, step by step" />
+        <SectionHeading
+          id="timeline-heading"
+          eyebrow="The journey so far"
+          title="Slowly, step by step"
+        />
         <ol className="relative grid gap-8 border-l border-sage pl-8 md:grid-cols-3 md:border-l-0 md:border-t md:pl-0 md:pt-10">
           {copy.timeline.map((item) => (
             <Reveal as="li" key={item.year} className="relative">
@@ -154,12 +164,14 @@ export default function AboutPage() {
                 aria-hidden
                 className="absolute -left-[calc(2rem+7px)] top-3 size-3.5 rounded-full border-2 border-sage bg-sand-50 md:-top-[calc(2.5rem+8px)] md:left-0"
               />
-              <p className="font-display text-5xl text-terracotta">{item.year}</p>
+              <p className="font-display text-5xl text-leaf">{item.year}</p>
               <p className="mt-2 max-w-xs text-base">{item.text}</p>
             </Reveal>
           ))}
         </ol>
       </Section>
+
+      <CertificateShowcase tone="white" />
 
       <CTABand
         title={copy.cta.title}

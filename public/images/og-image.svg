@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <rect width="1200" height="630" fill="#EFE6D8"/>
-  <path d="M0 470 L170 340 L300 420 L480 250 L640 400 L800 290 L980 410 L1200 320 L1200 630 L0 630 Z" fill="#8FA98A" fill-opacity="0.5"/>
-  <path d="M0 540 L220 450 L420 520 L640 440 L860 520 L1060 460 L1200 500 L1200 630 L0 630 Z" fill="#4F6B4B" fill-opacity="0.55"/>
-  <circle cx="900" cy="170" r="44" fill="#C47A5A"/>
-  <text x="90" y="200" font-family="Georgia, serif" font-size="96" fill="#2E2E2E">YogaWellness</text>
-  <text x="94" y="270" font-family="Georgia, serif" font-style="italic" font-size="44" fill="#4F6B4B">Breathe. Move. Belong.</text>
+  <rect width="1200" height="630" fill="#E8F0E4"/>
+  <path d="M0 470 L170 340 L300 420 L480 250 L640 400 L800 290 L980 410 L1200 320 L1200 630 L0 630 Z" fill="#6FA476" fill-opacity="0.5"/>
+  <path d="M0 540 L220 450 L420 520 L640 440 L860 520 L1060 460 L1200 500 L1200 630 L0 630 Z" fill="#1F4D2B" fill-opacity="0.55"/>
+  <circle cx="900" cy="170" r="44" fill="#3F8F4A"/>
+  <text x="90" y="200" font-family="Georgia, serif" font-size="76" fill="#2E2E2E">Wellness with Jayanti</text>
+  <text x="94" y="270" font-family="Georgia, serif" font-style="italic" font-size="44" fill="#1F4D2B">Breathe. Move. Belong.</text>
 </svg>

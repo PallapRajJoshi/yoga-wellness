@@ -15,7 +15,7 @@ const modeLabel = {
   Both: "Online and in person",
 } as const;
 
-/** One scheduled class: time (Nepal and local), style, level, teacher, mode, spaces, Book. */
+/** One scheduled class: time (India and local), style, level, teacher, mode, spaces, Book. */
 export function ClassCard({ item }: { item: ScheduleItem }) {
   const cls = getClass(item.classSlug);
   const teacher = getTeacher(item.teacherSlug);
@@ -30,7 +30,7 @@ export function ClassCard({ item }: { item: ScheduleItem }) {
         <p className="font-display text-3xl text-charcoal">
           <time>{formatTime(item.time)}</time>
         </p>
-        <p className="text-sm text-charcoal/75">Nepal time</p>
+        <p className="text-sm text-charcoal/75">India time</p>
         {item.mode !== "In person" && (
           <LocalTime
             day={item.day}

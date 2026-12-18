@@ -10,7 +10,7 @@ export const topicHubs: { category: PostCategory; description: string }[] = [
     category: "Calm and breath",
     description: "Breathwork, meditation and deep rest for everyday calm.",
   },
-  { category: "Himalayan retreats", description: "What life on retreat in Nepal is really like." },
+  { category: "Himalayan retreats", description: "What life on retreat in India is really like." },
   { category: "Yoga at home", description: "Short, kind practices and routines for home." },
 ];
 

@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Params) {
   if (!t) return {};
   const shortName = t.name.replace(/\s*\(.*\)$/, "");
   return pageMetadata({
-    title: `${shortName}, ${t.styles[0]} Teacher | YogaWellness`.slice(0, 60),
+    title: `${shortName}, ${t.styles[0]} Teacher | Wellness with Jayanti`.slice(0, 60),
     description: t.bio.length <= 155 ? t.bio : `${t.bio.slice(0, 152).replace(/\s+\S*$/, "")}…`,
     path: `/teachers/${t.slug}`,
     image: t.image.src,
@@ -90,10 +90,12 @@ export default async function TeacherPage({ params }: Params) {
                 {t.name}
               </h1>
               <ul className="mt-6 grid gap-2 text-base text-charcoal/85 sm:grid-cols-2">
-                <li className="flex items-center gap-2">
-                  <Clock aria-hidden className="size-4 text-sage-deep" /> {t.yearsTeaching} years
-                  teaching
-                </li>
+                {t.yearsTeaching ? (
+                  <li className="flex items-center gap-2">
+                    <Clock aria-hidden className="size-4 text-sage-deep" /> {t.yearsTeaching} years
+                    teaching
+                  </li>
+                ) : null}
                 <li className="flex items-center gap-2">
                   <Languages aria-hidden className="size-4 text-sage-deep" />{" "}
                   {t.languages.join(", ")}
@@ -150,17 +152,19 @@ export default async function TeacherPage({ params }: Params) {
           </Reveal>
           <div className="flex flex-col gap-8">
             <Reveal delay={0.1}>
-              <blockquote className="border-l-2 border-terracotta pl-6 font-display text-3xl italic leading-snug md:text-4xl">
+              <blockquote className="border-l-2 border-leaf pl-6 font-display text-3xl italic leading-snug md:text-4xl">
                 <p>&ldquo;{t.quote}&rdquo;</p>
               </blockquote>
             </Reveal>
-            <Reveal delay={0.2} className="rounded-[var(--radius-card)] bg-sage-100 p-7">
-              <p className="eyebrow flex items-center gap-2">
-                <Sparkles aria-hidden className="size-4" /> Favourite practice
-              </p>
-              <h3 className="mt-3 text-3xl">{t.favouritePractice.title}</h3>
-              <p className="mt-2 text-base text-charcoal/85">{t.favouritePractice.text}</p>
-            </Reveal>
+            {t.favouritePractice && (
+              <Reveal delay={0.2} className="rounded-[var(--radius-card)] bg-sage-100 p-7">
+                <p className="eyebrow flex items-center gap-2">
+                  <Sparkles aria-hidden className="size-4" /> Favourite practice
+                </p>
+                <h3 className="mt-3 text-3xl">{t.favouritePractice.title}</h3>
+                <p className="mt-2 text-base text-charcoal/85">{t.favouritePractice.text}</p>
+              </Reveal>
+            )}
           </div>
         </div>
       </Section>

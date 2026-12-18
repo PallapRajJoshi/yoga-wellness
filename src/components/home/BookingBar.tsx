@@ -30,14 +30,14 @@ import { cn, EASE } from "@/lib/utils";
 type What = "class" | "membership" | "retreat";
 
 const whatOptions: { value: What; label: string; hint: string; Icon: typeof Users }[] = [
-  { value: "class", label: "Class", hint: "Live, online or in Pokhara", Icon: CalendarDays },
+  { value: "class", label: "Class", hint: "Live, online or in Noida", Icon: CalendarDays },
   {
     value: "membership",
     label: "Online membership",
     hint: "Unlimited live and on-demand",
     Icon: MonitorPlay,
   },
-  { value: "retreat", label: "Retreat", hint: "Small groups in Nepal", Icon: Mountain },
+  { value: "retreat", label: "Retreat", hint: "Small groups in India", Icon: Mountain },
 ];
 
 const retreatMonths = Array.from(new Set(retreats.map((r) => monthKey(r.startDate)))).sort();
@@ -191,7 +191,7 @@ export function BookingBar({ className }: { className?: string }) {
   const fieldWrap = (active: boolean) =>
     cn(
       "relative rounded-[22px] px-4 py-2 transition-colors duration-300 md:rounded-full md:px-5",
-      active ? "bg-sand-50 shadow-[inset_0_0_0_1px_rgb(79_107_75/0.25)]" : "hover:bg-sand-50/70",
+      active ? "bg-sand-50 shadow-[inset_0_0_0_1px_rgb(31_77_43/0.25)]" : "hover:bg-sand-50/70",
     );
 
   return (
@@ -223,7 +223,7 @@ export function BookingBar({ className }: { className?: string }) {
           onKeyDown={onWhatKey}
         >
           <span id={`${uid}-what-value`} className="flex items-center gap-2 truncate">
-            <current.Icon aria-hidden className="size-4 shrink-0 text-terracotta-deep" />
+            <current.Icon aria-hidden className="size-4 shrink-0 text-sage-deep" />
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={current.value}
@@ -383,9 +383,7 @@ export function BookingBar({ className }: { className?: string }) {
                     }}
                     className={cn(
                       "flex min-h-14 flex-col items-center justify-center rounded-2xl text-center transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5",
-                      date === d.iso
-                        ? "bg-terracotta-deep text-white"
-                        : "bg-sand-50 hover:bg-sage-100",
+                      date === d.iso ? "bg-sage-deep text-white" : "bg-sand-50 hover:bg-sage-100",
                     )}
                   >
                     <span className="text-[0.65rem] font-semibold uppercase tracking-wider opacity-80">
@@ -419,7 +417,7 @@ export function BookingBar({ className }: { className?: string }) {
           onClick={() => toggle("guests")}
         >
           <span id={`${uid}-guests-value`} className="flex items-center gap-2">
-            <Users aria-hidden className="size-4 text-terracotta-deep" />
+            <Users aria-hidden className="size-4 text-sage-deep" />
             <span className="relative inline-flex h-6 overflow-hidden">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
@@ -495,7 +493,7 @@ export function BookingBar({ className }: { className?: string }) {
 
       <button
         type="submit"
-        className="group/submit relative mt-1 inline-flex min-h-14 items-center justify-center gap-2 overflow-hidden rounded-full bg-terracotta-deep px-7 text-base font-medium text-white shadow-[0_10px_30px_-12px_rgb(154_82_54/0.8)] transition-[background-color,transform] duration-300 hover:bg-charcoal active:scale-[0.98] md:mt-0"
+        className="group/submit relative mt-1 inline-flex min-h-14 items-center justify-center gap-2 overflow-hidden rounded-full bg-sage-deep px-7 text-base font-medium text-white shadow-[0_10px_30px_-12px_rgb(31_77_43/0.8)] transition-[background-color,transform] duration-300 hover:bg-charcoal active:scale-[0.98] md:mt-0"
       >
         <span
           aria-hidden

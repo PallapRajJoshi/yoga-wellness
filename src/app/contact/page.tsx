@@ -5,7 +5,7 @@ import { getWellnessService } from "@/data/wellness";
 import { getNutritionProgram } from "@/data/nutrition";
 import { getWellnessPlan } from "@/data/wellnessPlans";
 import { workshops } from "@/data/workshops";
-import { site } from "@/data/site";
+import { addressLine, site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, localBusinessSchema, organizationSchema } from "@/lib/schema";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -129,21 +129,14 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
                     stroke="var(--color-white)"
                     strokeWidth="6"
                   />
-                  <circle cx="240" cy="96" r="10" fill="var(--color-terracotta-deep)" />
-                  <circle
-                    cx="240"
-                    cy="96"
-                    r="22"
-                    fill="var(--color-terracotta)"
-                    fillOpacity="0.25"
-                  />
+                  <circle cx="240" cy="96" r="10" fill="var(--color-sage-deep)" />
+                  <circle cx="240" cy="96" r="22" fill="var(--color-leaf)" fillOpacity="0.25" />
                 </svg>
               </div>
               <figcaption className="flex items-start gap-3 p-5 text-base">
                 <MapPin aria-hidden className="mt-0.5 size-5 shrink-0 text-sage-deep" />
                 <span>
-                  {site.address.street}, {site.address.city}, {site.address.country}.{" "}
-                  {copy.mapLabel}
+                  {addressLine}. {copy.mapLabel}
                 </span>
               </figcaption>
             </figure>

@@ -15,7 +15,7 @@ import { unsplash } from "./site";
 
 export const nutritionPage = {
   meta: {
-    title: "Diet & Nutrition | Healthy eating with YogaWellness",
+    title: "Diet & Nutrition | Healthy eating with Wellness with Jayanti",
     description:
       "Nutrition programs, a simple plan finder, a daily eating guide and easy plant-forward recipes that pair naturally with your yoga practice.",
   },
@@ -30,7 +30,7 @@ export const nutritionPage = {
   programs: {
     eyebrow: "Nutrition programs",
     title: "Find the support that fits your goal",
-    text: "Each program is guided by our nutrition team in friendly one-to-one check-ins, online or in Pokhara.",
+    text: "Each program is guided by our nutrition team in friendly one-to-one check-ins, online or in Noida.",
   },
   finder: {
     eyebrow: "Personalised plan finder",
@@ -49,6 +49,36 @@ export const nutritionPage = {
   },
   disclaimer:
     "Our nutrition guidance is general wellness information to support healthy habits. It is not a medical diagnosis or treatment and does not replace advice from your doctor or a registered dietitian.",
+};
+
+/**
+ * "Real plates" showcase on the Nutrition page. Photos are everyday meals; captions describe
+ * only what is visible and make no health claims.
+ */
+export const nutritionPlates = {
+  eyebrow: "Real food, real plates",
+  title: "Simple plates you can make at home",
+  text: "Familiar grains, pulses, greens and sprouts, put together without fuss. No special ingredients and no strict rules.",
+  plates: [
+    {
+      title: "The everyday thali",
+      text: "Whole-wheat roti, a bowl of dal and sautéed greens, with cool cucumber on the side.",
+      tags: ["Roti", "Dal", "Leafy greens", "Cucumber"],
+      image: {
+        src: "/images/meal-thali.jpg",
+        alt: "A brass thali holding a whole-wheat roti, a small bowl of dal and sautéed green leafy vegetables, with a plate of sliced cucumber beside it on a dark wooden table",
+      },
+    },
+    {
+      title: "Sprout crunch bowl",
+      text: "Sprouted moong with cucumber, tomato, nuts and seeds. Fresh, crunchy and ready in minutes.",
+      tags: ["Sprouted moong", "Cucumber", "Tomato", "Nuts & seeds"],
+      image: {
+        src: "/images/meal-sprout-bowl.jpg",
+        alt: "A white bowl of sprouted moong salad with chopped cucumber, tomato, nuts, seeds and white cubes, on a green patterned mat",
+      },
+    },
+  ],
 };
 
 export const nutritionPrograms: NutritionProgram[] = [
@@ -206,7 +236,7 @@ export const dailyMeals: DailyMeal[] = [
     ideas: [
       {
         name: "Dal bhat tarkari",
-        note: "Lentils, rice and seasonal vegetables, the Nepali classic.",
+        note: "Lentils, rice and seasonal vegetables, a comforting everyday classic.",
         tags: ["Vegetarian", "Vegan"],
       },
       {

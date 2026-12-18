@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { useRef, useState, type FormEvent } from "react";
-import { Check, Info, MessageCircle } from "lucide-react";
+import { Check, Info } from "lucide-react";
 import { healthPrograms } from "@/data/healthPrograms";
 import { serviceCategories } from "@/data/services";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -235,7 +235,6 @@ export function ConsultationForm({ initialService = "" }: { initialService?: str
         medical reports here; we will collect those securely if needed.
       </p>
       <Button type="submit" variant="whatsapp" className="mt-6 w-full sm:w-auto">
-        <MessageCircle aria-hidden className="size-4" />
         Book via WhatsApp
       </Button>
     </form>

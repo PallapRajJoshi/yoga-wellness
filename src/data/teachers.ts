@@ -1,41 +1,40 @@
 import type { Teacher } from "@/types";
+import { jayanti } from "./jayanti";
 import { unsplash } from "./site";
 
-// SAMPLE DATA: replace with real teachers, photos and verified credentials before launch.
+// Jayanti's entry is real. Every other teacher below is SAMPLE DATA: replace with real teachers,
+// photos and verified credentials before launch, or remove them.
 
 const insta = (handle: string) => `https://www.instagram.com/${handle}.example`;
 
 export const teachers: Teacher[] = [
   {
-    slug: "anjali-sharma",
-    name: "Anjali Sharma",
+    slug: "jayanti",
+    name: "Jayanti",
     role: "Founder and Lead Teacher",
-    styles: ["Hatha", "Pranayama", "Meditation"],
+    styles: ["Hatha", "Pranayama", "Meditation", "Face Yoga"],
     filterStyles: ["Hatha", "Pranayama", "Meditation"],
-    languages: ["English", "Hindi", "Nepali"],
-    yearsTeaching: 12,
+    languages: ["English", "Hindi"],
+    // REAL: every line below comes from a certificate Jayanti supplied (see data/jayanti.ts).
+    // Do not add titles the certificates do not give her. Years of teaching are left out until
+    // she confirms them.
     training: [
-      "E-RYT 500 (sample)",
-      "Pranayama and meditation study in the Himalayan tradition (sample)",
+      "Yoga Wellness Instructor, Yoga Certification Board scheme (Ministry of AYUSH), valid 2025 to 2029",
+      "300-hour Diploma in Yoga Teacher Training (Yoga Alliance USA programme), Arogya Yogshala, 2024 to 2025",
+      "Face Yoga Teacher Training, Arogya Yogshala, 2025",
+      "Diet & Nutrition certification course, with honors, Arogya Yogshala, 2026",
+      "Yoga Teachers Training, The Yogaguru Institute, 2016 to 2017, third in the 2017 examination",
     ],
-    bio: "Anjali grew up in the Himalayan foothills, where yoga was part of every morning. She founded YogaWellness to share it as a gentle daily ritual: simple breath, steady postures and quiet attention, for complete beginners and lifelong students alike.",
+    bio: "Jayanti guides yoga, breathwork, meditation and everyday nutrition with a gentle, practical approach. She first trained as a yoga teacher in 2016 and 2017 and has kept studying since, most recently completing a Diet & Nutrition certification course in 2026.",
     approach: [
-      "I grew up in a small hill town where my grandmother began every day on the terrace, breathing slowly as the light reached the mountains. I sat beside her long before I knew the word pranayama. For me, yoga has always been a ritual rather than a workout: something small and steady you return to each day.",
-      "In my classes I keep things simple. We arrive with the breath, move with care and finish in stillness. I explain why we do each practice, offer options for every body and never ask anyone to push. I would rather you leave feeling quiet and a little more at home in yourself than tired or sore.",
-      "I founded YogaWellness so that people anywhere in the world could feel the warmth of a Himalayan practice. Whether you join from your living room or from a lakeside lodge in Pokhara, you are very welcome.",
+      "I believe wellness is not a quick fix. It is built from small, kind choices repeated every day: how we move, how we breathe, what we eat and how we rest. That idea shapes everything I teach.",
+      "In my yoga sessions the practice stays gentle and steady, adapted to your body, age and energy. We work with breath, meditation, flexibility and strength, and I explain each practice in plain words so that you can repeat it at home. There is always an easier option, and rest is always welcome.",
+      "I trained as a yoga teacher in 2016 and 2017, and I keep studying: most recently a 300-hour teacher training diploma, face yoga and a diet and nutrition course. I bring yoga and food together because they support each other, and I keep nutrition guidance realistic, built around the food you already enjoy and never around crash diets.",
     ],
-    quote:
-      "Yoga is not something you perform. It is something you return to, one breath at a time.",
-    favouritePractice: {
-      title: "Nadi Shodhana at sunrise",
-      text: "Five quiet minutes of alternate nostril breathing before anyone else is awake. It is the first thing I teach new students.",
-    },
-    basedIn: "Pokhara, Nepal",
-    image: {
-      src: unsplash("1531123897727-8f129e1688ce", 900),
-      alt: "Portrait of Anjali Sharma smiling warmly in natural light",
-    },
-    instagram: insta("anjali.yogawellness"),
+    quote: "Wellness is not a quick fix. It is built from small, kind choices repeated every day.",
+    basedIn: "Noida, India",
+    image: jayanti.photo,
+    instagram: "https://www.instagram.com/jayanti_the_yogini/",
     helperTags: ["beginner", "relax"],
     offersPrivate: true,
   },
@@ -45,21 +44,21 @@ export const teachers: Teacher[] = [
     role: "Vinyasa and Retreat Teacher",
     styles: ["Vinyasa", "Himalayan Morning Flow"],
     filterStyles: ["Vinyasa"],
-    languages: ["English", "Nepali"],
+    languages: ["English", "Hindi", "Nepali"],
     yearsTeaching: 8,
     training: ["RYT 500 (sample)", "Wilderness first aid (sample)"],
-    bio: "A former trekking guide, Rohan knows every trail around Annapurna. He brings warmth, humour and steady energy to his flowing classes and leads our mountain retreats, where sunrise practice and long walks are his favourite parts of the day.",
+    bio: "A former trekking guide, Rohan knows the trails of the Garhwal Himalaya. He brings warmth, humour and steady energy to his flowing classes and leads our mountain retreats, where sunrise practice and long walks are his favourite parts of the day.",
     approach: [
-      "Before I taught yoga I guided trekkers through the Annapurna region for many years. The mountains taught me to walk at a pace I could keep for days, and I try to teach yoga the same way: steady, rhythmic and with enough breath left over to enjoy the view.",
+      "Before I taught yoga I guided trekkers through the Garhwal Himalaya for many years. The mountains taught me to walk at a pace I could keep for days, and I try to teach yoga the same way: steady, rhythmic and with enough breath left over to enjoy the view.",
       "My Vinyasa classes move, and you will get warm, but I always build slowly and offer simpler options. I like to bring a little lightness too; there is no rule that says yoga has to be serious. On retreat I love leading sunrise practice on a hilltop and then walking together through the villages.",
       "If you want energy, rhythm and a bit of strength, with a teacher who will cheer you on rather than push you, come and flow with me.",
     ],
     quote: "Move at a pace you could keep all day. That is where the strength lives.",
     favouritePractice: {
-      title: "Sun Salutations on Sarangkot hill",
-      text: "Three slow rounds as the sun hits Machhapuchhre. Nothing wakes me up better.",
+      title: "Sun Salutations on the Kunjapuri hilltop",
+      text: "Three slow rounds as the sun lights up the snow peaks. Nothing wakes me up better.",
     },
-    basedIn: "Pokhara, Nepal",
+    basedIn: "Rishikesh, India",
     image: {
       src: unsplash("1507003211169-0a1dd7228f2d", 900),
       alt: "Portrait of Rohan Thapa with a calm, friendly expression",
@@ -74,10 +73,10 @@ export const teachers: Teacher[] = [
     role: "Yin and Yoga Nidra Teacher",
     styles: ["Yin", "Yoga Nidra", "Meditation"],
     filterStyles: ["Yin", "Meditation"],
-    languages: ["English", "Nepali"],
+    languages: ["English", "Hindi", "Nepali"],
     yearsTeaching: 7,
     training: ["RYT 300 (sample)", "Yin yoga certification (sample)"],
-    bio: "Maya is known for calm, quiet classes that feel like a deep exhale. She teaches Yin, Yoga Nidra and meditation online and in Pokhara, and has a gift for helping busy minds slow down without effort.",
+    bio: "Maya is known for calm, quiet classes that feel like a deep exhale. She teaches Yin, Yoga Nidra and meditation online and in Noida, and has a gift for helping busy minds slow down without effort.",
     approach: [
       "I came to yoga as a very busy, very tired student, and the first class that truly helped was a long, quiet Yin practice. I lay over a bolster for five minutes and realised I had not been still in months. That is what I want to offer others.",
       "My classes are slow and soft. I use lots of props so you can be comfortable, I speak gently and I leave plenty of silence. In Yoga Nidra you only need to lie down and listen. There is nothing to achieve and no way to get it wrong.",
@@ -88,7 +87,7 @@ export const teachers: Teacher[] = [
       title: "Supported child's pose",
       text: "Five minutes over a bolster with a blanket on my back. I teach it at the start of almost every Yin class.",
     },
-    basedIn: "Pokhara, Nepal",
+    basedIn: "Noida, India",
     image: {
       src: unsplash("1534528741775-53994a69daeb", 900),
       alt: "Portrait of Maya Gurung with a calm, steady gaze against a soft blue background",
@@ -110,14 +109,14 @@ export const teachers: Teacher[] = [
     approach: [
       "Most people who come to my classes are a little nervous. They worry they are too stiff, too old, too pregnant or too out of practice. My job is to make that worry disappear in the first five minutes.",
       "I explain everything step by step and show options using a chair, a wall or a cushion. I check in often and remind everyone that rest is part of the practice. In prenatal classes we talk, we breathe, we laugh a little and we look after one another.",
-      "I grew up in Kerala and trained in India before moving to Nepal. Teaching gentle yoga is the most rewarding thing I have done. Seeing a student who could not touch the floor in week one rolling out their mat at home a few months later still makes my day.",
+      "I grew up in Kerala and trained there before moving to Noida. Teaching gentle yoga is the most rewarding thing I have done. Seeing a student who could not touch the floor in week one rolling out their mat at home a few months later still makes my day.",
     ],
     quote: "There is no such thing as being too stiff for yoga. Stiff is simply where we start.",
     favouritePractice: {
       title: "Cat-cow with the breath",
       text: "Slow and simple, on hands and knees or on a chair. My spine thanks me every time.",
     },
-    basedIn: "Pokhara and online",
+    basedIn: "Noida and online",
     image: {
       src: unsplash("1488426862026-3ee34a7d66df", 900),
       alt: "Portrait of Priya Menon in a denim jacket against a soft pink background",
@@ -132,7 +131,7 @@ export const teachers: Teacher[] = [
     role: "Meditation and Sound Practitioner",
     styles: ["Meditation", "Sound healing"],
     filterStyles: ["Meditation", "Sound"],
-    languages: ["English", "Nepali", "Tibetan"],
+    languages: ["English", "Hindi", "Tibetan"],
     yearsTeaching: 15,
     training: ["Trained in Himalayan meditation traditions (sample)"],
     bio: "Tenzin has practised and taught meditation for fifteen years. He leads our silent retreats and sound sessions with Himalayan singing bowls, and is known for making stillness feel simple, even for the busiest minds.",
@@ -146,7 +145,7 @@ export const teachers: Teacher[] = [
       title: "Evening singing bowl meditation",
       text: "One bowl, one long tone, and following the sound until it fades into silence.",
     },
-    basedIn: "Annapurna foothills and Pokhara, Nepal",
+    basedIn: "Dharamshala, India",
     image: {
       src: unsplash("1500648767791-00dcc994a43e", 900),
       alt: "Portrait of Tenzin Lama looking calmly toward the camera",
@@ -175,7 +174,7 @@ export const teachers: Teacher[] = [
       title: "Warm water and a quiet morning",
       text: "A cup of warm water, a few stretches and ten minutes without my phone. My simple dinacharya.",
     },
-    basedIn: "Pokhara and online",
+    basedIn: "Noida and online",
     image: {
       src: unsplash("1573496359142-b8d87734a5a2", 900),
       alt: "Portrait of Dr. Kavita Joshi in a grey blazer, smiling in a bright room",
@@ -197,7 +196,7 @@ export const teachers: Teacher[] = [
     approach: [
       "I found yoga while working long hours in an office, and online classes were the only way I could fit it in. So I know what it is like to roll out a mat in a small flat at the end of a long day.",
       "My classes are designed for home: clear verbal cues so you do not have to stare at the screen, options for small spaces and props you already own, like a belt or a stack of books. We build strength and flexibility steadily, week by week.",
-      "After a stay in Pokhara I joined YogaWellness to teach the evening slots for Europe and North America. I love the mix of students in each class, from beginners to experienced yogis, all sharing the same calm hour.",
+      "After a stay in Rishikesh I joined Wellness with Jayanti to teach the evening slots for Europe and North America. I love the mix of students in each class, from beginners to experienced yogis, all sharing the same calm hour.",
     ],
     quote: "A small mat in a small room is enough. Show up, and we will do the rest together.",
     favouritePractice: {
@@ -219,21 +218,21 @@ export const teachers: Teacher[] = [
     role: "Community and Kids Teacher",
     styles: ["Hatha", "Gentle Yoga"],
     filterStyles: ["Hatha"],
-    languages: ["English", "Nepali"],
+    languages: ["English", "Hindi", "Nepali"],
     yearsTeaching: 5,
     training: ["RYT 200 (sample)"],
-    bio: "Sita runs our free community classes in Pokhara and teaches yoga to local children. Her Hatha classes are warm, playful and down to earth, and she leads the Sunday community class with real joy.",
+    bio: "Sita runs our free community classes in Noida and teaches yoga to local children. Her Hatha classes are warm, playful and down to earth, and she leads the Sunday community class with real joy.",
     approach: [
-      "I believe yoga should be for everyone in a community, not just people who can pay for classes. That is why I teach free classes in Pokhara every week, for neighbours, shopkeepers, students and anyone who walks by.",
+      "I believe yoga should be for everyone in a community, not just people who can pay for classes. That is why I teach free classes in Noida every week, for neighbours, shopkeepers, students and anyone who walks by.",
       "My classes are simple Hatha with lots of encouragement. I teach children too, so I am used to keeping things light and playful. Adults often enjoy that just as much.",
-      "The Sunday community class is my favourite hour of the week: locals and travellers practising side by side, followed by a short meditation and a cup of tea. If you are in Pokhara, please come and join us.",
+      "The Sunday community class is my favourite hour of the week: locals and travellers practising side by side, followed by a short meditation and a cup of tea. If you are in Noida, please come and join us.",
     ],
     quote: "Yoga belongs to everyone. Come as you are, and bring a friend.",
     favouritePractice: {
       title: "Tree pose with the kids",
       text: "We wobble, we laugh, we try again. Balance is more fun together.",
     },
-    basedIn: "Pokhara, Nepal",
+    basedIn: "Noida, India",
     image: {
       src: unsplash("1580489944761-15a19d654956", 900),
       alt: "Portrait of Sita Rai smiling brightly, hair tied up",

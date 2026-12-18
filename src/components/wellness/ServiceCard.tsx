@@ -65,7 +65,7 @@ export function ServiceCard({
           <MapPin aria-hidden className="size-4 text-sage-deep" /> {service.mode}
         </dd>
         <dt className="sr-only">Price</dt>
-        <dd className="col-span-2 mt-1 font-display text-3xl text-terracotta-deep">
+        <dd className="col-span-2 mt-1 font-display text-3xl text-sage-deep">
           {formatPrice(service.price)}{" "}
           <span className="font-sans text-sm text-charcoal/75">{service.priceUnit}</span>
         </dd>

@@ -12,13 +12,13 @@ export const wellnessServices: WellnessService[] = [
     icon: "leaf",
     practitionerSlug: "kavita-joshi",
     duration: "60 min",
-    price: 60,
+    price: 2500,
     priceUnit: "per session",
     mode: "Online or in person",
     summary:
       "Daily routine, food and lifestyle guidance based on traditional Ayurvedic principles.",
     whatItIs:
-      "Ayurveda is the traditional system of wellbeing from India and Nepal, built on the idea that daily rhythm matters. In this consultation Dr. Kavita Joshi talks with you about your routine, sleep, energy, digestion and the foods you enjoy, then explains the Ayurvedic ideas that may be helpful, such as the three doshas, in clear and friendly language. Together you agree on a few simple, realistic changes to your daily routine and meals. This is lifestyle guidance, offered alongside your usual medical care and never instead of it. You leave with a short written plan to keep.",
+      "Ayurveda is the traditional system of wellbeing from India, built on the idea that daily rhythm matters. In this consultation Dr. Kavita Joshi talks with you about your routine, sleep, energy, digestion and the foods you enjoy, then explains the Ayurvedic ideas that may be helpful, such as the three doshas, in clear and friendly language. Together you agree on a few simple, realistic changes to your daily routine and meals. This is lifestyle guidance, offered alongside your usual medical care and never instead of it. You leave with a short written plan to keep.",
     steps: [
       {
         title: "A short form",
@@ -69,7 +69,7 @@ export const wellnessServices: WellnessService[] = [
     icon: "bell",
     practitionerSlug: "tenzin-lama",
     duration: "60 min",
-    price: 45,
+    price: 1800,
     priceUnit: "per session",
     mode: "In person, or group online",
     summary: "Himalayan singing bowls for deep relaxation.",
@@ -116,7 +116,7 @@ export const wellnessServices: WellnessService[] = [
     icon: "salad",
     practitionerSlug: "kavita-joshi",
     duration: "45 min",
-    price: 50,
+    price: 2000,
     priceUnit: "per session",
     mode: "Online",
     summary: "Simple, plant-forward eating habits for energy and routine.",
@@ -162,7 +162,7 @@ export const wellnessServices: WellnessService[] = [
     icon: "moon",
     practitionerSlug: "maya-gurung",
     duration: "45 min",
-    price: 25,
+    price: 1000,
     priceUnit: "per session",
     mode: "Online",
     summary: "A guided deep relaxation, lying down, from the comfort of home.",
@@ -206,14 +206,14 @@ export const wellnessServices: WellnessService[] = [
     slug: "breathwork-coaching",
     title: "Breathwork Coaching (1:1)",
     icon: "wind",
-    practitionerSlug: "anjali-sharma",
+    practitionerSlug: "jayanti",
     duration: "45 min",
-    price: 55,
+    price: 2400,
     priceUnit: "per session",
     mode: "Online",
     summary: "Personal guidance in traditional pranayama, shaped around your day.",
     whatItIs:
-      "A one-to-one session with Anjali to learn traditional breathing practices at your own pace. Together you explore your natural breath, then learn two or three techniques, such as a longer out-breath, Ujjayi or Nadi Shodhana, chosen to suit your routine and what you would like more of, whether that is calm before work, focus at lunchtime or ease in the evening. Each practice is explained step by step and practised together, with time for questions. You leave with a short daily routine and an audio guide.",
+      "A one-to-one session with Jayanti to learn traditional breathing practices at your own pace. Together you explore your natural breath, then learn two or three techniques, such as a longer out-breath, Ujjayi or Nadi Shodhana, chosen to suit your routine and what you would like more of, whether that is calm before work, focus at lunchtime or ease in the evening. Each practice is explained step by step and practised together, with time for questions. You leave with a short daily routine and an audio guide.",
     steps: [
       { title: "Your breath today", text: "Notice and explore your natural breathing pattern." },
       { title: "Learn", text: "Two or three traditional techniques, explained clearly." },
@@ -232,7 +232,7 @@ export const wellnessServices: WellnessService[] = [
       {
         question: "Is breathwork safe for everyone?",
         answer:
-          "Gentle pranayama suits most people, but please consult a healthcare professional first if you are pregnant or have a medical condition, and tell Anjali before you begin.",
+          "Gentle pranayama suits most people, but please consult a healthcare professional first if you are pregnant or have a medical condition, and tell Jayanti before you begin.",
       },
       {
         question: "How many sessions do I need?",
@@ -252,7 +252,7 @@ export const wellnessServices: WellnessService[] = [
     icon: "compass",
     practitionerSlug: "priya-menon",
     duration: "4-week programme",
-    price: 220,
+    price: 9500,
     priceUnit: "4-week programme",
     mode: "Online",
     summary:

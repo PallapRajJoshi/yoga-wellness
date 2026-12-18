@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Params) {
   const { slug } = await params;
   const p = getPost(slug);
   if (!p) return {};
-  const title = `${p.title} | YogaWellness`;
+  const title = `${p.title} | Wellness with Jayanti`;
   return pageMetadata({
     title: title.length <= 60 ? title : p.title,
     description: p.excerpt,
@@ -110,7 +110,8 @@ export default async function PostPage({ params }: Params) {
                       </Link>
                     </p>
                     <p className="text-charcoal/80">
-                      {author.role} · {author.yearsTeaching} years teaching
+                      {author.role}
+                      {author.yearsTeaching ? ` · ${author.yearsTeaching} years teaching` : ""}
                     </p>
                   </div>
                 </div>
@@ -138,7 +139,7 @@ export default async function PostPage({ params }: Params) {
 
       <CTABand
         title="Practise with us"
-        text="Join a live class this week, online or in Pokhara."
+        text="Join a live class this week, online or in Noida."
         primary={{ label: "Book a class", href: "/classes" }}
       />
     </>

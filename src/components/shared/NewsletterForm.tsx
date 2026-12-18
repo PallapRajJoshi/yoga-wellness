@@ -122,7 +122,7 @@ export function NewsletterForm({
           "mt-1 min-h-12 rounded-full px-7 text-base font-medium transition-colors duration-300",
           dark
             ? "bg-white text-charcoal hover:bg-sand"
-            : "bg-terracotta-deep text-white hover:bg-charcoal",
+            : "bg-sage-deep text-white hover:bg-charcoal",
         )}
       >
         {submitLabel}

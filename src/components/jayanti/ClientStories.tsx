@@ -24,14 +24,31 @@ export function ClientStories() {
         align="center"
       />
       {stories.length === 0 ? (
-        <div className="mx-auto flex max-w-2xl flex-col items-center rounded-[var(--radius-card)] border border-dashed border-charcoal/20 bg-white p-10 text-center">
-          <span className="grid size-14 place-items-center rounded-full bg-sage-100 text-sage-deep">
-            <MessageCircleHeart aria-hidden className="size-6" />
-          </span>
-          <p className="mt-5 text-lg">{copy.empty}</p>
-          <Button href="/consultation" className="mt-6">
-            Book free consultation
-          </Button>
+        <div className="relative mx-auto max-w-3xl overflow-hidden rounded-[var(--radius-card)] bg-sage-deep px-6 py-12 text-center text-white md:px-14 md:py-14">
+          {/* Soft rings, purely decorative */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -left-16 -top-16 size-56 rounded-full border border-white/10"
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -bottom-24 -right-10 size-72 rounded-full border border-white/10"
+          />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -bottom-10 -right-24 size-56 rounded-full bg-leaf/20 blur-2xl"
+          />
+          <div className="relative flex flex-col items-center">
+            <span className="grid size-16 place-items-center rounded-full bg-leaf-light text-sage-deep">
+              <MessageCircleHeart aria-hidden className="size-7" />
+            </span>
+            <p className="measure mt-6 font-display text-2xl leading-snug md:text-3xl">
+              {copy.empty}
+            </p>
+            <Button href="/consultation" variant="light" className="mt-8">
+              Book free consultation
+            </Button>
+          </div>
         </div>
       ) : (
         <Stagger as="ul" className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -62,7 +79,7 @@ export function ClientStories() {
                     ))}
                   </div>
                 )}
-                <Quote aria-hidden className="size-7 text-terracotta" />
+                <Quote aria-hidden className="size-7 text-leaf" />
                 <blockquote className="mt-3 flex-1 text-lg">{s.quote}</blockquote>
                 {s.highlights && (
                   <ul className="mt-4 flex flex-wrap gap-2">
@@ -95,7 +112,7 @@ export function ClientStories() {
                       href={s.videoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="ml-auto inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-terracotta-deep"
+                      className="ml-auto inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-sage-deep"
                     >
                       <PlayCircle aria-hidden className="size-5" /> Watch
                       <span className="sr-only">

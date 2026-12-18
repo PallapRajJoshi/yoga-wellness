@@ -35,7 +35,10 @@ export async function generateMetadata({ params }: Params) {
   const r = getRetreat(slug);
   if (!r) return {};
   return pageMetadata({
-    title: `${r.title} | YogaWellness`.length <= 60 ? `${r.title} | YogaWellness` : r.title,
+    title:
+      `${r.title} | Wellness with Jayanti`.length <= 60
+        ? `${r.title} | Wellness with Jayanti`
+        : r.title,
     description: r.summary.slice(0, 155),
     path: `/retreats/${r.slug}`,
     image: r.image.src,
@@ -152,7 +155,7 @@ export default async function RetreatPage({ params }: Params) {
               <ul className="grid gap-3 sm:grid-cols-2">
                 {r.highlights.map((h) => (
                   <li key={h} className="flex gap-3 rounded-2xl bg-white p-4">
-                    <Sparkles aria-hidden className="mt-0.5 size-5 shrink-0 text-terracotta" /> {h}
+                    <Sparkles aria-hidden className="mt-0.5 size-5 shrink-0 text-leaf" /> {h}
                   </li>
                 ))}
               </ul>

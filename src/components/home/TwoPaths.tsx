@@ -69,7 +69,7 @@ export function TwoPaths() {
         {copy.combined.text}{" "}
         <Link
           href={copy.combined.href}
-          className="font-semibold text-terracotta-deep underline underline-offset-4 hover:text-charcoal"
+          className="font-semibold text-sage-deep underline underline-offset-4 hover:text-charcoal"
         >
           {copy.combined.label}
         </Link>

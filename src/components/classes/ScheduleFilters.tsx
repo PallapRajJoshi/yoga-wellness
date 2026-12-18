@@ -6,7 +6,7 @@ import type { Level, Mode, TimeOfDay } from "@/types";
 import { classes } from "@/data/classes";
 import { focusAreas } from "@/data/focusAreas";
 import { days, schedule } from "@/data/schedule";
-import { timeOfDay } from "@/lib/format";
+import { isIndiaZone, timeOfDay } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Select } from "@/components/ui/Select";
 import { ScheduleDay } from "./ScheduleDay";
@@ -119,7 +119,7 @@ export function ScheduleFilters({ initialMode = ALL }: { initialMode?: string })
         />
         <Select
           id="f-time"
-          label="Time of day (Nepal)"
+          label="Time of day (India)"
           value={time}
           onChange={(e) => setTime(e.target.value)}
           options={timeOptions}
@@ -134,8 +134,8 @@ export function ScheduleFilters({ initialMode = ALL }: { initialMode?: string })
       </form>
       <p role="status" className="mt-6 text-base text-charcoal/80">
         Showing {filtered.length} {filtered.length === 1 ? "class" : "classes"} this week. Times are
-        in Nepal time (UTC+5:45)
-        {zone && zone !== "Asia/Kathmandu" && zone !== "Asia/Katmandu"
+        in India time (UTC+5:30)
+        {zone && !isIndiaZone(zone)
           ? `, with online classes also shown in your time (${zone.replace(/_/g, " ")}).`
           : "."}
       </p>

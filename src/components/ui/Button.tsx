@@ -9,8 +9,7 @@ const base =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3 text-base font-medium transition-[background-color,color,border-color,box-shadow,transform] duration-300 ease-[var(--ease-calm)] disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<ButtonVariant, string> = {
-  primary:
-    "bg-terracotta-deep text-white shadow-[0_8px_24px_-12px_rgb(154_82_54/0.7)] hover:bg-charcoal",
+  primary: "bg-sage-deep text-white shadow-[0_8px_24px_-12px_rgb(31_77_43/0.7)] hover:bg-charcoal",
   secondary: "border border-charcoal/80 text-charcoal hover:bg-charcoal hover:text-white",
   ghost: "text-sage-deep underline-offset-4 hover:bg-sage-100 hover:text-charcoal",
   whatsapp: "bg-whatsapp text-white hover:bg-whatsapp-deep",

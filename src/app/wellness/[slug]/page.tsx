@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Params) {
   const { slug } = await params;
   const s = getWellnessService(slug);
   if (!s) return {};
-  const title = `${s.title} | YogaWellness`;
+  const title = `${s.title} | Wellness with Jayanti`;
   return pageMetadata({
     title: title.length <= 60 ? title : s.title,
     description: `${s.summary} ${s.duration}, ${formatPrice(s.price)}. ${s.mode}.`.slice(0, 155),
@@ -102,7 +102,7 @@ export default async function WellnessServicePage({ params }: Params) {
                   <TeacherCard teacher={practitioner} />
                   <div>
                     <p className="text-lg text-charcoal/90">{practitioner.bio}</p>
-                    <blockquote className="mt-5 border-l-2 border-terracotta pl-5 font-display text-2xl italic">
+                    <blockquote className="mt-5 border-l-2 border-leaf pl-5 font-display text-2xl italic">
                       <p>&ldquo;{practitioner.quote}&rdquo;</p>
                     </blockquote>
                   </div>
@@ -122,9 +122,7 @@ export default async function WellnessServicePage({ params }: Params) {
           <aside aria-label="Price and booking" className="lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-[var(--radius-card)] bg-white p-7 shadow-[0_24px_48px_-32px_rgb(46_46_46/0.3)]">
               <p className="eyebrow">Price</p>
-              <p className="mt-2 font-display text-6xl text-terracotta-deep">
-                {formatPrice(s.price)}
-              </p>
+              <p className="mt-2 font-display text-6xl text-sage-deep">{formatPrice(s.price)}</p>
               <p className="text-base text-charcoal/75">{s.priceUnit}</p>
               <ul className="mt-6 space-y-2 border-t border-charcoal/10 pt-5 text-base">
                 <li className="flex items-center gap-3">
@@ -167,7 +165,7 @@ export default async function WellnessServicePage({ params }: Params) {
 
       <CTABand
         title={`Book your ${s.title.toLowerCase().replace(/ \(1:1\)$/, "")}`}
-        text="Choose a time that suits you. We reply within one working day, Nepal time."
+        text="Choose a time that suits you. We reply within one working day, India time."
         primary={{ label: "Book a session", href: bookHref }}
         secondary={{ label: "Chat on WhatsApp", href: "whatsapp" }}
       />

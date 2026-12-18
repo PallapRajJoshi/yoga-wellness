@@ -1,11 +1,11 @@
 import type { FAQ, PricingPlan } from "@/types";
 
-// SAMPLE PRICES in USD: edit before launch.
+// SAMPLE PRICES in Indian rupees (INR): edit before launch.
 export const pricingPlans: PricingPlan[] = [
   {
     id: "first-class",
     name: "First class free",
-    description: "New to YogaWellness? Your first class is on us.",
+    description: "New to Wellness with Jayanti? Your first class is on us.",
     price: 0,
     unit: "for new students",
     features: [
@@ -22,12 +22,12 @@ export const pricingPlans: PricingPlan[] = [
     id: "drop-in",
     name: "Drop-in",
     description: "One class, whenever it suits you.",
-    price: 15,
-    altPrice: "$12 in person in Pokhara",
+    price: 600,
+    altPrice: "₹500 in person in Noida",
     unit: "per online class",
     features: [
       "Any single live class",
-      "Online or in our Pokhara studio",
+      "Online or in our Noida studio",
       "Props provided in person",
       "Valid for 30 days",
       "No commitment",
@@ -39,10 +39,10 @@ export const pricingPlans: PricingPlan[] = [
     id: "ten-pack",
     name: "10-Class Pack",
     description: "For a steady weekly rhythm, at your own pace.",
-    price: 120,
+    price: 5000,
     unit: "per pack",
     features: [
-      "10 live classes ($12 each)",
+      "10 live classes (₹500 each)",
       "Online or in person",
       "Valid for 4 months",
       "Mix any styles and teachers",
@@ -56,15 +56,15 @@ export const pricingPlans: PricingPlan[] = [
     id: "membership",
     name: "Online Membership",
     description: "Unlimited live classes and the full on-demand library.",
-    price: 29,
-    yearlyPrice: 290,
+    price: 1200,
+    yearlyPrice: 12000,
     unit: "per month",
     features: [
       "Unlimited live online classes",
       "On-demand library, 10 to 75 minutes",
       "One live workshop every month",
       "Beginner foundations course",
-      "10% off retreats in Nepal",
+      "10% off retreats in India",
       "7-day free trial",
       "Cancel any time",
     ],
@@ -77,14 +77,14 @@ export const pricingPlans: PricingPlan[] = [
     id: "private",
     name: "Private 1:1",
     description: "A session shaped entirely around you.",
-    price: 55,
+    price: 2400,
     unit: "from, per 60 min",
     features: [
-      "Online or in person in Pokhara",
+      "Online or in person in Noida",
       "Any style, any level",
       "Personal practice plan",
       "Follow-up notes by email",
-      "5-pack available for $250",
+      "5-pack available for ₹11,000",
     ],
     cta: "Explore private sessions",
     href: "/private-sessions",
@@ -108,7 +108,7 @@ export const pricingFaqs: FAQ[] = [
   {
     question: "Which payment methods do you accept?",
     answer:
-      "Major cards and PayPal online, and cash or card at our Pokhara studio. All prices are in US dollars.",
+      "UPI, major cards and PayPal online, and cash, UPI or card at our Noida studio. All prices are in Indian rupees (INR).",
   },
   {
     question: "Do class packs expire?",

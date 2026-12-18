@@ -64,7 +64,7 @@ function ServiceCategoryCard({ category, large }: { category: ServiceCategory; l
         </ul>
         <Link
           href={category.cta.href}
-          className="mt-6 inline-flex min-h-11 items-center gap-2 self-start font-semibold text-terracotta-deep underline-offset-4 hover:underline"
+          className="mt-6 inline-flex min-h-11 items-center gap-2 self-start font-semibold text-sage-deep underline-offset-4 hover:underline"
         >
           {category.cta.label}
           <ArrowRight aria-hidden className="size-4" />

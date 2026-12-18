@@ -16,7 +16,7 @@ export const testimonials: Testimonial[] = [
   {
     id: "t2",
     quote:
-      "With long days at work, the 6:30 morning class is the only time that is truly mine. Anjali's teaching is calm and thoughtful, and the times shown in my own time zone make it so easy.",
+      "With long days at work, the 6:30 morning class is the only time that is truly mine. The teaching is calm and thoughtful, and the times shown in my own time zone make it so easy.",
     name: "Arjun M.",
     country: "India",
     classType: "Online Hatha",
@@ -26,7 +26,7 @@ export const testimonials: Testimonial[] = [
   {
     id: "t3",
     quote:
-      "The lodge, the food, the sunrise at Sarangkot: everything was beautifully organised. Rohan and Anjali made a group of strangers feel like old friends by the end of the week.",
+      "The lodge, the food, the sunrise at Kunjapuri: everything was beautifully organised. Rohan and the team made a group of strangers feel like old friends by the end of the week.",
     name: "Katrin S.",
     country: "Germany",
     classType: "7-Day Himalayan Yoga Retreat",
@@ -46,9 +46,9 @@ export const testimonials: Testimonial[] = [
   {
     id: "t5",
     quote:
-      "Priya's prenatal classes became my calm place every week. I felt looked after, and I made friends with other mothers-to-be in Pokhara.",
+      "Priya's prenatal classes became my calm place every week. I felt looked after, and I made friends with other mothers-to-be in Noida.",
     name: "Sabina T.",
-    country: "Nepal",
+    country: "India",
     classType: "Prenatal Yoga",
     type: "Classes",
     rating: 5,
@@ -66,7 +66,7 @@ export const testimonials: Testimonial[] = [
   {
     id: "t7",
     quote:
-      "I came alone and was a little worried, but the team thought of everything, from airport pickup to dietary needs. I left with friends from four countries and memories of that boat ride on the lake.",
+      "I came alone and was a little worried, but the team thought of everything, from airport pickup to dietary needs. I left with friends from four countries and memories of that evening aarti on the Ganga.",
     name: "Emily W.",
     country: "Canada",
     classType: "7-Day Himalayan Yoga Retreat",

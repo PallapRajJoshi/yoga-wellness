@@ -9,20 +9,20 @@ export const startHerePosts: Post[] = [
       "Nervous about your first class? Here is exactly what happens, from the moment you arrive to the quiet rest at the end.",
     category: "Start here",
     date: "2026-03-04",
-    authorSlug: "anjali-sharma",
+    authorSlug: "jayanti",
     tags: ["beginners", "first class", "hatha"],
     image: {
       src: unsplash("1575052814086-f385e2e2ad1b", 1400),
       alt: "A student holding a gentle standing posture on a wooden studio floor",
     },
     intro:
-      "Almost everyone feels a little nervous before their first yoga class. Will I be the least flexible person there? Will I know what to do? Will everyone be watching? After twelve years of welcoming new students, I can promise you that the reality is far gentler than the worry. Here is an honest guide to what really happens, so you can arrive feeling ready.",
+      "Almost everyone feels a little nervous before their first yoga class. Will I be the least flexible person there? Will I know what to do? Will everyone be watching? I can promise you that the reality is far gentler than the worry. Here is an honest guide to what really happens, so you can arrive feeling ready.",
     sections: [
       {
         id: "before-you-arrive",
         heading: "Before you arrive",
         paragraphs: [
-          "Eat lightly an hour or two before class. A full stomach makes twists and forward folds uncomfortable, but you do not want to feel faint either. A banana or a handful of nuts is plenty. Bring a bottle of water and, if you have one, a mat. In our Pokhara studio we have mats, blocks and blankets for everyone.",
+          "Eat lightly an hour or two before class. A full stomach makes twists and forward folds uncomfortable, but you do not want to feel faint either. A banana or a handful of nuts is plenty. Bring a bottle of water and, if you have one, a mat. In our Noida studio we have mats, blocks and blankets for everyone.",
           "Wear clothes you can move and breathe in. Leggings or soft trousers and a T-shirt that will not ride up are perfect. You do not need special yoga clothes, and you will practise barefoot.",
           "If you are joining online, find a space about the size of a mat with a little room on each side. Close the door, silence your phone and log in five minutes early. In person, aim to arrive ten minutes before the start so there is time to settle.",
         ],

@@ -21,10 +21,10 @@ type Row = [
   title?: string,
 ];
 
-/** All times are Nepal time (UTC+5:45). Edit a row to change the week. */
+/** All times are India time (UTC+5:30). Edit a row to change the week. */
 const week: Record<DayKey, Row[]> = {
   mon: [
-    ["06:30", "hatha", "anjali-sharma", "All levels", "Both", 6, 60],
+    ["06:30", "hatha", "jayanti", "All levels", "Both", 6, 60],
     ["12:30", "back-care", "priya-menon", "Beginner", "Online", 14, 45],
     ["18:00", "vinyasa", "rohan-thapa", "Level 1–2", "In person", 4, 60],
     ["19:30", "yin", "maya-gurung", "All levels", "Online", 11, 75],
@@ -37,8 +37,8 @@ const week: Record<DayKey, Row[]> = {
     ["19:30", "vinyasa", "sam-carter", "Level 1–2", "Online", 13, 60],
   ],
   wed: [
-    ["06:30", "pranayama", "anjali-sharma", "All levels", "Online", 18, 30],
-    ["07:15", "meditation", "anjali-sharma", "All levels", "Online", 18, 30],
+    ["06:30", "pranayama", "jayanti", "All levels", "Online", 18, 30],
+    ["07:15", "meditation", "jayanti", "All levels", "Online", 18, 30],
     ["12:30", "gentle-beginners", "priya-menon", "Beginner", "Both", 7, 45],
     ["18:00", "yoga-nidra", "maya-gurung", "All levels", "Online", 20, 45],
   ],
@@ -55,7 +55,7 @@ const week: Record<DayKey, Row[]> = {
     ["19:30", "vinyasa", "sam-carter", "Level 1–2", "Online", 9, 60],
   ],
   sat: [
-    ["07:00", "hatha", "anjali-sharma", "All levels", "Both", 4, 60],
+    ["07:00", "hatha", "jayanti", "All levels", "Both", 4, 60],
     ["09:30", "gentle-beginners", "sita-rai", "Beginner", "In person", 10, 45],
     ["18:00", "yoga-nidra", "maya-gurung", "All levels", "Online", 24, 45],
   ],

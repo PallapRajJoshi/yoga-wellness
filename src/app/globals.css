@@ -2,13 +2,27 @@
 
 /* ---------- Design tokens ---------- */
 @theme {
-  --color-sand: #efe6d8;
-  --color-sand-50: #f8f4ee;
+  /*
+   * Green theme. Token names are historical, so existing classes keep working:
+   *   sand      = page and section background (a soft mint cream)
+   *   sand-50   = lighter mint, near white
+   *   sage-100  = deeper mint tint for "sage" sections and chips
+   *   sage      = mid green for borders, rings and soft blurred shapes
+   *   sage-deep = deep forest green: primary buttons, links, prices, the hero
+   *   leaf      = bright accent green for dots, rules, icons and big numerals only
+   *               (3:1 on light backgrounds, so never for small text)
+   *   leaf-light= accent green that reads on dark backgrounds, and badges
+   * terracotta is now reserved for errors and "only a few spaces left" warnings.
+   */
+  --color-sand: #e8f0e4;
+  --color-sand-50: #f5f9f2;
   --color-white: #ffffff;
   --color-charcoal: #2e2e2e;
-  --color-sage: #8fa98a;
-  --color-sage-100: #e6ede4;
-  --color-sage-deep: #4f6b4b;
+  --color-sage: #6fa476;
+  --color-sage-100: #d5e6d1;
+  --color-sage-deep: #1f4d2b;
+  --color-leaf: #3f8f4a;
+  --color-leaf-light: #9bd39a;
   --color-terracotta: #c47a5a;
   --color-terracotta-deep: #9a5236;
   --color-whatsapp: #1f7a45;
@@ -70,14 +84,35 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-terracotta-deep);
+    outline: 3px solid var(--color-sage-deep);
     outline-offset: 3px;
     border-radius: 6px;
+  }
+
+  /* On dark surfaces the forest-green ring would vanish, so switch it to white. */
+  .bg-sage-deep :focus-visible,
+  .bg-charcoal :focus-visible {
+    outline-color: #ffffff;
   }
 
   ::selection {
     background: var(--color-sage-100);
     color: var(--color-charcoal);
+  }
+}
+
+/* ---------- Components ---------- */
+/*
+ * Default space under a section heading. It lives in the components layer so any
+ * margin utility a caller passes (mb-0, mb-6, ...) overrides it at every screen size.
+ * Putting these as mb-10 md:mb-14 utilities made a plain mb-0 lose to md:mb-14 on desktop.
+ */
+@layer components {
+  .section-heading {
+    margin-bottom: 2.5rem;
+    @media (min-width: 48rem) {
+      margin-bottom: 3.5rem;
+    }
   }
 }
 
@@ -188,7 +223,7 @@
       inset: 0 0 auto 0;
       z-index: 60;
       height: 3px;
-      background: var(--color-terracotta);
+      background: var(--color-leaf);
       transform-origin: 0 50%;
       animation: sda-grow linear both;
       animation-timeline: scroll(root block);

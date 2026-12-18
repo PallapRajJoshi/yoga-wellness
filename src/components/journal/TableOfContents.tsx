@@ -42,7 +42,7 @@ export function TableOfContents({ post }: { post: Post }) {
                 className={cn(
                   "-ml-px inline-flex min-h-10 items-center border-l-2 pl-4 transition-colors duration-300 hover:text-sage-deep",
                   isActive
-                    ? "border-terracotta font-medium text-charcoal"
+                    ? "border-leaf font-medium text-charcoal"
                     : "border-transparent text-charcoal/75",
                 )}
               >

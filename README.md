@@ -46,7 +46,7 @@ You don't need to touch any layout code to change content:
 | "Why people practise with us" | `src/data/benefits.ts` |
 | Navigation, Classes dropdown, About links, footer | `src/data/navigation.ts` |
 | Class styles, class flow steps and "what to expect" | `src/data/classes.ts` |
-| Weekly timetable (Nepal time) | `src/data/schedule.ts` |
+| Weekly timetable (India time) | `src/data/schedule.ts` |
 | Focus areas (filter chips and Home grid) | `src/data/focusAreas.ts` |
 | Teachers | `src/data/teachers.ts` |
 | Retreats (dates, prices, highlights, itinerary, rooms, FAQ) | `src/data/retreats.ts` |
@@ -73,7 +73,7 @@ New class styles, teachers, wellness services, retreats and posts get their own 
 | `/private-sessions` | 1:1, couples and corporate sessions |
 | `/workshops` | Upcoming workshops with an online / in-person filter |
 | `/online-studio` | Online membership |
-| `/retreats`, `/retreats/[slug]` | Retreats in Nepal |
+| `/retreats`, `/retreats/[slug]` | Retreats in India |
 | `/wellness`, `/wellness/[slug]` | Wellness services (6) |
 | `/nutrition` | Diet & Nutrition: 7 programs, plan finder, daily guide, nutrients, recipes |
 | `/nutrition/recipes/[slug]` | Recipe pages (12) with ingredients, method and nutrition |
@@ -96,6 +96,7 @@ New class styles, teachers, wellness services, retreats and posts get their own 
 Content files:
 - `src/data/jayanti.ts`: profile and home copy. Items with `placeholder: true` show as "To be updated" until replaced. Never add credentials Jayanti does not hold.
 - `src/data/services.ts`, `src/data/healthPrograms.ts` (programs and assessment questions), `src/data/structuredPrograms.ts` (1/2/4/6-month programs; add `price` only when confirmed; check the session counts), `src/data/resources.ts`.
+- `src/data/reels.ts`: the home page "Watch" clips (files in `public/videos/`, see its README). Silent on purpose; use only footage of people who agreed to appear.
 - `src/data/clientStories.ts`: empty on purpose. Add real stories only, with written consent on file.
 
 ### Assessment storage (required before assessments go live)
@@ -123,16 +124,16 @@ Everything marked SAMPLE is placeholder content for layout only.
 - **Teachers** (`src/data/teachers.ts`): replace names, bios, credentials (all marked "sample"), photos and Instagram links with real, verified details. Keep each `slug` stable if pages are already shared, or update every reference to it: `schedule.ts`, `retreats.ts` (`teacherSlugs`), `workshops.ts`, `wellness.ts` (`practitionerSlug`), journal `authorSlug` and `about.founder.teacherSlug` in `pages.ts`. `filterStyles` drives the filter chips, `helperTags` drives "Find the right teacher" and `offersPrivate` controls who appears on Private sessions.
 - **Testimonials** (`src/data/testimonials.ts`): replace with real reviews, used with permission. Avoid health outcome claims.
 - **Stats** (`src/data/stats.ts`): replace with real figures.
-- **Prices** (`pricing.ts`, `privateSessions.ts`, `wellness.ts`, `workshops.ts`, `retreats.ts`): all are sample USD prices.
+- **Prices** (`pricing.ts`, `privateSessions.ts`, `wellness.ts`, `workshops.ts`, `retreats.ts`): all are sample prices in Indian rupees (INR). Replace them with your real prices.
 - **Dates**: workshop and retreat dates, and the weekly schedule.
-- **Contact**: the WhatsApp number and social links in `site.ts` are placeholders.
+- **Contact**: the WhatsApp number in `site.ts` comes from Jayanti's flyer (confirm it), and the social links are placeholders. The studio street address and postcode are left empty until confirmed.
 - **Images**: Unsplash photos chosen for layout. Check that each image and its `alt` text fits before launch, especially the teacher portraits, which are stock photos and not the real teachers.
 
 ### Content rules
 No medical claims: write "may help you feel" and "supports relaxation", never "cures", "treats", "heals", "detoxifies" or "guaranteed". Pages for prenatal, back care, breathwork, Ayurveda, nutrition, wellness and retreats show the standard `HealthNote`.
 
 ### WhatsApp number
-In `src/data/site.ts`, set `whatsappNumber` to your number in international format, digits only (for example `9779800000000`). It is currently a placeholder. The prefilled message is `whatsappMessage`.
+In `src/data/site.ts`, set `whatsappNumber` to your number in international format, digits only (India is `91`, so `919876543210`). It is currently the number from Jayanti's flyer. The prefilled message is `whatsappMessage`.
 
 ### Site URL
 Set `siteUrl` in `src/data/site.ts` to your real domain. Canonical URLs, the sitemap and JSON-LD all use it.
@@ -156,7 +157,7 @@ The newsletter, free-plan and contact forms validate in the browser and show a s
 - Content is visible without JavaScript. Hidden animation states are overridden in a `<noscript>` style, and the hero headline animates with CSS only.
 - Only `transform`, `opacity` and `filter` are animated.
 - Filter grids (teachers, workshops, testimonials, schedule) use Motion layout animations, and process steps draw a line as you scroll. Both are switched off with reduced motion, via `MotionConfig reducedMotion="user"`.
-- Online class times are stored in Nepal time (UTC+5:45). The visitor's own time is worked out in the browser (`LocalTime`, `toLocalSlot()` in `src/lib/format.ts`).
+- Online class times are stored in India time (UTC+5:30). The visitor's own time is worked out in the browser (`LocalTime`, `toLocalSlot()` in `src/lib/format.ts`).
 
 ## Deploy to Vercel
 1. Push this folder to a GitHub, GitLab or Bitbucket repository.

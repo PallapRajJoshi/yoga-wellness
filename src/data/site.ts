@@ -3,36 +3,42 @@ export const unsplash = (id: string, width = 1600) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=75`;
 
 export const site = {
-  name: "YogaWellness",
+  name: "Wellness with Jayanti",
   tagline: "Breathe. Move. Belong.",
   description:
-    "Authentic Himalayan yoga and holistic wellness for beginners and beyond, online from anywhere and on retreat in Nepal.",
-  siteUrl: "https://www.yogawellness.example",
+    "Authentic Himalayan yoga and holistic wellness for beginners and beyond, online from anywhere and on retreat in India.",
+  // Set NEXT_PUBLIC_SITE_URL in Vercel once your final domain is connected.
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://wellnesswithjayanti.vercel.app",
   locale: "en",
-  // PLACEHOLDER: replace with your real WhatsApp number in international format, digits only.
-  whatsappNumber: "9770000000000",
-  whatsappMessage: "Namaste! I would love to know more about YogaWellness classes and retreats.",
-  email: "hello@yogawellness.example",
-  phoneDisplay: "+977 0000000000 (placeholder)",
+  // WhatsApp number in international format, digits only (India = 91). Taken from Jayanti's
+  // promotional flyer: confirm it is the number she wants visitors to message.
+  whatsappNumber: "919910264993",
+  whatsappMessage:
+    "Namaste Jayanti! I would love to know more about your yoga and nutrition programs.",
+  email: "hello@wellnesswithjayanti.example",
+  phoneDisplay: "+91 99102 64993",
+  // The street and postcode are left empty until the real studio address is confirmed.
+  // Empty parts are skipped everywhere the address is shown.
   address: {
-    street: "Lakeside Road, Ward 6",
-    city: "Pokhara",
-    region: "Gandaki Province",
-    country: "Nepal",
-    postalCode: "33700",
+    street: "",
+    city: "Noida",
+    region: "Uttar Pradesh",
+    country: "India",
+    postalCode: "",
   },
-  geo: { latitude: 28.2096, longitude: 83.9586 },
-  responseTime: "We usually reply within one working day (Nepal time, GMT+5:45).",
+  // Approximate centre of Noida. Replace with the studio's exact coordinates.
+  geo: { latitude: 28.5355, longitude: 77.391 },
+  responseTime: "We usually reply within one working day (India time, GMT+5:30).",
   // Currency for every price on the site. Change here to switch.
-  currency: { code: "USD", locale: "en-US" },
+  currency: { code: "INR", locale: "en-IN" },
   social: {
-    instagram: "https://www.instagram.com/yogawellness.example",
-    youtube: "https://www.youtube.com/@yogawellness.example",
+    instagram: "https://www.instagram.com/wellnesswithjayanti.example",
+    youtube: "https://www.youtube.com/@wellnesswithjayanti.example",
   },
   foundedYear: 2014,
-  /** Home base is a sample; edit freely. Online classes run in Nepal time. */
-  timeZone: "Asia/Kathmandu",
-  timeZoneLabel: "Nepal time (UTC+5:45)",
+  /** Home base is a sample; edit freely. Online classes run in India time. */
+  timeZone: "Asia/Kolkata",
+  timeZoneLabel: "India time (IST, UTC+5:30)",
   heroVideo: "/videos/hero-mountains.mp4",
   heroPoster: {
     src: unsplash("1544027993-37dbfe43562a", 2000),
@@ -46,12 +52,22 @@ export const site = {
 /** Stats now live in data/stats.ts. Re-exported here so older imports keep working. */
 export { stats } from "./stats";
 
+/** "Noida, Uttar Pradesh, India": the address with any empty parts left out. */
+export const addressLine = [
+  site.address.street,
+  site.address.city,
+  site.address.region,
+  site.address.country,
+]
+  .filter(Boolean)
+  .join(", ");
+
 export const homeCopy = {
   hero: {
-    eyebrow: "Himalayan yoga, online and in Nepal",
+    eyebrow: "Himalayan yoga, online and in India",
     title: "Find your calm, from the mountains to your mat",
     intro:
-      "Gentle, honest yoga rooted in the Himalayas. Join a live class from home, or come and breathe the mountain air with us in Nepal.",
+      "Gentle, honest yoga rooted in the Himalayas. Join a live class from home, or come and breathe the mountain air with us in India.",
     primary: { label: "Book a class", href: "/classes" },
     secondary: { label: "Explore retreats", href: "/retreats" },
   },
@@ -61,7 +77,7 @@ export const homeCopy = {
     items: [
       {
         title: "Book a class",
-        text: "Live classes every day, online or in our Pokhara studio. Small groups, kind teachers.",
+        text: "Live classes every day, online or in our Noida studio. Small groups, kind teachers.",
         href: "/classes",
         cta: "See the schedule",
         image: {
@@ -94,7 +110,7 @@ export const homeCopy = {
   schedule: {
     eyebrow: "This week",
     title: "Find a class that fits your day",
-    text: "Every class welcomes beginners. Times are shown in Nepal time.",
+    text: "Every class welcomes beginners. Times are shown in India time.",
   },
   focus: {
     eyebrow: "Explore by focus",
@@ -117,12 +133,12 @@ export const homeCopy = {
   wellness: {
     eyebrow: "Wellness beyond the mat",
     title: "Care for the whole of you",
-    text: "Ayurveda, sound and breath, offered gently by experienced practitioners. Online or in Pokhara.",
+    text: "Ayurveda, sound and breath, offered gently by experienced practitioners. Online or in Noida.",
   },
   twoPaths: {
     eyebrow: "More than yoga",
     title: "Care for body and mind, on the mat and at the table",
-    text: "YogaWellness brings together Himalayan yoga and simple, nourishing food, so the good work you do in class carries into every meal.",
+    text: "Wellness with Jayanti brings together Himalayan yoga and simple, nourishing food, so the good work you do in class carries into every meal.",
     paths: [
       {
         eyebrow: "Yoga & Mindfulness",
@@ -207,9 +223,9 @@ export const homeCopy = {
   ],
   reveal: {
     teaser: "Keep scrolling, and breathe out…",
-    eyebrow: "Retreats in Nepal",
+    eyebrow: "Retreats in India",
     title: "Where the mountains do the teaching",
-    text: "Sunrise practice above Phewa Lake, slow walks through the foothills and evenings that end in stillness.",
+    text: "Sunrise practice above the Ganga, slow walks through the foothills and evenings that end in stillness.",
     cta: { label: "Explore retreats", href: "/retreats" },
     image: {
       src: unsplash("1506905925346-21bda4d32df4", 2400),

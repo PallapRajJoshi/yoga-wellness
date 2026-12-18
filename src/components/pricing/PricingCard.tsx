@@ -25,7 +25,7 @@ export function PricingCard({ plan, billing }: { plan: PricingPlan; billing: Bil
       )}
     >
       {plan.badge && (
-        <Badge tone="terracotta" className="absolute right-6 top-6">
+        <Badge tone="leaf" className="absolute right-6 top-6">
           {plan.badge}
         </Badge>
       )}

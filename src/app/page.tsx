@@ -1,16 +1,21 @@
 import { jayantiHome } from "@/data/jayanti";
+import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
+import { whatsappLink } from "@/lib/whatsapp";
 import { localBusinessSchema, organizationSchema } from "@/lib/schema";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ProcessSteps } from "@/components/motion/ProcessSteps";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { ConsultationForm } from "@/components/health/ConsultationForm";
+import { CertificateShowcase } from "@/components/jayanti/CertificateShowcase";
 import { ClientStories } from "@/components/jayanti/ClientStories";
 import { HealthyAgeing } from "@/components/jayanti/HealthyAgeing";
 import { JayantiHero } from "@/components/jayanti/JayantiHero";
 import { MeetJayanti } from "@/components/jayanti/MeetJayanti";
 import { ProgramPlans } from "@/components/jayanti/ProgramPlans";
+import { ReelsSection } from "@/components/jayanti/ReelsSection";
 import { ResourceGrid } from "@/components/jayanti/ResourceGrid";
 import { ServiceCategories } from "@/components/jayanti/ServiceCategories";
 
@@ -22,8 +27,8 @@ export const metadata = pageMetadata({
 });
 
 /**
- * Home: the eight-section layout.
- * 01 Hero · 02 Meet Jayanti · 03 Services · 04 Healthy ageing · 05 Client stories
+ * Home: the eight-section layout, plus a "Watch" reels strip after Meet Jayanti.
+ * 01 Hero · 02 Meet Jayanti · (Certificates) · (Watch) · 03 Services · 04 Healthy ageing · 05 Client stories
  * 06 Programs · 07 Free consultation · 08 Educational resources
  */
 export default function HomePage() {
@@ -33,6 +38,8 @@ export default function HomePage() {
       <JsonLd data={[organizationSchema(), localBusinessSchema()]} />
       <JayantiHero />
       <MeetJayanti />
+      <CertificateShowcase />
+      <ReelsSection />
 
       <Section id="services" tone="sand-50" labelledBy="services-heading" className="scroll-mt-20">
         <SectionHeading id="services-heading" {...services} align="center" />
@@ -60,12 +67,25 @@ export default function HomePage() {
         className="scroll-mt-20"
       >
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <SectionHeading
-            id="consultation-heading"
-            eyebrow={consultation.eyebrow}
-            title={consultation.title}
-            text={consultation.text}
-          />
+          <div>
+            <SectionHeading
+              id="consultation-heading"
+              eyebrow={consultation.eyebrow}
+              title={consultation.title}
+              text={consultation.text}
+              className="mb-10"
+            />
+            <ProcessSteps steps={consultation.steps} className="gap-8" />
+            <div className="mt-10 border-t border-sage-deep/15 pt-8">
+              <p className="text-base text-charcoal/85">
+                Prefer to message first? Chat with us directly on WhatsApp.
+              </p>
+              <Button href={whatsappLink()} variant="whatsapp" external className="mt-4">
+                Chat on WhatsApp
+              </Button>
+              <p className="mt-3 text-sm text-charcoal/75">{site.responseTime}</p>
+            </div>
+          </div>
           <ConsultationForm />
         </div>
       </Section>

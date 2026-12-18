@@ -1,7 +1,7 @@
 import type { Workshop } from "@/types";
 import { unsplash } from "./site";
 
-/** Upcoming workshops. Times are Nepal time. Sample dates and prices. */
+/** Upcoming workshops. Times are India time. Sample dates and prices. */
 export const workshops: Workshop[] = [
   {
     slug: "introduction-to-pranayama",
@@ -9,9 +9,9 @@ export const workshops: Workshop[] = [
     date: "2027-01-16",
     time: "16:00",
     durationHours: 2,
-    price: 35,
+    price: 1500,
     mode: "Online",
-    teacherSlug: "anjali-sharma",
+    teacherSlug: "jayanti",
     summary:
       "Learn Ujjayi, Nadi Shodhana and simple breath counting step by step, with a short home practice to keep.",
     image: {
@@ -25,7 +25,7 @@ export const workshops: Workshop[] = [
     date: "2027-01-30",
     time: "17:30",
     durationHours: 2.5,
-    price: 35,
+    price: 1500,
     mode: "Both",
     teacherSlug: "maya-gurung",
     summary:
@@ -41,7 +41,7 @@ export const workshops: Workshop[] = [
     date: "2027-02-13",
     time: "10:00",
     durationHours: 3,
-    price: 40,
+    price: 1800,
     mode: "In person",
     teacherSlug: "rohan-thapa",
     summary:
@@ -57,7 +57,7 @@ export const workshops: Workshop[] = [
     date: "2027-02-20",
     time: "15:00",
     durationHours: 2,
-    price: 30,
+    price: 1300,
     mode: "Online",
     teacherSlug: "kavita-joshi",
     summary:
@@ -73,7 +73,7 @@ export const workshops: Workshop[] = [
     date: "2027-03-06",
     time: "18:00",
     durationHours: 2,
-    price: 30,
+    price: 1300,
     mode: "In person",
     teacherSlug: "tenzin-lama",
     summary:
@@ -89,7 +89,7 @@ export const workshops: Workshop[] = [
     date: "2027-03-20",
     time: "12:30",
     durationHours: 2,
-    price: 25,
+    price: 1000,
     mode: "Online",
     teacherSlug: "priya-menon",
     summary:

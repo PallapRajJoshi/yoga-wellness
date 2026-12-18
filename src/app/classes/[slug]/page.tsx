@@ -36,11 +36,11 @@ export async function generateMetadata({ params }: Params) {
   const { slug } = await params;
   const c = getClass(slug);
   if (!c) return {};
-  const title = `${c.name} Classes Online & Pokhara | YogaWellness`;
+  const title = `${c.name} Classes Online & Noida | Wellness with Jayanti`;
   return pageMetadata({
-    title: title.length <= 60 ? title : `${c.name} Classes | YogaWellness`,
+    title: title.length <= 60 ? title : `${c.name} Classes | Wellness with Jayanti`,
     description:
-      `${c.short} ${c.level}, ${c.durationMinutes} minutes. Live online or in our Pokhara studio.`.slice(
+      `${c.short} ${c.level}, ${c.durationMinutes} minutes. Live online or in our Noida studio.`.slice(
         0,
         155,
       ),
@@ -126,8 +126,7 @@ export default async function ClassStylePage({ params }: Params) {
             <p className="measure mt-6 text-lg text-charcoal/90">{c.description}</p>
             {c.extraNote && (
               <p className="mt-6 flex items-start gap-3 rounded-2xl bg-white p-4 text-base">
-                <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-terracotta-deep" />{" "}
-                {c.extraNote}
+                <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-sage-deep" /> {c.extraNote}
               </p>
             )}
             {c.healthNote && <HealthNote className="mt-6" />}
@@ -174,7 +173,7 @@ export default async function ClassStylePage({ params }: Params) {
           id="times-heading"
           eyebrow="This week"
           title={`${c.name} times`}
-          text="Times in Nepal time. Online classes also show your local time."
+          text="Times in India time. Online classes also show your local time."
         />
         {times.length === 0 ? (
           <p>No {c.name} classes this week. Message us and we will let you know when it returns.</p>
@@ -241,7 +240,7 @@ export default async function ClassStylePage({ params }: Params) {
 
       <CTABand
         title={`Try ${c.name}`}
-        text="Your first class is free. Book a time that suits you, online or in Pokhara."
+        text="Your first class is free. Book a time that suits you, online or in Noida."
         primary={{ label: "Book your free class", href: "#times" }}
         secondary={{ label: "Ask on WhatsApp", href: "whatsapp" }}
       />

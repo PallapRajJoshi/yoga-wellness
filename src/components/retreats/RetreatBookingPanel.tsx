@@ -18,7 +18,7 @@ export function RetreatBookingPanel({ retreat }: { retreat: Retreat }) {
       </h2>
       <p className="mt-3">
         from{" "}
-        <span className="font-display text-4xl text-terracotta-deep">
+        <span className="font-display text-4xl text-sage-deep">
           {formatPrice(retreat.fromPrice)}
         </span>{" "}
         <span className="text-base text-charcoal/75">per person</span>

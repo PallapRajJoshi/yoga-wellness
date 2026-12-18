@@ -25,18 +25,18 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.siteUrl),
   title: {
-    default: `Yoga Classes Online & in Nepal | ${site.name}`,
+    default: `Yoga Classes Online & in India | ${site.name}`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
   icons: { icon: "/favicon.ico", apple: "/images/logo.svg" },
-  openGraph: { siteName: site.name, type: "website", locale: "en_GB", images: [site.ogImage] },
+  openGraph: { siteName: site.name, type: "website", locale: "en_IN", images: [site.ogImage] },
   twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#EFE6D8",
+  themeColor: "#E8F0E4",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -2,8 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import type { DayKey } from "@/types";
-import { site } from "@/data/site";
-import { toLocalSlot } from "@/lib/format";
+import { isIndiaZone, toLocalSlot } from "@/lib/format";
 
 const subscribe = () => () => {};
 const getZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -14,7 +13,7 @@ export function useVisitorTimeZone() {
   return useSyncExternalStore(subscribe, getZone, getServerZone);
 }
 
-/** "Your time: 8:45 pm Sun" for visitors outside Nepal. Renders nothing in Nepal or on the server. */
+/** "Your time: 8:45 pm Sun" for visitors outside India. Renders nothing in India or on the server. */
 export function LocalTime({
   day,
   time,
@@ -25,7 +24,7 @@ export function LocalTime({
   className?: string;
 }) {
   const zone = useVisitorTimeZone();
-  if (!zone || zone === site.timeZone || zone === "Asia/Katmandu") return null;
+  if (!zone || isIndiaZone(zone)) return null;
   const local = toLocalSlot(day, time, zone);
   return (
     <span className={className}>

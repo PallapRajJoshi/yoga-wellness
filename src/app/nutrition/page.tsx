@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Info } from "lucide-react";
-import { nutritionPage as copy, nutritionPrograms } from "@/data/nutrition";
+import { nutritionPage as copy, nutritionPlates, nutritionPrograms } from "@/data/nutrition";
 import { recipes } from "@/data/recipes";
 import { wellnessPlans } from "@/data/wellnessPlans";
 import { pageMetadata } from "@/lib/seo";
@@ -14,6 +14,7 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { PageHero } from "@/components/shared/PageHero";
 import { DailyGuide } from "@/components/nutrition/DailyGuide";
 import { DietPlanFinder } from "@/components/nutrition/DietPlanFinder";
+import { MealShowcase } from "@/components/nutrition/MealShowcase";
 import { NutrientGrid } from "@/components/nutrition/NutrientGrid";
 import { NutritionProgramCard } from "@/components/nutrition/NutritionProgramCard";
 import { RecipeBrowser } from "@/components/nutrition/RecipeBrowser";
@@ -24,6 +25,7 @@ const jumpLinks = [
   { label: "Programs", href: "#programs" },
   { label: "Plan finder", href: "#plan-finder" },
   { label: "Daily guide", href: "#daily-guide" },
+  { label: "Real plates", href: "#real-plates" },
   { label: "Recipes", href: "#recipes" },
 ];
 
@@ -99,6 +101,21 @@ export default function NutritionPage() {
         <DailyGuide />
         <h3 className="mb-6 mt-16 text-3xl md:text-4xl">The building blocks of a balanced plate</h3>
         <NutrientGrid />
+      </Section>
+
+      <Section
+        id="real-plates"
+        tone="white"
+        labelledBy="plates-heading"
+        className="scroll-mt-20 overflow-x-clip"
+      >
+        <SectionHeading
+          id="plates-heading"
+          eyebrow={nutritionPlates.eyebrow}
+          title={nutritionPlates.title}
+          text={nutritionPlates.text}
+        />
+        <MealShowcase plates={nutritionPlates.plates} />
       </Section>
 
       <Section id="recipes" tone="sand-50" labelledBy="recipes-heading" className="scroll-mt-20">

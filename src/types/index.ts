@@ -44,7 +44,7 @@ export type Class = YogaClass;
 export interface ScheduleItem {
   id: string;
   day: DayKey;
-  time: string; // 24h "HH:MM", Nepal time (UTC+5:45)
+  time: string; // 24h "HH:MM", India time (UTC+5:30)
   classSlug: string;
   teacherSlug: string;
   level: Level;
@@ -82,14 +82,16 @@ export interface Teacher {
   /** Normalised styles used by the teacher filters. */
   filterStyles: TeacherStyle[];
   languages: string[];
-  yearsTeaching: number;
+  /** Leave out until confirmed. Hidden on the site when missing. */
+  yearsTeaching?: number;
   training: string[];
   /** Short bio, about 40 words. */
   bio: string;
   /** "My approach", first person, 120 to 160 words. */
   approach: string[];
   quote: string;
-  favouritePractice: Step;
+  /** Leave out if there is nothing real to say. The block is hidden when missing. */
+  favouritePractice?: Step;
   basedIn: string;
   image: ImageAsset;
   instagram: string;
@@ -144,7 +146,7 @@ export interface Workshop {
   slug: string;
   title: string;
   date: string; // ISO date
-  time: string; // "HH:MM" Nepal time
+  time: string; // "HH:MM" India time
   durationHours: number;
   price: number;
   mode: Mode;
@@ -197,7 +199,7 @@ export interface PricingPlan {
   price: number;
   /** Total per year when billed yearly. */
   yearlyPrice?: number;
-  /** Second price shown under the main one, e.g. "$12 in person". */
+  /** Second price shown under the main one, e.g. "₹500 in person". */
   altPrice?: string;
   unit: string;
   features: string[];

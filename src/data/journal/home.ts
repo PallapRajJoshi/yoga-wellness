@@ -128,7 +128,7 @@ export const homePosts: Post[] = [
     },
     healthNote: true,
     intro:
-      "Ayurveda, the traditional wellbeing system of India and Nepal, places great value on daily rhythm. Its word for this is dinacharya, the daily routine. The idea is simple: when we wake, eat, move and rest at fairly steady times, life often feels a little more balanced. You do not need to adopt everything at once. Try one habit for a week, then add another. Ayurveda is lifestyle guidance, not a replacement for medical care.",
+      "Ayurveda, the traditional wellbeing system of India, places great value on daily rhythm. Its word for this is dinacharya, the daily routine. The idea is simple: when we wake, eat, move and rest at fairly steady times, life often feels a little more balanced. You do not need to adopt everything at once. Try one habit for a week, then add another. Ayurveda is lifestyle guidance, not a replacement for medical care.",
     sections: [
       {
         id: "morning",

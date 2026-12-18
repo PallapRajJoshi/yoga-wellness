@@ -39,14 +39,14 @@ export function localBusinessSchema(): Json {
     url: site.siteUrl,
     image: site.heroPoster.src,
     email: site.email,
-    priceRange: "$$",
+    priceRange: "₹₹",
     address: {
       "@type": "PostalAddress",
-      streetAddress: site.address.street,
+      ...(site.address.street ? { streetAddress: site.address.street } : {}),
       addressLocality: site.address.city,
       addressRegion: site.address.region,
-      postalCode: site.address.postalCode,
-      addressCountry: "NP",
+      ...(site.address.postalCode ? { postalCode: site.address.postalCode } : {}),
+      addressCountry: "IN",
     },
     geo: { "@type": "GeoCoordinates", ...site.geo },
   };
@@ -66,7 +66,7 @@ export function eventSchema(r: Retreat): Json {
     location: {
       "@type": "Place",
       name: r.location,
-      address: { "@type": "PostalAddress", addressLocality: r.location, addressCountry: "NP" },
+      address: { "@type": "PostalAddress", addressLocality: r.location, addressCountry: "IN" },
     },
     organizer: { "@type": "Organization", name: site.name, url: site.siteUrl },
     offers: r.rooms.map((room) => ({
@@ -198,7 +198,7 @@ export function workshopEventSchema(w: Workshop, teacher?: Teacher): Json {
     "@type": "Event",
     name: w.title,
     description: w.summary,
-    startDate: `${w.date}T${w.time}:00+05:45`,
+    startDate: `${w.date}T${w.time}:00+05:30`,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: mixed
       ? "https://schema.org/MixedEventAttendanceMode"
@@ -214,7 +214,7 @@ export function workshopEventSchema(w: Workshop, teacher?: Teacher): Json {
           address: {
             "@type": "PostalAddress",
             addressLocality: site.address.city,
-            addressCountry: "NP",
+            addressCountry: "IN",
           },
         },
     performer: teacher ? { "@type": "Person", name: teacher.name } : undefined,

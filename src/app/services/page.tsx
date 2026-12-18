@@ -78,7 +78,7 @@ export default function ServicesPage() {
                       <span className="flex flex-1 flex-col p-6">
                         <span className="font-display text-2xl leading-tight">{p.title}</span>
                         <span className="mt-2 flex-1 text-base text-charcoal/80">{p.summary}</span>
-                        <span className="mt-4 inline-flex items-center gap-2 font-semibold text-terracotta-deep">
+                        <span className="mt-4 inline-flex items-center gap-2 font-semibold text-sage-deep">
                           View program and assessment
                           <ArrowRight
                             aria-hidden

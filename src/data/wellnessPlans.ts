@@ -1,7 +1,7 @@
 import type { WellnessPlan } from "@/types";
 import { unsplash } from "./site";
 
-/** Combined Yoga + Nutrition programs. Prices are SAMPLE figures in USD. */
+/** Combined Yoga + Nutrition programs. Prices are SAMPLE figures in Indian rupees (INR). */
 export const wellnessPlansPage = {
   meta: {
     title: "Wellness Plans | Yoga and nutrition together",
@@ -49,7 +49,7 @@ export const wellnessPlans: WellnessPlan[] = [
     sessions: "3 live classes a week + fortnightly nutrition check-ins",
     yoga: ["Vinyasa and Hatha classes", "Short home practices for busy days"],
     nutrition: ["Weight Management program", "Balanced plate guide"],
-    price: 249,
+    price: 10500,
     priceUnit: "for 12 weeks",
     image: {
       src: unsplash("1599901860904-17e6ed7083a0", 1400),
@@ -72,7 +72,7 @@ export const wellnessPlans: WellnessPlan[] = [
     sessions: "2 live classes a week + 2 nutrition check-ins",
     yoga: ["Meditation and Pranayama", "Yin and Yoga Nidra"],
     nutrition: ["Mindful eating guide", "General Wellness Nutrition"],
-    price: 149,
+    price: 6500,
     priceUnit: "for 6 weeks",
     image: {
       src: unsplash("1510894347713-fc3ed6fdf539", 1400),
@@ -94,7 +94,7 @@ export const wellnessPlans: WellnessPlan[] = [
     sessions: "2 to 3 live classes a week + monthly check-ins",
     yoga: ["Hatha and Gentle Beginners classes", "Himalayan Morning Flow"],
     nutrition: ["Healthy Eating Habits program", "Recipe pack"],
-    price: 179,
+    price: 7800,
     priceUnit: "for 8 weeks",
     image: {
       src: unsplash("1540189549336-e6e99c3679fe", 1400),
@@ -116,7 +116,7 @@ export const wellnessPlans: WellnessPlan[] = [
     sessions: "3 live classes a week + fortnightly check-ins",
     yoga: ["Yin and mobility sessions", "Back Care for gentle support"],
     nutrition: ["Sports & Fitness Nutrition basics", "Hydration plan"],
-    price: 199,
+    price: 8500,
     priceUnit: "for 8 weeks",
     image: {
       src: unsplash("1575052814086-f385e2e2ad1b", 1400),
@@ -138,7 +138,7 @@ export const wellnessPlans: WellnessPlan[] = [
     sessions: "Unlimited live classes + monthly private + weekly check-ins",
     yoga: ["All live classes", "1 private session each month"],
     nutrition: ["Personalised nutrition plan", "One Yoga Nidra or sound session"],
-    price: 449,
+    price: 19500,
     priceUnit: "for 12 weeks",
     image: {
       src: unsplash("1544367567-0f2fcb009e0b", 1400),

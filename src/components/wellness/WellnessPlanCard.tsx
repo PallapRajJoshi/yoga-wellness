@@ -32,7 +32,7 @@ export function WellnessPlanCard({
           className="object-cover transition-transform duration-700 ease-[var(--ease-calm)] group-hover:scale-105"
         />
         {plan.featured && (
-          <Badge tone="terracotta" className="absolute left-5 top-5">
+          <Badge tone="leaf" className="absolute left-5 top-5">
             Most popular
           </Badge>
         )}
@@ -54,7 +54,7 @@ export function WellnessPlanCard({
             </ul>
           </div>
           <div className="rounded-2xl bg-sand-50 p-4">
-            <p className="flex items-center gap-2 font-medium text-terracotta-deep">
+            <p className="flex items-center gap-2 font-medium text-sage-deep">
               <Apple aria-hidden className="size-4" /> Nutrition
             </p>
             <ul className="mt-2 flex flex-col gap-1 text-sm">
@@ -83,7 +83,7 @@ export function WellnessPlanCard({
               <CalendarRange aria-hidden className="size-4 text-sage-deep" />
               {plan.duration} · {plan.sessions}
             </p>
-            <p className="mt-1 font-display text-3xl text-terracotta-deep">
+            <p className="mt-1 font-display text-3xl text-sage-deep">
               {formatPrice(plan.price)}{" "}
               <span className="font-sans text-sm text-charcoal/75">{plan.priceUnit}</span>
             </p>

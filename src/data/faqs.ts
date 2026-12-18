@@ -49,7 +49,7 @@ export const faqGroups: FAQGroup[] = [
       {
         question: "Which time zone are classes in?",
         answer:
-          "Our schedule is set in Nepal time (UTC+5:45). On the Classes page, online class times are also shown in your own local time zone automatically.",
+          "Our schedule is set in India time (UTC+5:30). On the Classes page, online class times are also shown in your own local time zone automatically.",
       },
       {
         question: "Can I join with my camera off?",
@@ -85,12 +85,12 @@ export const faqGroups: FAQGroup[] = [
       {
         question: "Is the altitude a problem?",
         answer:
-          "Our retreats are between about 800 m (Pokhara) and 2,100 m (Nagarkot). Most people feel fine. Take it easy on arrival and drink plenty of water. If you have a heart or lung condition, please consult a healthcare professional before booking.",
+          "Our retreats are between about 350 m (Rishikesh) and 2,200 m (Mukteshwar). Most people feel fine. Take it easy on arrival and drink plenty of water. If you have a heart or lung condition, please consult a healthcare professional before booking.",
       },
       {
         question: "What is the food like?",
         answer:
-          "Fresh, vegetarian and mostly local: Nepali dal bhat, seasonal vegetables, fruit, yoghurt and herbal teas. We happily cater for vegan, gluten-free and other dietary needs.",
+          "Fresh, vegetarian and mostly local: dal, rice, rotis, seasonal vegetables, fruit, yoghurt and herbal teas. We happily cater for vegan, gluten-free and other dietary needs.",
       },
       {
         question: "Can I come alone?",
@@ -103,9 +103,9 @@ export const faqGroups: FAQGroup[] = [
           "Most venues have Wi-Fi in shared areas, though it can be slow in the mountains. On the silent retreat, phones are kept safely by the team, with an emergency number shared with your family.",
       },
       {
-        question: "How do I get there from Kathmandu?",
+        question: "How do I get there from Delhi?",
         answer:
-          "For Pokhara, take a 25-minute domestic flight or a scenic 7-hour drive; we can help book either. Nagarkot and the Kathmandu Valley retreats include transfers from Kathmandu.",
+          "Rishikesh is about 5 to 6 hours by road from Delhi, or you can fly to Dehradun and drive for about 45 minutes. Mukteshwar is reached from Kathgodam station, Dharamshala from Gaggal airport or Pathankot station, and Jaipur has its own airport and trains from Delhi. We help arrange transfers for every retreat.",
       },
     ],
   },
@@ -115,12 +115,12 @@ export const faqGroups: FAQGroup[] = [
     items: [
       {
         question: "Which payment methods do you accept?",
-        answer: "Major cards and PayPal online, and cash or card at our Pokhara studio.",
+        answer: "UPI, major cards and PayPal online, and cash, UPI or card at our Noida studio.",
       },
       {
-        question: "Are prices in USD?",
+        question: "Are prices in rupees?",
         answer:
-          "Yes, all prices are shown in US dollars. Your bank converts the amount if you pay in another currency.",
+          "Yes, all prices are shown in Indian rupees (INR). If you pay from another country, your bank converts the amount.",
       },
       {
         question: "Can I pay in instalments for retreats?",

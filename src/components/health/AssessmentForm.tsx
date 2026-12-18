@@ -239,7 +239,7 @@ export function AssessmentForm({ program }: { program: HealthProgram }) {
                   <label
                     key={o}
                     className={cn(
-                      "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-base transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-terracotta-deep",
+                      "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-base transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-sage-deep",
                       on
                         ? "border-charcoal bg-charcoal text-white"
                         : "border-charcoal/20 bg-white hover:border-sage-deep hover:bg-sage-100",
@@ -278,7 +278,7 @@ export function AssessmentForm({ program }: { program: HealthProgram }) {
             <FieldWrapper id={fid} label={f.label} error={fileError}>
               <label
                 className={cn(
-                  "flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-charcoal/20 bg-sand-50 px-6 py-8 text-center transition-colors hover:border-sage-deep hover:bg-sage-100 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-terracotta-deep",
+                  "flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-charcoal/20 bg-sand-50 px-6 py-8 text-center transition-colors hover:border-sage-deep hover:bg-sage-100 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-sage-deep",
                 )}
               >
                 <Upload aria-hidden className="size-6 text-sage-deep" />

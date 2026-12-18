@@ -29,7 +29,7 @@ export function TeacherCard({
       className={cn(
         "group relative h-full rounded-[var(--radius-image)] transition-[transform,box-shadow] duration-500 ease-[var(--ease-calm)] focus-within:-translate-y-1 hover:-translate-y-1",
         detailed && "bg-white p-3 pb-5 hover:shadow-[0_24px_48px_-24px_rgb(46_46_46/0.3)]",
-        highlighted && "ring-2 ring-terracotta ring-offset-4 ring-offset-sand-50",
+        highlighted && "ring-2 ring-leaf ring-offset-4 ring-offset-sand-50",
       )}
     >
       <div className="relative aspect-[4/5] overflow-hidden rounded-[calc(var(--radius-image)-6px)] bg-sage-100">
@@ -48,7 +48,7 @@ export function TeacherCard({
           </div>
         )}
         {highlighted && (
-          <Badge tone="terracotta" className="absolute left-3 top-3">
+          <Badge tone="leaf" className="absolute left-3 top-3">
             Good match
           </Badge>
         )}
@@ -58,7 +58,7 @@ export function TeacherCard({
           <Heading className="text-2xl md:text-[1.75rem]">
             <Link
               href={`/teachers/${teacher.slug}`}
-              className="after:absolute after:inset-0 after:rounded-[var(--radius-image)] focus-visible:outline-none group-hover:text-sage-deep [&:focus-visible]:after:outline-2 [&:focus-visible]:after:outline-offset-4 [&:focus-visible]:after:outline-terracotta-deep"
+              className="after:absolute after:inset-0 after:rounded-[var(--radius-image)] focus-visible:outline-none group-hover:text-sage-deep [&:focus-visible]:after:outline-2 [&:focus-visible]:after:outline-offset-4 [&:focus-visible]:after:outline-sage-deep"
             >
               {teacher.name}
             </Link>
@@ -83,7 +83,8 @@ export function TeacherCard({
           </ul>
           <p className="mt-3 flex items-center gap-2 text-sm text-charcoal/80">
             <Languages aria-hidden className="size-4 text-sage-deep" />
-            {teacher.languages.join(", ")} · {teacher.yearsTeaching} years teaching
+            {teacher.languages.join(", ")}
+            {teacher.yearsTeaching ? ` · ${teacher.yearsTeaching} years teaching` : ""}
           </p>
         </div>
       )}

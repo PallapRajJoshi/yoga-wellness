@@ -15,7 +15,7 @@ export function HealthyAgeing() {
   const program = getHealthProgram("healthy-ageing");
   return (
     <Section id="healthy-ageing" tone="sage" labelledBy="ageing-heading" className="scroll-mt-20">
-      <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="grid gap-12 lg:grid-cols-2 lg:items-stretch lg:gap-16">
         <div>
           <SectionHeading
             id="ageing-heading"
@@ -53,13 +53,14 @@ export function HealthyAgeing() {
           </div>
         </div>
         {program && (
-          <div className="relative">
+          <div className="relative lg:min-h-[34rem]">
+            {/* Stacked on small screens; on desktop the photo fills the height of the text column. */}
             <RevealImage
               image={program.image}
               sizes="(min-width: 1024px) 45vw, 100vw"
-              className="aspect-[4/5] rounded-[var(--radius-image)]"
+              className="aspect-[4/5] rounded-[var(--radius-image)] lg:absolute lg:inset-0 lg:aspect-auto"
             />
-            <div className="absolute -bottom-6 right-4 max-w-xs rounded-2xl bg-white p-5 shadow-[0_20px_40px_-24px_rgb(46_46_46/0.45)] sm:-right-4">
+            <div className="mt-4 rounded-2xl bg-white p-5 shadow-[0_20px_40px_-24px_rgb(46_46_46/0.45)] sm:absolute sm:-bottom-6 sm:-right-4 sm:mt-0 sm:max-w-xs">
               <p className="eyebrow">Program</p>
               <p className="mt-1 font-display text-2xl leading-tight">{program.title}</p>
               <p className="mt-1 text-sm text-charcoal/80">{program.summary}</p>

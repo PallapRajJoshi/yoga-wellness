@@ -21,7 +21,7 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   return (
-    <div className={cn("mb-10 md:mb-14", align === "center" && "mx-auto text-center", className)}>
+    <div className={cn("section-heading", align === "center" && "mx-auto text-center", className)}>
       {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
       <Tag
         id={id}

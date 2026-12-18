@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Params) {
   const { slug } = await params;
   const p = getHealthProgram(slug);
   if (!p) return {};
-  const title = `${p.title} | Jayanti Wellness`;
+  const title = `${p.title} | Wellness with Jayanti`;
   return pageMetadata({
     title: title.length <= 60 ? title : p.title,
     description: p.summary.slice(0, 155),
@@ -148,7 +148,7 @@ export default async function HealthProgramPage({ params }: Params) {
                 >
                   <span className="font-display text-2xl">{r.title}</span>
                   <span className="mt-2 flex-1 text-sm text-charcoal/80">{r.summary}</span>
-                  <span className="mt-4 inline-flex items-center gap-2 font-semibold text-terracotta-deep">
+                  <span className="mt-4 inline-flex items-center gap-2 font-semibold text-sage-deep">
                     View program
                     <ArrowRight
                       aria-hidden

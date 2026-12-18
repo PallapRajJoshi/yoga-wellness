@@ -25,7 +25,7 @@ export const classesMenu: (NavLink & { description: string })[] = [
   },
   { label: "Workshops", href: "/workshops", description: "Go deeper in 2 to 3 hours" },
   { label: "Online Studio", href: "/online-studio", description: "Live and on-demand from home" },
-  { label: "Retreats", href: "/retreats", description: "Yoga holidays in Nepal" },
+  { label: "Retreats", href: "/retreats", description: "Yoga holidays in India" },
 ];
 
 export const nutritionMenu: (NavLink & { description: string })[] = [
@@ -79,7 +79,7 @@ export const plansMenu: (NavLink & { description: string })[] = [
 
 export const aboutMenu: (NavLink & { description: string })[] = [
   { label: "Meet Jayanti", href: "/#meet-jayanti", description: "Your yoga and nutrition guide" },
-  { label: "Our story", href: "/about", description: "How YogaWellness began" },
+  { label: "Our story", href: "/about", description: "How Wellness with Jayanti began" },
   { label: "Resources", href: "/resources", description: "Articles, recipes and guides" },
   { label: "Teachers", href: "/teachers", description: "Meet our team" },
   { label: "Testimonials", href: "/testimonials", description: "What students say" },
@@ -91,7 +91,7 @@ export const aboutMenu: (NavLink & { description: string })[] = [
 export const classesMenuFeature: MenuFeature = {
   eyebrow: "New here?",
   title: "Your first class is free",
-  text: "Gentle, beginner-friendly classes every day, online or in Pokhara.",
+  text: "Gentle, beginner-friendly classes every day, online or in Noida.",
   cta: "Find a class",
   href: "/classes#schedule",
   image: {

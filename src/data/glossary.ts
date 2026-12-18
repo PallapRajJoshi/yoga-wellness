@@ -20,7 +20,8 @@ export const glossary: GlossaryTerm[] = [
   {
     term: "Namaste",
     pronunciation: "nah-mah-STAY",
-    definition: 'A respectful greeting used in Nepal and India, meaning roughly "I bow to you".',
+    definition:
+      'A respectful greeting used across India and Nepal, meaning roughly "I bow to you".',
   },
   {
     term: "Om",

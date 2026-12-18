@@ -67,7 +67,7 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
             dragElastic={0.2}
             onDragEnd={onDragEnd}
           >
-            <Quote aria-hidden className="mx-auto size-10 text-terracotta" />
+            <Quote aria-hidden className="mx-auto size-10 text-leaf" />
             <blockquote className="mt-6 font-display text-3xl leading-snug md:text-[2.5rem]">
               <p>&ldquo;{t.quote}&rdquo;</p>
             </blockquote>
@@ -99,7 +99,7 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
                 <span
                   className={cn(
                     "block h-2 rounded-full transition-all duration-500",
-                    i === index ? "w-6 bg-terracotta-deep" : "w-2 bg-charcoal/30",
+                    i === index ? "w-6 bg-sage-deep" : "w-2 bg-charcoal/30",
                   )}
                 />
                 <span className="sr-only">Show testimonial {i + 1}</span>

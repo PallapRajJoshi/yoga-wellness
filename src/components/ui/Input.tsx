@@ -26,7 +26,7 @@ export function FieldWrapper({ id, label, error, className, children }: FieldWra
 }
 
 export const fieldClasses =
-  "min-h-12 w-full rounded-2xl border border-charcoal/20 bg-white px-4 py-3 text-base text-charcoal placeholder:text-charcoal/55 transition-colors focus:border-sage-deep focus-visible:outline-terracotta-deep aria-[invalid=true]:border-terracotta-deep";
+  "min-h-12 w-full rounded-2xl border border-charcoal/20 bg-white px-4 py-3 text-base text-charcoal placeholder:text-charcoal/55 transition-colors focus:border-sage-deep focus-visible:outline-sage-deep aria-[invalid=true]:border-terracotta-deep";
 
 type InputProps = Omit<ComponentPropsWithoutRef<"input">, "id"> & {
   id: string;

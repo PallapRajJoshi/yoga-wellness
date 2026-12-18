@@ -49,7 +49,7 @@ export default function ClassesPage() {
               key={item.title}
               className="rounded-[var(--radius-card)] bg-white p-6"
             >
-              <span aria-hidden className="font-display text-5xl text-terracotta">
+              <span aria-hidden className="font-display text-5xl text-leaf">
                 {i + 1}
               </span>
               <h3 className="mt-3 text-2xl">{item.title}</h3>

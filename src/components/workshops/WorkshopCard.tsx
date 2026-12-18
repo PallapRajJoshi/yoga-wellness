@@ -10,7 +10,7 @@ import { buttonClasses } from "@/components/ui/Button";
 const modeIcon = { Online: Monitor, "In person": MapPin, Both: Shuffle } as const;
 const modeLabel = {
   Online: "Online",
-  "In person": "In person, Pokhara",
+  "In person": "In person, Noida",
   Both: "Online and in person",
 } as const;
 
@@ -46,7 +46,7 @@ export function WorkshopCard({
         <div className="flex flex-1 flex-col">
           <h3 className="text-2xl leading-tight">{w.title}</h3>
           <p className="mt-1 text-sm text-charcoal/80">
-            <time dateTime={w.date}>{d.weekday}</time>, {formatTime(w.time)} Nepal time
+            <time dateTime={w.date}>{d.weekday}</time>, {formatTime(w.time)} India time
             {teacher && (
               <>
                 {" · with "}
@@ -67,7 +67,7 @@ export function WorkshopCard({
             <Badge tone="outline">
               <Clock aria-hidden className="size-3.5" /> {w.durationHours} hours
             </Badge>
-            <span className="ml-auto font-display text-2xl text-terracotta-deep">
+            <span className="ml-auto font-display text-2xl text-sage-deep">
               {formatPrice(w.price)}
             </span>
           </div>

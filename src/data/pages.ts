@@ -1,17 +1,19 @@
+import { jayantiPhotos } from "./jayanti";
+import { nutritionPlates } from "./nutrition";
 import { unsplash } from "./site";
 
 /** Copy for inner pages. Edit text here without touching layout. */
 
 export const classesPage = {
   meta: {
-    title: "Yoga Classes Online & in Pokhara | YogaWellness",
+    title: "Yoga Classes Online & in Noida | Wellness with Jayanti",
     description:
-      "Live Hatha, Vinyasa, Yin, prenatal, meditation and breathwork classes. Beginner friendly, online or in our Pokhara studio.",
+      "Live Hatha, Vinyasa, Yin, prenatal, meditation and breathwork classes. Beginner friendly, online or in our Noida studio.",
   },
   eyebrow: "Classes and schedule",
   title: "Classes for every kind of day",
   intro:
-    "Small, friendly classes, live online or in our studio by Phewa Lake. Filter the week to find your time, style and pace.",
+    "Small, friendly classes, live online or in our Noida studio. Filter the week to find your time, style and pace.",
   stylesEyebrow: "Class styles",
   stylesTitle: "Find the style that suits you",
   cta: {
@@ -23,7 +25,7 @@ export const classesPage = {
 
 export const onlineStudioPage = {
   meta: {
-    title: "Online Yoga Studio & Live Classes | YogaWellness",
+    title: "Online Yoga Studio & Live Classes | Wellness with Jayanti",
     description:
       "Live and on-demand Himalayan yoga from anywhere. Beginner friendly classes, breathwork and meditation. Start a 7-day free trial.",
   },
@@ -71,7 +73,7 @@ export const onlineStudioPage = {
       "An on-demand library, from 10 to 75 minutes",
       "One live workshop every month",
       "Beginner foundations course",
-      "10% off all retreats in Nepal",
+      "10% off all retreats in India",
       "Cancel any time, no fees",
     ],
   },
@@ -84,11 +86,11 @@ export const onlineStudioPage = {
 
 export const retreatsPage = {
   meta: {
-    title: "Yoga Retreats in Nepal 2027 | YogaWellness",
+    title: "Yoga Retreats in India 2027 | Wellness with Jayanti",
     description:
-      "Small-group Himalayan yoga retreats in Pokhara, Nagarkot and the Annapurna foothills. Beginner friendly, local teachers.",
+      "Small-group yoga retreats in Rishikesh, Mukteshwar and Dharamshala, plus a beginner holiday in Jaipur. Beginner friendly, local teachers.",
   },
-  eyebrow: "Retreats in Nepal",
+  eyebrow: "Retreats in India",
   title: "Slow days in the Himalayas",
   intro:
     "Small groups, local teachers, simple food and wide mountain views. Every retreat welcomes beginners.",
@@ -105,48 +107,44 @@ export const retreatsPage = {
 
 export const aboutPage = {
   meta: {
-    title: "About Us: Himalayan Roots | YogaWellness",
+    title: "About Jayanti | Wellness with Jayanti",
     description:
-      "Founded by Anjali Sharma, YogaWellness shares simple, authentic Himalayan yoga and wellness online and on retreat in Nepal.",
+      "Meet Jayanti, a certified Yoga Wellness Instructor trained in yoga, meditation, face yoga and nutrition, teaching online and in India.",
   },
-  eyebrow: "Our story",
-  title: "Rooted in the Himalayas, open to everyone",
+  eyebrow: "Jayanti's story",
+  title: "Yoga, breath and food, taught with care",
   intro:
-    "YogaWellness began with a grandmother, a terrace in the foothills and a slow morning breath.",
+    "Wellness with Jayanti is one teacher's practice: yoga, meditation and everyday nutrition, shared step by step and always at your pace.",
+  // REAL: the story below comes only from Jayanti's certificates (see data/jayanti.ts). It has no
+  // personal anecdotes. Add her own words about why she teaches once she has shared them.
   story: [
     {
-      title: "Where it began",
+      title: "Where the training began",
       text: [
-        "Our founder, Anjali Sharma, grew up in the Himalayan foothills, where her grandmother began every morning on the terrace, breathing slowly as the light reached the mountains. Anjali sat beside her long before she knew the word pranayama.",
-        "Years later, after training in India and Nepal, Anjali began teaching small classes for travellers and neighbours in Pokhara. She taught yoga the way she had learned it: as a gentle daily ritual, not a workout. People came for one class and stayed for weeks.",
+        "Jayanti began her formal yoga teacher training at The Yogaguru Institute in 2016 and completed it in 2017. The course covered the philosophy and science of yoga, asana, pranayama, bandhas, mudras, meditation, human anatomy and physiology, and teaching methodology. In 2017 she placed third in the Institute's Yoga Teacher Training Examination.",
+        "In 2018 she conducted International Day of Yoga in Noida, organised by Surya Foundation and the International Naturopathy Organisation. Later that year The Yogaguru Institute gave her a Certificate of Appreciation for her contribution to organising its Yog Utsav event.",
       ],
-      image: {
-        src: unsplash("1526712318848-5f38e2740d44", 1200),
-        alt: "A quiet mountain village on a green hillside in Nepal",
-      },
+      image: jayantiPhotos.lakeTwist,
     },
     {
-      title: "Growing slowly",
+      title: "Still learning",
       text: [
-        "In 2014 Anjali opened a small studio by Phewa Lake. Rohan, a trekking guide turned teacher, joined to lead retreats in the hills. Tenzin brought his deep meditation practice and singing bowls, Maya her quiet Yin and Yoga Nidra, and Priya her patient prenatal and beginners classes.",
-        "When the world went online, so did we. Sam joined to teach evenings for Europe and the Americas, Dr. Kavita began sharing Ayurvedic routines, and Sita started our free community classes in Pokhara. Today students in around twenty-five countries practise with us.",
+        "In 2024 and 2025 Jayanti added a 300-hour Diploma in Yoga Teacher Training (a Yoga Alliance USA programme) at Arogya Yogshala, certification as a Yoga Wellness Instructor under the Yoga Certification Board scheme of India's Ministry of AYUSH, and Face Yoga Teacher Training.",
+        "In 2026 she completed a Diet & Nutrition certification course, with honors. Today her sessions bring yoga, meditation, breathwork and everyday food guidance together, always at the pace of the person in front of her.",
       ],
-      image: {
-        src: unsplash("1545389336-cf090694435e", 1200),
-        alt: "Students practising together in a calm, sunlit yoga studio",
-      },
+      image: nutritionPlates.plates[0].image,
     },
   ],
   founder: {
-    eyebrow: "Our founder",
-    title: "A note from Anjali",
-    teacherSlug: "anjali-sharma",
+    eyebrow: "Your guide",
+    title: "A note from Jayanti",
+    teacherSlug: "jayanti",
   },
   philosophy: {
     eyebrow: "Our philosophy",
     title: "Simple, honest yoga",
     text: [
-      "Himalayan yoga is not about perfect postures. It is breath, attention and kindness, practised every day. We keep classes small, language simple and options generous.",
+      "Yoga is not about perfect postures. It is breath, attention and kindness, practised every day. We keep classes small, language simple and options generous.",
       "We do not promise transformation. We offer a calm space, steady guidance and time. What you find there is yours.",
     ],
   },
@@ -161,20 +159,30 @@ export const aboutPage = {
     },
     {
       title: "Community",
-      text: "A kind global community online, and free classes and local partnerships at home in Pokhara.",
+      text: "A kind, welcoming community, online and in person, where every question is welcome.",
     },
     {
       title: "Respect for tradition",
       text: "Our teachings come from the Himalayan roots of yoga, shared with care, context and gratitude.",
     },
   ],
+  // REAL: each line is dated by a certificate Jayanti supplied.
   timeline: [
-    { year: "2014", text: "Anjali opens a small studio by Phewa Lake in Pokhara." },
-    { year: "2016", text: "Our first retreat, with six guests and one very old jeep." },
-    { year: "2018", text: "Tenzin joins and our meditation and sound programme begins." },
-    { year: "2020", text: "We go online, and the Online Studio is born." },
-    { year: "2023", text: "Wellness services and free community classes begin." },
-    { year: "2026", text: "Over 4,000 students welcomed, online and in Nepal." },
+    { year: "2016", text: "Begins yoga teacher training at The Yogaguru Institute." },
+    {
+      year: "2017",
+      text: "Completes the course and places third in the teacher training examination.",
+    },
+    {
+      year: "2018",
+      text: "Conducts International Day of Yoga in Noida and helps organise Yog Utsav.",
+    },
+    { year: "2024", text: "Starts a 300-hour yoga teacher training diploma at Arogya Yogshala." },
+    {
+      year: "2025",
+      text: "Certified as a Yoga Wellness Instructor and completes Face Yoga Teacher Training.",
+    },
+    { year: "2026", text: "Completes a Diet & Nutrition certification course, with honors." },
   ],
   cta: {
     title: "Meet us on a free call",
@@ -185,9 +193,9 @@ export const aboutPage = {
 
 export const contactPage = {
   meta: {
-    title: "Contact Us | YogaWellness",
+    title: "Contact Us | Wellness with Jayanti",
     description:
-      "Questions about classes, retreats or membership? Write to us, message on WhatsApp or visit our studio in Pokhara, Nepal.",
+      "Questions about classes, retreats or membership? Write to us, message on WhatsApp or visit our studio in Noida, India.",
   },
   eyebrow: "Contact",
   title: "We would love to hear from you",
@@ -205,12 +213,12 @@ export const contactPage = {
     "Something else",
   ],
   success: "Thank you. Your message is on its way, and we will reply soon.",
-  mapLabel: "Our studio is on Lakeside Road, Pokhara, a short walk from Phewa Lake.",
+  mapLabel: "Write to us for the exact studio address and directions.",
 };
 
 export const freePlanPage = {
   meta: {
-    title: "Free 7-Day Morning Yoga Plan | YogaWellness",
+    title: "Free 7-Day Morning Yoga Plan | Wellness with Jayanti",
     description:
       "Seven gentle 15-minute morning practices with breath, movement and stillness. Free, beginner friendly, sent to your inbox.",
   },
@@ -232,21 +240,21 @@ export const freePlanPage = {
 
 export const testimonialsPage = {
   meta: {
-    title: "Student Stories & Reviews | YogaWellness",
+    title: "Student Stories & Reviews | Wellness with Jayanti",
     description:
-      "Read what students around the world say about our online yoga classes and Himalayan retreats in Nepal.",
+      "Read what students around the world say about our online yoga classes and Himalayan retreats in India.",
   },
   eyebrow: "Testimonials",
   title: "Stories from our students",
   intro:
-    "Kind words from people who practise with us, online and in Nepal. Shared with their permission.",
+    "Kind words from people who practise with us, online and in India. Shared with their permission.",
 };
 
 export const faqPage = {
   meta: {
-    title: "Frequently Asked Questions | YogaWellness",
+    title: "Frequently Asked Questions | Wellness with Jayanti",
     description:
-      "Answers about beginner yoga, online classes, retreats in Nepal, payments and cancellations at YogaWellness.",
+      "Answers about beginner yoga, online classes, retreats in India, payments and cancellations at Wellness with Jayanti.",
   },
   eyebrow: "FAQ",
   title: "Questions, gently answered",
@@ -255,9 +263,9 @@ export const faqPage = {
 
 export const journalPage = {
   meta: {
-    title: "Yoga Journal: Tips, Breath & Retreats | YogaWellness",
+    title: "Yoga Journal: Tips and Breath | Wellness with Jayanti",
     description:
-      "Simple guides to beginner yoga, breathwork, meditation, home practice and Himalayan retreats in Nepal.",
+      "Simple guides to beginner yoga, breathwork, meditation, home practice and Himalayan retreats in India.",
   },
   eyebrow: "Journal",
   title: "Notes from the mountains",
@@ -266,7 +274,7 @@ export const journalPage = {
 
 export const pricingPage = {
   meta: {
-    title: "Yoga Class & Membership Prices | YogaWellness",
+    title: "Yoga Class & Membership Prices | Wellness with Jayanti",
     description:
       "Simple, fair prices for drop-in classes, class packs, online membership and private sessions. Try the Online Studio free for 7 days.",
   },
@@ -297,14 +305,14 @@ export const legalPages: Record<
 > = {
   privacy: {
     title: "Privacy policy",
-    metaTitle: "Privacy Policy | YogaWellness",
-    description: "How YogaWellness collects, uses and protects your personal information.",
+    metaTitle: "Privacy Policy | Wellness with Jayanti",
+    description: "How Wellness with Jayanti collects, uses and protects your personal information.",
     updated: "2026-12-01",
     sections: [
       {
         heading: "Who we are",
         paragraphs: [
-          "YogaWellness is a yoga studio and retreat organiser based in Pokhara, Nepal. This policy explains how we look after your personal information when you visit our website, join a class or book a retreat.",
+          "Wellness with Jayanti is a yoga studio and retreat organiser based in Noida, India. This policy explains how we look after your personal information when you visit our website, join a class or book a retreat.",
         ],
       },
       {
@@ -342,8 +350,9 @@ export const legalPages: Record<
   },
   terms: {
     title: "Terms of use",
-    metaTitle: "Terms of Use | YogaWellness",
-    description: "The terms for using the YogaWellness website, classes, membership and retreats.",
+    metaTitle: "Terms of Use | Wellness with Jayanti",
+    description:
+      "The terms for using the Wellness with Jayanti website, classes, membership and retreats.",
     updated: "2026-12-01",
     sections: [
       {
@@ -362,7 +371,7 @@ export const legalPages: Record<
       {
         heading: "Bookings and payments",
         paragraphs: [
-          "Prices are shown in US dollars. Class bookings are confirmed when payment is received. Retreats are confirmed when your deposit is received, with the balance due 60 days before arrival.",
+          "Prices are shown in Indian rupees (INR). Class bookings are confirmed when payment is received. Retreats are confirmed when your deposit is received, with the balance due 60 days before arrival.",
         ],
       },
       {
@@ -387,9 +396,9 @@ export const legalPages: Record<
   },
   cancellation: {
     title: "Cancellation policy",
-    metaTitle: "Cancellation Policy | YogaWellness",
+    metaTitle: "Cancellation Policy | Wellness with Jayanti",
     description:
-      "How cancellations, transfers and refunds work for YogaWellness classes, memberships and retreats.",
+      "How cancellations, transfers and refunds work for Wellness with Jayanti classes, memberships and retreats.",
     updated: "2026-12-01",
     sections: [
       {
@@ -428,9 +437,9 @@ export const legalPages: Record<
 
 export const teachersPage = {
   meta: {
-    title: "Our Yoga Teachers | YogaWellness",
+    title: "Our Yoga Teachers | Wellness with Jayanti",
     description:
-      "Meet the YogaWellness teachers: Hatha, Vinyasa, Yin, prenatal, meditation, breathwork, Ayurveda and sound, online and in Pokhara.",
+      "Meet the Wellness with Jayanti teachers: Hatha, Vinyasa, Yin, prenatal, meditation, breathwork, Ayurveda and sound, online and in Noida.",
   },
   eyebrow: "Our teachers",
   title: "Meet the people who will guide you",
@@ -447,29 +456,29 @@ export const teachersPage = {
   },
   teach: {
     title: "Teach with us",
-    text: "Are you an experienced, caring teacher who would love to share Himalayan yoga online or in Pokhara? We would love to hear from you.",
+    text: "Are you an experienced, caring teacher who would love to share Himalayan yoga online or in Noida? We would love to hear from you.",
     label: "Get in touch",
   },
 };
 
 export const wellnessPage = {
   meta: {
-    title: "Wellness: Ayurveda, Sound & Breath | YogaWellness",
+    title: "Wellness: Ayurveda, Sound & Breath | Wellness with Jayanti",
     description:
-      "Ayurveda consultations, sound sessions, breathwork coaching, Yoga Nidra and wellness coaching, online or in Pokhara, Nepal.",
+      "Ayurveda consultations, sound sessions, breathwork coaching, Yoga Nidra and wellness coaching, online or in Noida, India.",
   },
   eyebrow: "Wellness",
   title: "Wellness beyond the mat",
   intro:
-    "Gentle, one-to-one and small-group sessions that support relaxation, routine and rest. Offered by experienced practitioners, online or in our Pokhara studio.",
+    "Gentle, one-to-one and small-group sessions that support relaxation, routine and rest. Offered by experienced practitioners, online or in our Noida studio.",
   note: "Our wellness services offer lifestyle guidance and relaxation. They are not medical treatment and do not replace the care of your doctor.",
 };
 
 export const privateSessionsPage = {
   meta: {
-    title: "Private Yoga Sessions Online & Pokhara | YogaWellness",
+    title: "Private Yoga Sessions Online | Wellness with Jayanti",
     description:
-      "Private 1:1, couples and corporate yoga sessions shaped around you. Online from $55 or in person in Pokhara. Book a free call.",
+      "Private 1:1, couples and corporate yoga sessions shaped around you. Online from ₹2,400 or in person in Noida. Book a free call.",
   },
   eyebrow: "Private sessions",
   title: "Yoga shaped entirely around you",
@@ -484,12 +493,12 @@ export const privateSessionsPage = {
 
 export const workshopsPage = {
   meta: {
-    title: "Yoga Workshops Online & in Pokhara | YogaWellness",
+    title: "Yoga Workshops Online & in Noida | Wellness with Jayanti",
     description:
       "Upcoming 2 to 3 hour workshops: pranayama, Yin and Yoga Nidra, handstands, Ayurveda, sound baths and yoga for desk workers.",
   },
   eyebrow: "Workshops",
   title: "Go a little deeper",
   intro:
-    "Two to three hours with one teacher and one theme. Small groups, plenty of questions and a practice to take home. Online, in Pokhara or both.",
+    "Two to three hours with one teacher and one theme. Small groups, plenty of questions and a practice to take home. Online, in Noida or both.",
 };

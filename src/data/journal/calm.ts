@@ -63,7 +63,7 @@ export const calmPosts: Post[] = [
       "Simple breathwork you can do at your desk, in a meeting break or on the way home. No mat required.",
     category: "Calm and breath",
     date: "2026-06-09",
-    authorSlug: "anjali-sharma",
+    authorSlug: "jayanti",
     tags: ["breathwork", "pranayama", "work"],
     image: {
       src: unsplash("1554244933-d876deb6b2ff", 1400),

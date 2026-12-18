@@ -278,7 +278,7 @@ export function DietPlanFinder() {
                 <label
                   key={o.value}
                   className={cn(
-                    "flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-terracotta-deep",
+                    "flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-sage-deep",
                     checked
                       ? "border-sage-deep bg-sage-100"
                       : "border-charcoal/15 hover:border-sage-deep/60",
@@ -413,7 +413,7 @@ function Chip({
   return (
     <label
       className={cn(
-        "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-base transition-[background-color,border-color,color,transform] duration-300 active:scale-95 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-terracotta-deep",
+        "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-base transition-[background-color,border-color,color,transform] duration-300 active:scale-95 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-sage-deep",
         checked
           ? "border-charcoal bg-charcoal text-white"
           : "border-charcoal/20 bg-white hover:border-sage-deep hover:bg-sage-100",

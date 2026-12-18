@@ -174,7 +174,7 @@ export function Header() {
         aria-hidden
         className={cn(
           "absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full",
-          overHero ? "bg-white" : "bg-terracotta",
+          overHero ? "bg-white" : "bg-leaf",
         )}
         transition={{ type: "spring", stiffness: 380, damping: 30 }}
       />
@@ -273,7 +273,7 @@ export function Header() {
                             </span>
                             <ArrowRight
                               aria-hidden
-                              className="size-4 -translate-x-2 text-terracotta-deep opacity-0 transition-[transform,opacity] duration-300 group-hover/item:translate-x-0 group-hover/item:opacity-100"
+                              className="size-4 -translate-x-2 text-sage-deep opacity-0 transition-[transform,opacity] duration-300 group-hover/item:translate-x-0 group-hover/item:opacity-100"
                             />
                           </Link>
                         </motion.li>

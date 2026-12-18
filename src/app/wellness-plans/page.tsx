@@ -56,7 +56,7 @@ export default function WellnessPlansPage() {
           id="plans-heading"
           eyebrow="Combined programs"
           title="Choose your wellness plan"
-          text="Every plan includes live classes with our teachers and friendly nutrition guidance. Sample prices in USD."
+          text="Every plan includes live classes with our teachers and friendly nutrition guidance. Sample prices in INR."
         />
         <ul className="flex flex-col gap-8">
           {wellnessPlans.map((plan, i) => (

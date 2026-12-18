@@ -46,7 +46,7 @@ export default function PrivateSessionsPage() {
                 )}
               >
                 {p.highlighted && (
-                  <Badge tone="terracotta" className="absolute right-6 top-6">
+                  <Badge tone="leaf" className="absolute right-6 top-6">
                     Most booked
                   </Badge>
                 )}

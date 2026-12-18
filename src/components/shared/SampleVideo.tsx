@@ -56,7 +56,7 @@ export function SampleVideo({
               onClick={() => setStarted(true)}
               className="group absolute inset-0 grid place-items-center"
             >
-              <span className="grid size-24 place-items-center rounded-full bg-white/95 text-terracotta-deep shadow-xl transition-transform duration-500 ease-[var(--ease-calm)] group-hover:scale-110">
+              <span className="grid size-24 place-items-center rounded-full bg-white/95 text-sage-deep shadow-xl transition-transform duration-500 ease-[var(--ease-calm)] group-hover:scale-110">
                 <Play aria-hidden className="ml-1 size-9" />
               </span>
               <span className="sr-only">Play: {title}</span>

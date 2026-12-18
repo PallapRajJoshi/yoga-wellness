@@ -70,7 +70,7 @@ export function JayantiHero() {
           >
             {copy.badges.map((b) => (
               <li key={b} className="flex items-center gap-2">
-                <span aria-hidden className="size-1.5 rounded-full bg-terracotta" />
+                <span aria-hidden className="size-1.5 rounded-full bg-leaf-light" />
                 {b}
               </li>
             ))}

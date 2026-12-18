@@ -25,7 +25,7 @@ export const benefits: Benefit[] = [
   {
     icon: "globe",
     title: "Belong to a kind global community",
-    text: "Practise alongside students in more than twenty countries, then meet some of them on retreat in Nepal.",
+    text: "Practise alongside students in more than twenty countries, then meet some of them on retreat in India.",
   },
   {
     icon: "mountain",

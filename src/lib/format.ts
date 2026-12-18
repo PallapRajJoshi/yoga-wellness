@@ -69,20 +69,23 @@ export function readingTime(text: string) {
   return Math.max(1, Math.round(words / 220));
 }
 
-/** Nepal is UTC+5:45 all year (no daylight saving). */
-const NEPAL_OFFSET_MIN = 5 * 60 + 45;
+/** India Standard Time is UTC+5:30 all year (no daylight saving). */
+const INDIA_OFFSET_MIN = 5 * 60 + 30;
+
+/** The IANA names browsers report for India time (older engines still say Asia/Calcutta). */
+export const isIndiaZone = (zone: string) => zone === "Asia/Kolkata" || zone === "Asia/Calcutta";
 const DAY_INDEX = { mon: 0, tue: 1, wed: 2, thu: 3, fri: 4, sat: 5, sun: 6 } as const;
 const DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 /**
- * Convert a weekly Nepal-time slot into the visitor's local time.
+ * Convert a weekly India-time slot into the visitor's local time.
  * Uses a reference Monday so the weekday can shift across midnight.
  * Returns e.g. { time: "8:45 pm", dayShift: "Sun" } when the local day differs.
  */
 export function toLocalSlot(day: keyof typeof DAY_INDEX, time: string, timeZone?: string) {
   const [h, m] = time.split(":").map(Number);
   // 2027-01-04 is a Monday.
-  const utcMs = Date.UTC(2027, 0, 4 + DAY_INDEX[day], h, m) - NEPAL_OFFSET_MIN * 60_000;
+  const utcMs = Date.UTC(2027, 0, 4 + DAY_INDEX[day], h, m) - INDIA_OFFSET_MIN * 60_000;
   const date = new Date(utcMs);
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone,

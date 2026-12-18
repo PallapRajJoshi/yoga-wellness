@@ -34,7 +34,7 @@ export function RetreatCard({
         <Heading className="text-[1.75rem] leading-tight md:text-3xl">
           <Link
             href={`/retreats/${retreat.slug}`}
-            className="after:absolute after:inset-0 focus-visible:outline-none after:rounded-[var(--radius-card)] focus-visible:after:outline-3 focus-visible:after:outline-terracotta-deep"
+            className="after:absolute after:inset-0 focus-visible:outline-none after:rounded-[var(--radius-card)] focus-visible:after:outline-3 focus-visible:after:outline-sage-deep"
           >
             {retreat.title}
           </Link>

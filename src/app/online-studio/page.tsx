@@ -91,7 +91,7 @@ export default function OnlineStudioPage() {
             >
               <span
                 aria-hidden
-                className="mx-auto grid size-16 place-items-center rounded-full bg-sage-100 font-display text-4xl text-terracotta"
+                className="mx-auto grid size-16 place-items-center rounded-full bg-sage-100 font-display text-4xl text-leaf"
               >
                 {i + 1}
               </span>

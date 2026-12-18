@@ -38,7 +38,7 @@ export function NutritionProgramCard({
       id={`program-${program.slug}`}
       className={cn(
         "group relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-[var(--radius-card)] bg-white transition-[transform,box-shadow] duration-500 ease-[var(--ease-calm)] hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgb(46_46_46/0.3)]",
-        highlighted && "ring-2 ring-terracotta-deep ring-offset-4 ring-offset-sand-50",
+        highlighted && "ring-2 ring-sage-deep ring-offset-4 ring-offset-sand-50",
       )}
     >
       <div className="relative aspect-[16/10] overflow-hidden">
@@ -73,7 +73,7 @@ export function NutritionProgramCard({
         </ul>
         <Link
           href={`/contact?topic=nutrition&program=${program.slug}`}
-          className="mt-5 inline-flex min-h-11 items-center gap-2 self-start font-semibold text-terracotta-deep underline-offset-4 hover:underline"
+          className="mt-5 inline-flex min-h-11 items-center gap-2 self-start font-semibold text-sage-deep underline-offset-4 hover:underline"
         >
           Ask about this program
           <ArrowRight

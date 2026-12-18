@@ -44,7 +44,7 @@ export function ProcessSteps({
         >
           <span
             aria-hidden
-            className="absolute -left-16 top-0 grid size-11 place-items-center rounded-full border border-sage bg-sand-50 font-display text-2xl text-terracotta-deep"
+            className="absolute -left-16 top-0 grid size-11 place-items-center rounded-full border border-sage bg-sand-50 font-display text-2xl text-sage-deep"
           >
             {i + 1}
           </span>

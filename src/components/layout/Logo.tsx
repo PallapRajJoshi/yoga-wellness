@@ -18,7 +18,7 @@ export function Logo({ className, light = false }: { className?: string; light?:
           stroke={light ? "currentColor" : "var(--color-sage-deep)"}
           strokeWidth="1.5"
         />
-        <circle cx="26" cy="13" r="3.2" fill="var(--color-terracotta)" />
+        <circle cx="26" cy="13" r="3.2" fill="var(--color-leaf)" />
         <path
           d="M5 28 L14 17 L19 23 L24 16 L35 28"
           fill="none"
@@ -30,11 +30,15 @@ export function Logo({ className, light = false }: { className?: string; light?:
       </svg>
       <span
         className={cn(
-          "font-display text-[1.65rem] font-semibold tracking-tight",
+          "whitespace-nowrap font-display text-[1.45rem] font-semibold tracking-tight sm:text-[1.6rem]",
           light ? "text-white" : "text-charcoal",
         )}
       >
-        {site.name}
+        Wellness{" "}
+        <span className={cn("font-normal italic", light ? "text-white/85" : "text-sage-deep")}>
+          with
+        </span>{" "}
+        Jayanti
       </span>
     </Link>
   );
