@@ -15,7 +15,7 @@ export const site = {
   whatsappNumber: "919910264993",
   whatsappMessage:
     "Namaste Jayanti! I would love to know more about your yoga and nutrition programs.",
-  email: "theyogini24@gmail.com",
+  email: "yogini24@gmail.com",
   phoneDisplay: "+91 99102 64993",
   // Empty parts are skipped everywhere the address is shown.
   address: {
