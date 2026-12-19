@@ -107,6 +107,26 @@ export function BlogFormView({ post }: { post: BlogPost | null }) {
             Using the Quote button: a short quote is shown large, as a pull-quote. Start a quote
             with &quot;Tip:&quot; or &quot;Key takeaway:&quot; to make a green box.
           </p>
+          <Textarea
+            id="key_takeaway"
+            name="key_takeaway"
+            label="Key takeaway (optional)"
+            defaultValue={post?.key_takeaway}
+            error={errors.key_takeaway}
+            rows={2}
+            className="min-h-24"
+            placeholder="One thing to remember. Shown in a green box at the end of the post."
+          />
+          <Textarea
+            id="important_note"
+            name="important_note"
+            label="Important note (optional)"
+            defaultValue={post?.important_note}
+            error={errors.important_note}
+            rows={2}
+            className="min-h-24"
+            placeholder="Shown under Important, above the usual health note."
+          />
         </div>
 
         <div className={`${panelClasses} flex flex-col gap-6`}>

@@ -73,25 +73,29 @@ export function PostShell({ labelledBy, children }: { labelledBy: string; childr
   );
 }
 
-/** Full-width cover that drifts and slowly zooms in while it scrolls away. */
+/**
+ * Full-width cover that always shows the whole picture, so words in it are never cut.
+ * A blurred copy behind fills the sides and carries the slow drift and zoom.
+ */
 export function PostCover({ src }: { src: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1.1, 1.2]);
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "6%"]);
 
   return (
     <div
       ref={ref}
-      className="relative h-[46svh] max-h-[40rem] min-h-72 w-full overflow-hidden bg-sage-100 md:h-[58svh]"
+      className="relative aspect-video max-h-[70svh] w-full overflow-hidden bg-sage-100"
     >
       <motion.div
         className="absolute inset-0"
-        style={{ scale: reduce ? 1 : scale, y: reduce ? 0 : y }}
+        style={{ scale: reduce ? 1.1 : scale, y: reduce ? 0 : y }}
       >
-        <Image src={src} alt="" fill preload sizes="100vw" className="object-cover" />
+        <Image src={src} alt="" fill sizes="10vw" className="object-cover opacity-70 blur-2xl" />
       </motion.div>
+      <Image src={src} alt="" fill preload sizes="100vw" className="object-contain" />
     </div>
   );
 }

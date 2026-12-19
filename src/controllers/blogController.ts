@@ -22,7 +22,16 @@ import {
 } from "@/models/blogModel";
 import { checkbox, requireAdmin, textField } from "./guards";
 
-type Field = "title" | "slug" | "pillar" | "excerpt" | "content" | "cover" | "form";
+type Field =
+  | "title"
+  | "slug"
+  | "pillar"
+  | "excerpt"
+  | "content"
+  | "key_takeaway"
+  | "important_note"
+  | "cover"
+  | "form";
 
 export interface BlogFormState {
   errors: Partial<Record<Field, string>>;
@@ -50,6 +59,8 @@ export async function saveBlogPostAction(
   const pillar = textField(form, "pillar");
   const content = cleanHtml(textField(form, "content"));
   const excerpt = textField(form, "excerpt") || makeExcerpt(content);
+  const keyTakeaway = textField(form, "key_takeaway");
+  const importantNote = textField(form, "important_note");
   const published = checkbox(form, "published");
   const upload = form.get("cover");
   const newCover = upload instanceof File && upload.size > 0 ? upload : null;
@@ -60,6 +71,8 @@ export async function saveBlogPostAction(
   if (!slug) errors.slug = "Add a web address using English letters or numbers.";
   if (!isPillar(pillar)) errors.pillar = "Choose a pillar.";
   if (excerpt.length > 300) errors.excerpt = "Keep the summary under 300 characters.";
+  if (keyTakeaway.length > 400) errors.key_takeaway = "Keep this under 400 characters.";
+  if (importantNote.length > 400) errors.important_note = "Keep this under 400 characters.";
   if (published && !plainText(content)) errors.content = "Write something before publishing.";
   const problem = newCover && coverProblem(newCover);
   if (problem) errors.cover = problem;
@@ -80,6 +93,8 @@ export async function saveBlogPostAction(
     slug,
     content,
     excerpt,
+    key_takeaway: keyTakeaway,
+    important_note: importantNote,
     published,
     pillar: pillar as Pillar,
     cover_image_url: coverUrl,

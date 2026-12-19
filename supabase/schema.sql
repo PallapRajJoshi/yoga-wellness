@@ -34,6 +34,10 @@ create table if not exists public.blog_posts (
   updated_at timestamptz not null default now()
 );
 
+-- Two optional boxes on a post. Added separately so existing databases get them too.
+alter table public.blog_posts add column if not exists key_takeaway text not null default '';
+alter table public.blog_posts add column if not exists important_note text not null default '';
+
 -- ---------------------------------------------------------------- Testimonials
 create table if not exists public.testimonials (
   id uuid primary key default gen_random_uuid(),

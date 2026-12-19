@@ -78,6 +78,24 @@ export const styleQuotes = (html: string) =>
     return oneLine ? `<blockquote class="pull-quote">${inner}</blockquote>` : quote;
   });
 
+export interface PostHeading {
+  id: string;
+  text: string;
+  level: 2 | 3;
+}
+
+/** Gives each heading an address, and lists them for the "In this post" box. */
+export function addHeadingIds(html: string) {
+  const headings: PostHeading[] = [];
+  const marked = html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, level: string, inner: string) => {
+    const text = plainText(inner);
+    const id = `section-${headings.length + 1}-${slugify(text)}`;
+    headings.push({ id, text, level: Number(level) as 2 | 3 });
+    return `<h${level} id="${id}">${inner}</h${level}>`;
+  });
+  return { html: marked, headings };
+}
+
 /** A summary made from the article, for when the summary box is left empty. */
 export function makeExcerpt(html: string) {
   const text = plainText(html);

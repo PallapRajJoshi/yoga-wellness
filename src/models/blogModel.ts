@@ -16,6 +16,8 @@ export interface BlogPost {
   slug: string;
   content: string;
   excerpt: string;
+  key_takeaway: string;
+  important_note: string;
   cover_image_url: string | null;
   pillar: Pillar;
   published: boolean;
@@ -116,22 +118,26 @@ export async function getPublishedPost(slug: string): Promise<BlogPost | null> {
   return post && { ...post, content: cleanHtml(post.content) };
 }
 
-/** A few other published posts from the same pillar, newest first. */
+/** Up to three other published posts: the same pillar first, then the newest. */
 export async function getRelatedPosts(pillar: Pillar, exceptSlug: string): Promise<BlogCardData[]> {
   if (!isSupabaseConfigured) return [];
   const { data, error } = await createPublicClient()
     .from(TABLE)
     .select("*")
     .eq("published", true)
-    .eq("pillar", pillar)
     .neq("slug", exceptSlug)
     .order("created_at", { ascending: false })
-    .limit(3);
+    .limit(24);
   if (error) {
     publicReadFailed("related blog posts", error.message);
     return [];
   }
-  return (data as BlogPost[]).map(toCard);
+  const others = data as BlogPost[];
+  const rank = (post: BlogPost) => (post.pillar === pillar ? 0 : 1);
+  return [...others]
+    .sort((x, y) => rank(x) - rank(y))
+    .slice(0, 3)
+    .map(toCard);
 }
 
 /* ---------- Admin (needs a logged-in admin) ---------- */
@@ -152,19 +158,35 @@ export async function findPost(id: string): Promise<BlogPost | null> {
   return data as BlogPost | null;
 }
 
+/**
+ * A database that has not had the two newer columns added yet refuses them. While both
+ * boxes are empty, save without them so writing posts keeps working.
+ */
+const MISSING_COLUMN = "PGRST204";
+function olderShape(input: BlogPostInput) {
+  const { key_takeaway, important_note, ...rest } = input;
+  return key_takeaway || important_note ? null : rest;
+}
+
 export async function createPost(input: BlogPostInput): Promise<SaveResult> {
   const db = await createUserClient();
-  const { error } = await db.from(TABLE).insert(input);
+  let { error } = await db.from(TABLE).insert(input);
+  const older = error?.code === MISSING_COLUMN ? olderShape(input) : null;
+  if (older) ({ error } = await db.from(TABLE).insert(older));
   if (error) return error.code === DUPLICATE ? "duplicate-slug" : "failed";
   return "saved";
 }
 
 export async function updatePost(id: string, input: BlogPostInput): Promise<SaveResult> {
   const db = await createUserClient();
-  const { data, error } = await db.from(TABLE).update(input).eq("id", id).select("id");
+  const update = (values: Partial<BlogPostInput>) =>
+    db.from(TABLE).update(values).eq("id", id).select("id");
+  let { data, error } = await update(input);
+  const older = error?.code === MISSING_COLUMN ? olderShape(input) : null;
+  if (older) ({ data, error } = await update(older));
   if (error) return error.code === DUPLICATE ? "duplicate-slug" : "failed";
   // No row back means it was deleted meanwhile, or the database refused the change.
-  return data.length > 0 ? "saved" : "failed";
+  return data && data.length > 0 ? "saved" : "failed";
 }
 
 export async function deletePost(id: string): Promise<boolean> {

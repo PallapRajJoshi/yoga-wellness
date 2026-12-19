@@ -197,6 +197,13 @@
 }
 
 /* ---------- Blog post page (these add to .prose-calm) ---------- */
+.prose-post h3 {
+  scroll-margin-top: 7rem;
+}
+.prose-post h2 {
+  border-top: 1px solid var(--color-sage-100);
+  padding-top: 1.75rem;
+}
 .prose-post > :first-child {
   margin-top: 0;
 }
