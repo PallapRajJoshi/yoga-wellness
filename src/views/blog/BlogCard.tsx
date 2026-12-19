@@ -1,7 +1,7 @@
 /** VIEW: one post on the /blog page. Same card style as the Journal. */
 import Image from "next/image";
 import Link from "next/link";
-import { Flower2 } from "lucide-react";
+import { ArrowRight, Flower2 } from "lucide-react";
 import { formatDate } from "@/lib/format";
 import { pillarLabel } from "@/models/blogContent";
 import type { BlogCardData } from "@/models/blogModel";
@@ -15,8 +15,9 @@ export function BlogCard({
   titleAs?: "h2" | "h3";
 }) {
   return (
-    <article className="group relative flex h-full flex-col">
-      <div className="relative aspect-[3/2] overflow-hidden rounded-[var(--radius-image)] bg-sage-100">
+    <article data-blog-card className="group relative flex h-full flex-col">
+      {/* 16:9 is the usual shape of a cover, so wide pictures are shown whole. */}
+      <div className="relative aspect-video overflow-hidden rounded-[var(--radius-image)] bg-sage-100">
         {post.cover ? (
           <Image
             src={post.cover}
@@ -43,6 +44,16 @@ export function BlogCard({
       <p className="mt-2 text-base text-charcoal/85">{post.excerpt}</p>
       <p className="mt-3 text-sm text-charcoal/75">
         <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.minutes} min read
+      </p>
+      {/*
+        Looks like a button, but the title link above already covers the whole card, so
+        this is hidden from screen readers and lets clicks pass through to that link.
+      */}
+      <p aria-hidden className="pointer-events-none mt-auto pt-5">
+        <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-sage-deep px-6 text-base font-medium text-sage-deep transition-colors duration-300 group-focus-within:bg-sage-deep group-focus-within:text-white group-hover:bg-sage-deep group-hover:text-white">
+          Read more
+          <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+        </span>
       </p>
     </article>
   );

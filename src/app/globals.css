@@ -387,6 +387,8 @@ body:has([data-blog-post]) .scroll-progress {
     [data-related] article img,
     [data-related] h2,
     [data-related] article h3,
+    /* An animated title would shrink the card's clickable area down to the title. */
+    [data-blog-card] h2,
     [data-admin] h2 {
       animation: none;
     }
