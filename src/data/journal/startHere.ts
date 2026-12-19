@@ -22,7 +22,7 @@ export const startHerePosts: Post[] = [
         id: "before-you-arrive",
         heading: "Before you arrive",
         paragraphs: [
-          "Eat lightly an hour or two before class. A full stomach makes twists and forward folds uncomfortable, but you do not want to feel faint either. A banana or a handful of nuts is plenty. Bring a bottle of water and, if you have one, a mat. In our Noida studio we have mats, blocks and blankets for everyone.",
+          "Eat lightly an hour or two before class. A full stomach makes twists and forward folds uncomfortable, but you do not want to feel faint either. A banana or a handful of nuts is plenty. Bring a bottle of water and, if you have one, a mat. In our Gurugram studio we have mats, blocks and blankets for everyone.",
           "Wear clothes you can move and breathe in. Leggings or soft trousers and a T-shirt that will not ride up are perfect. You do not need special yoga clothes, and you will practise barefoot.",
           "If you are joining online, find a space about the size of a mat with a little room on each side. Close the door, silence your phone and log in five minutes early. In person, aim to arrive ten minutes before the start so there is time to settle.",
         ],

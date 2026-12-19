@@ -139,7 +139,7 @@ export default async function PostPage({ params }: Params) {
 
       <CTABand
         title="Practise with us"
-        text="Join a live class this week, online or in Noida."
+        text="Join a live class this week, online or in Gurugram."
         primary={{ label: "Book a class", href: "/classes" }}
       />
     </>

@@ -91,7 +91,7 @@ export function Footer() {
             <p>
               © {new Date().getFullYear()} {site.name}. All rights reserved.
             </p>
-            <p>Made with care in Noida, India.</p>
+            <p>Made with care in Gurugram, India.</p>
           </div>
         </Container>
       </div>

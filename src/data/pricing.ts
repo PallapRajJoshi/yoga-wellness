@@ -23,11 +23,11 @@ export const pricingPlans: PricingPlan[] = [
     name: "Drop-in",
     description: "One class, whenever it suits you.",
     price: 600,
-    altPrice: "₹500 in person in Noida",
+    altPrice: "₹500 in person in Gurugram",
     unit: "per online class",
     features: [
       "Any single live class",
-      "Online or in our Noida studio",
+      "Online or in our Gurugram studio",
       "Props provided in person",
       "Valid for 30 days",
       "No commitment",
@@ -80,7 +80,7 @@ export const pricingPlans: PricingPlan[] = [
     price: 2400,
     unit: "from, per 60 min",
     features: [
-      "Online or in person in Noida",
+      "Online or in person in Gurugram",
       "Any style, any level",
       "Personal practice plan",
       "Follow-up notes by email",
@@ -108,7 +108,7 @@ export const pricingFaqs: FAQ[] = [
   {
     question: "Which payment methods do you accept?",
     answer:
-      "UPI, major cards and PayPal online, and cash, UPI or card at our Noida studio. All prices are in Indian rupees (INR).",
+      "UPI, major cards and PayPal online, and cash, UPI or card at our Gurugram studio. All prices are in Indian rupees (INR).",
   },
   {
     question: "Do class packs expire?",

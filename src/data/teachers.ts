@@ -32,7 +32,7 @@ export const teachers: Teacher[] = [
       "I trained as a yoga teacher in 2016 and 2017, and I keep studying: most recently a 300-hour teacher training diploma, face yoga and a diet and nutrition course. I bring yoga and food together because they support each other, and I keep nutrition guidance realistic, built around the food you already enjoy and never around crash diets.",
     ],
     quote: "Wellness is not a quick fix. It is built from small, kind choices repeated every day.",
-    basedIn: "Noida, India",
+    basedIn: "Gurugram, India",
     image: jayanti.photo,
     instagram: "https://www.instagram.com/jayanti_the_yogini/",
     helperTags: ["beginner", "relax"],
@@ -76,7 +76,7 @@ export const teachers: Teacher[] = [
     languages: ["English", "Hindi", "Nepali"],
     yearsTeaching: 7,
     training: ["RYT 300 (sample)", "Yin yoga certification (sample)"],
-    bio: "Maya is known for calm, quiet classes that feel like a deep exhale. She teaches Yin, Yoga Nidra and meditation online and in Noida, and has a gift for helping busy minds slow down without effort.",
+    bio: "Maya is known for calm, quiet classes that feel like a deep exhale. She teaches Yin, Yoga Nidra and meditation online and in Gurugram, and has a gift for helping busy minds slow down without effort.",
     approach: [
       "I came to yoga as a very busy, very tired student, and the first class that truly helped was a long, quiet Yin practice. I lay over a bolster for five minutes and realised I had not been still in months. That is what I want to offer others.",
       "My classes are slow and soft. I use lots of props so you can be comfortable, I speak gently and I leave plenty of silence. In Yoga Nidra you only need to lie down and listen. There is nothing to achieve and no way to get it wrong.",
@@ -87,7 +87,7 @@ export const teachers: Teacher[] = [
       title: "Supported child's pose",
       text: "Five minutes over a bolster with a blanket on my back. I teach it at the start of almost every Yin class.",
     },
-    basedIn: "Noida, India",
+    basedIn: "Gurugram, India",
     image: {
       src: unsplash("1534528741775-53994a69daeb", 900),
       alt: "Portrait of Maya Gurung with a calm, steady gaze against a soft blue background",
@@ -109,14 +109,14 @@ export const teachers: Teacher[] = [
     approach: [
       "Most people who come to my classes are a little nervous. They worry they are too stiff, too old, too pregnant or too out of practice. My job is to make that worry disappear in the first five minutes.",
       "I explain everything step by step and show options using a chair, a wall or a cushion. I check in often and remind everyone that rest is part of the practice. In prenatal classes we talk, we breathe, we laugh a little and we look after one another.",
-      "I grew up in Kerala and trained there before moving to Noida. Teaching gentle yoga is the most rewarding thing I have done. Seeing a student who could not touch the floor in week one rolling out their mat at home a few months later still makes my day.",
+      "I grew up in Kerala and trained there before moving to Gurugram. Teaching gentle yoga is the most rewarding thing I have done. Seeing a student who could not touch the floor in week one rolling out their mat at home a few months later still makes my day.",
     ],
     quote: "There is no such thing as being too stiff for yoga. Stiff is simply where we start.",
     favouritePractice: {
       title: "Cat-cow with the breath",
       text: "Slow and simple, on hands and knees or on a chair. My spine thanks me every time.",
     },
-    basedIn: "Noida and online",
+    basedIn: "Gurugram and online",
     image: {
       src: unsplash("1488426862026-3ee34a7d66df", 900),
       alt: "Portrait of Priya Menon in a denim jacket against a soft pink background",
@@ -174,7 +174,7 @@ export const teachers: Teacher[] = [
       title: "Warm water and a quiet morning",
       text: "A cup of warm water, a few stretches and ten minutes without my phone. My simple dinacharya.",
     },
-    basedIn: "Noida and online",
+    basedIn: "Gurugram and online",
     image: {
       src: unsplash("1573496359142-b8d87734a5a2", 900),
       alt: "Portrait of Dr. Kavita Joshi in a grey blazer, smiling in a bright room",
@@ -221,18 +221,18 @@ export const teachers: Teacher[] = [
     languages: ["English", "Hindi", "Nepali"],
     yearsTeaching: 5,
     training: ["RYT 200 (sample)"],
-    bio: "Sita runs our free community classes in Noida and teaches yoga to local children. Her Hatha classes are warm, playful and down to earth, and she leads the Sunday community class with real joy.",
+    bio: "Sita runs our free community classes in Gurugram and teaches yoga to local children. Her Hatha classes are warm, playful and down to earth, and she leads the Sunday community class with real joy.",
     approach: [
-      "I believe yoga should be for everyone in a community, not just people who can pay for classes. That is why I teach free classes in Noida every week, for neighbours, shopkeepers, students and anyone who walks by.",
+      "I believe yoga should be for everyone in a community, not just people who can pay for classes. That is why I teach free classes in Gurugram every week, for neighbours, shopkeepers, students and anyone who walks by.",
       "My classes are simple Hatha with lots of encouragement. I teach children too, so I am used to keeping things light and playful. Adults often enjoy that just as much.",
-      "The Sunday community class is my favourite hour of the week: locals and travellers practising side by side, followed by a short meditation and a cup of tea. If you are in Noida, please come and join us.",
+      "The Sunday community class is my favourite hour of the week: locals and travellers practising side by side, followed by a short meditation and a cup of tea. If you are in Gurugram, please come and join us.",
     ],
     quote: "Yoga belongs to everyone. Come as you are, and bring a friend.",
     favouritePractice: {
       title: "Tree pose with the kids",
       text: "We wobble, we laugh, we try again. Balance is more fun together.",
     },
-    basedIn: "Noida, India",
+    basedIn: "Gurugram, India",
     image: {
       src: unsplash("1580489944761-15a19d654956", 900),
       alt: "Portrait of Sita Rai smiling brightly, hair tied up",

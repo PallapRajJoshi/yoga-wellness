@@ -46,7 +46,7 @@ export const testimonials: Testimonial[] = [
   {
     id: "t5",
     quote:
-      "Priya's prenatal classes became my calm place every week. I felt looked after, and I made friends with other mothers-to-be in Noida.",
+      "Priya's prenatal classes became my calm place every week. I felt looked after, and I made friends with other mothers-to-be in Gurugram.",
     name: "Sabina T.",
     country: "India",
     classType: "Prenatal Yoga",

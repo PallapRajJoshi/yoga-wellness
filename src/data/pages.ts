@@ -6,14 +6,14 @@ import { unsplash } from "./site";
 
 export const classesPage = {
   meta: {
-    title: "Yoga Classes Online & in Noida | Wellness with Jayanti",
+    title: "Yoga Classes Online & in Gurugram | Wellness with Jayanti",
     description:
-      "Live Hatha, Vinyasa, Yin, prenatal, meditation and breathwork classes. Beginner friendly, online or in our Noida studio.",
+      "Live Hatha, Vinyasa, Yin, prenatal, meditation and breathwork classes. Beginner friendly, online or in our Gurugram studio.",
   },
   eyebrow: "Classes and schedule",
   title: "Classes for every kind of day",
   intro:
-    "Small, friendly classes, live online or in our Noida studio. Filter the week to find your time, style and pace.",
+    "Small, friendly classes, live online or in our Gurugram studio. Filter the week to find your time, style and pace.",
   stylesEyebrow: "Class styles",
   stylesTitle: "Find the style that suits you",
   cta: {
@@ -195,7 +195,7 @@ export const contactPage = {
   meta: {
     title: "Contact Us | Wellness with Jayanti",
     description:
-      "Questions about classes, retreats or membership? Write to us, message on WhatsApp or visit our studio in Noida, India.",
+      "Questions about classes, retreats or membership? Write to us, message on WhatsApp or visit our studio in Gurugram, India.",
   },
   eyebrow: "Contact",
   title: "We would love to hear from you",
@@ -213,7 +213,7 @@ export const contactPage = {
     "Something else",
   ],
   success: "Thank you. Your message is on its way, and we will reply soon.",
-  mapLabel: "Write to us for the exact studio address and directions.",
+  mapLabel: "Please message us before visiting.",
 };
 
 export const freePlanPage = {
@@ -312,7 +312,7 @@ export const legalPages: Record<
       {
         heading: "Who we are",
         paragraphs: [
-          "Wellness with Jayanti is a yoga studio and retreat organiser based in Noida, India. This policy explains how we look after your personal information when you visit our website, join a class or book a retreat.",
+          "Wellness with Jayanti is a yoga studio and retreat organiser based in Gurugram, India. This policy explains how we look after your personal information when you visit our website, join a class or book a retreat.",
         ],
       },
       {
@@ -439,7 +439,7 @@ export const teachersPage = {
   meta: {
     title: "Our Yoga Teachers | Wellness with Jayanti",
     description:
-      "Meet the Wellness with Jayanti teachers: Hatha, Vinyasa, Yin, prenatal, meditation, breathwork, Ayurveda and sound, online and in Noida.",
+      "Meet the Wellness with Jayanti teachers: Hatha, Vinyasa, Yin, prenatal, meditation, breathwork, Ayurveda and sound, online and in Gurugram.",
   },
   eyebrow: "Our teachers",
   title: "Meet the people who will guide you",
@@ -456,7 +456,7 @@ export const teachersPage = {
   },
   teach: {
     title: "Teach with us",
-    text: "Are you an experienced, caring teacher who would love to share Himalayan yoga online or in Noida? We would love to hear from you.",
+    text: "Are you an experienced, caring teacher who would love to share Himalayan yoga online or in Gurugram? We would love to hear from you.",
     label: "Get in touch",
   },
 };
@@ -465,12 +465,12 @@ export const wellnessPage = {
   meta: {
     title: "Wellness: Ayurveda, Sound & Breath | Wellness with Jayanti",
     description:
-      "Ayurveda consultations, sound sessions, breathwork coaching, Yoga Nidra and wellness coaching, online or in Noida, India.",
+      "Ayurveda consultations, sound sessions, breathwork coaching, Yoga Nidra and wellness coaching, online or in Gurugram, India.",
   },
   eyebrow: "Wellness",
   title: "Wellness beyond the mat",
   intro:
-    "Gentle, one-to-one and small-group sessions that support relaxation, routine and rest. Offered by experienced practitioners, online or in our Noida studio.",
+    "Gentle, one-to-one and small-group sessions that support relaxation, routine and rest. Offered by experienced practitioners, online or in our Gurugram studio.",
   note: "Our wellness services offer lifestyle guidance and relaxation. They are not medical treatment and do not replace the care of your doctor.",
 };
 
@@ -478,7 +478,7 @@ export const privateSessionsPage = {
   meta: {
     title: "Private Yoga Sessions Online | Wellness with Jayanti",
     description:
-      "Private 1:1, couples and corporate yoga sessions shaped around you. Online from ₹2,400 or in person in Noida. Book a free call.",
+      "Private 1:1, couples and corporate yoga sessions shaped around you. Online from ₹2,400 or in person in Gurugram. Book a free call.",
   },
   eyebrow: "Private sessions",
   title: "Yoga shaped entirely around you",
@@ -493,12 +493,12 @@ export const privateSessionsPage = {
 
 export const workshopsPage = {
   meta: {
-    title: "Yoga Workshops Online & in Noida | Wellness with Jayanti",
+    title: "Yoga Workshops Online & in Gurugram | Wellness with Jayanti",
     description:
       "Upcoming 2 to 3 hour workshops: pranayama, Yin and Yoga Nidra, handstands, Ayurveda, sound baths and yoga for desk workers.",
   },
   eyebrow: "Workshops",
   title: "Go a little deeper",
   intro:
-    "Two to three hours with one teacher and one theme. Small groups, plenty of questions and a practice to take home. Online, in Noida or both.",
+    "Two to three hours with one teacher and one theme. Small groups, plenty of questions and a practice to take home. Online, in Gurugram or both.",
 };

@@ -108,7 +108,7 @@ export const retreatPosts: Post[] = [
         heading: "Monsoon (June to September)",
         paragraphs: [
           "From July to September, rain usually falls in heavy afternoon or overnight showers. Mountain views are rare, and hill roads can be affected by landslides. On the other hand, the hills are deeply green, waterfalls run full and it is very quiet.",
-          "We focus on online classes during these months and run few retreats. If you visit Noida in the monsoon, our studio classes continue as usual, and the sound of rain on the roof is wonderful for Yin and Yoga Nidra.",
+          "We focus on online classes during these months and run few retreats. If you visit Gurugram in the monsoon, our studio classes continue as usual, and the sound of rain on the roof is wonderful for Yin and Yoga Nidra.",
         ],
       },
       {

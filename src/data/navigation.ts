@@ -91,7 +91,7 @@ export const aboutMenu: (NavLink & { description: string })[] = [
 export const classesMenuFeature: MenuFeature = {
   eyebrow: "New here?",
   title: "Your first class is free",
-  text: "Gentle, beginner-friendly classes every day, online or in Noida.",
+  text: "Gentle, beginner-friendly classes every day, online or in Gurugram.",
   cta: "Find a class",
   href: "/classes#schedule",
   image: {

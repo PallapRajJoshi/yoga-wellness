@@ -36,11 +36,11 @@ export async function generateMetadata({ params }: Params) {
   const { slug } = await params;
   const c = getClass(slug);
   if (!c) return {};
-  const title = `${c.name} Classes Online & Noida | Wellness with Jayanti`;
+  const title = `${c.name} Classes Online & Gurugram | Wellness with Jayanti`;
   return pageMetadata({
     title: title.length <= 60 ? title : `${c.name} Classes | Wellness with Jayanti`,
     description:
-      `${c.short} ${c.level}, ${c.durationMinutes} minutes. Live online or in our Noida studio.`.slice(
+      `${c.short} ${c.level}, ${c.durationMinutes} minutes. Live online or in our Gurugram studio.`.slice(
         0,
         155,
       ),
@@ -240,7 +240,7 @@ export default async function ClassStylePage({ params }: Params) {
 
       <CTABand
         title={`Try ${c.name}`}
-        text="Your first class is free. Book a time that suits you, online or in Noida."
+        text="Your first class is free. Book a time that suits you, online or in Gurugram."
         primary={{ label: "Book your free class", href: "#times" }}
         secondary={{ label: "Ask on WhatsApp", href: "whatsapp" }}
       />

@@ -30,7 +30,7 @@ export const nutritionPage = {
   programs: {
     eyebrow: "Nutrition programs",
     title: "Find the support that fits your goal",
-    text: "Each program is guided by our nutrition team in friendly one-to-one check-ins, online or in Noida.",
+    text: "Each program is guided by our nutrition team in friendly one-to-one check-ins, online or in Gurugram.",
   },
   finder: {
     eyebrow: "Personalised plan finder",

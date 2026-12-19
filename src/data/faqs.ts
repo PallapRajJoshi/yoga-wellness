@@ -115,7 +115,7 @@ export const faqGroups: FAQGroup[] = [
     items: [
       {
         question: "Which payment methods do you accept?",
-        answer: "UPI, major cards and PayPal online, and cash, UPI or card at our Noida studio.",
+        answer: "UPI, major cards and PayPal online, and cash, UPI or card at our Gurugram studio.",
       },
       {
         question: "Are prices in rupees?",

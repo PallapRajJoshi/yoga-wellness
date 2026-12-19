@@ -10,7 +10,7 @@ import { buttonClasses } from "@/components/ui/Button";
 const modeIcon = { Online: Monitor, "In person": MapPin, Both: Shuffle } as const;
 const modeLabel = {
   Online: "Online",
-  "In person": "In person, Noida",
+  "In person": "In person, Gurugram",
   Both: "Online and in person",
 } as const;
 

@@ -305,7 +305,7 @@ export const whatToExpect = {
     },
     {
       title: "Bring water and a mat",
-      text: "Mats, blocks and blankets are available in our Noida studio. At home, a cushion and blanket help.",
+      text: "Mats, blocks and blankets are available in our Gurugram studio. At home, a cushion and blanket help.",
     },
     {
       title: "Share injuries privately",

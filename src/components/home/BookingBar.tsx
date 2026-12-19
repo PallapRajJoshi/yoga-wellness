@@ -30,7 +30,7 @@ import { cn, EASE } from "@/lib/utils";
 type What = "class" | "membership" | "retreat";
 
 const whatOptions: { value: What; label: string; hint: string; Icon: typeof Users }[] = [
-  { value: "class", label: "Class", hint: "Live, online or in Noida", Icon: CalendarDays },
+  { value: "class", label: "Class", hint: "Live, online or in Gurugram", Icon: CalendarDays },
   {
     value: "membership",
     label: "Online membership",

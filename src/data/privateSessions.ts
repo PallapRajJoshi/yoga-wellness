@@ -18,13 +18,13 @@ export const privateSessions: PrivateSession[] = [
     highlighted: true,
   },
   {
-    id: "in-person-noida",
-    title: "1:1 In person, Noida",
-    description: "Practise privately in our Noida studio, with props and a cup of tea.",
+    id: "in-person-gurugram",
+    title: "1:1 In person, Gurugram",
+    description: "Practise privately in our Gurugram studio, with props and a cup of tea.",
     price: 2800,
     unit: "per 60 min",
     features: [
-      "Our Noida studio or your hotel nearby",
+      "Our Gurugram studio or your hotel nearby",
       "All props provided",
       "Hands-on guidance if you wish",
       "Personal practice plan",

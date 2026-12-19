@@ -15,19 +15,18 @@ export const site = {
   whatsappNumber: "919910264993",
   whatsappMessage:
     "Namaste Jayanti! I would love to know more about your yoga and nutrition programs.",
-  email: "hello@wellnesswithjayanti.example",
+  email: "theyogini24@gmail.com",
   phoneDisplay: "+91 99102 64993",
-  // The street and postcode are left empty until the real studio address is confirmed.
   // Empty parts are skipped everywhere the address is shown.
   address: {
-    street: "",
-    city: "Noida",
-    region: "Uttar Pradesh",
+    street: "House No. 758, Sector 28, Veer Sawarkar Block, near MG Road Metro",
+    city: "Gurugram",
+    region: "Haryana",
     country: "India",
-    postalCode: "",
+    postalCode: "122002",
   },
-  // Approximate centre of Noida. Replace with the studio's exact coordinates.
-  geo: { latitude: 28.5355, longitude: 77.391 },
+  // Approximate position near MG Road Metro. Replace with the exact map pin.
+  geo: { latitude: 28.48, longitude: 77.08 },
   responseTime: "We usually reply within one working day (India time, GMT+5:30).",
   // Currency for every price on the site. Change here to switch.
   currency: { code: "INR", locale: "en-IN" },
@@ -52,11 +51,11 @@ export const site = {
 /** Stats now live in data/stats.ts. Re-exported here so older imports keep working. */
 export { stats } from "./stats";
 
-/** "Noida, Uttar Pradesh, India": the address with any empty parts left out. */
+/** "Street, Gurugram, Haryana 122002, India": the address with any empty parts left out. */
 export const addressLine = [
   site.address.street,
   site.address.city,
-  site.address.region,
+  [site.address.region, site.address.postalCode].filter(Boolean).join(" "),
   site.address.country,
 ]
   .filter(Boolean)
@@ -77,7 +76,7 @@ export const homeCopy = {
     items: [
       {
         title: "Book a class",
-        text: "Live classes every day, online or in our Noida studio. Small groups, kind teachers.",
+        text: "Live classes every day, online or in our Gurugram studio. Small groups, kind teachers.",
         href: "/classes",
         cta: "See the schedule",
         image: {
@@ -133,7 +132,7 @@ export const homeCopy = {
   wellness: {
     eyebrow: "Wellness beyond the mat",
     title: "Care for the whole of you",
-    text: "Ayurveda, sound and breath, offered gently by experienced practitioners. Online or in Noida.",
+    text: "Ayurveda, sound and breath, offered gently by experienced practitioners. Online or in Gurugram.",
   },
   twoPaths: {
     eyebrow: "More than yoga",
