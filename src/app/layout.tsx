@@ -4,6 +4,7 @@ import { MotionConfig } from "motion/react";
 import { site } from "@/data/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { HideOnAdmin } from "@/components/layout/HideOnAdmin";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import "./globals.css";
@@ -43,20 +44,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <body>
-        <div className="scroll-progress" aria-hidden />
+        <HideOnAdmin>
+          <div className="scroll-progress" aria-hidden />
+        </HideOnAdmin>
         {/* Without JavaScript, show everything that would otherwise animate in. */}
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}`}</style>
         </noscript>
         <SkipLink />
         <MotionConfig reducedMotion="user">
-          <Header />
+          <HideOnAdmin>
+            <Header />
+          </HideOnAdmin>
           <main id="main" tabIndex={-1} className="focus:outline-none">
             {children}
           </main>
         </MotionConfig>
-        <Footer />
-        <WhatsAppFloat />
+        <HideOnAdmin>
+          <Footer />
+          <WhatsAppFloat />
+        </HideOnAdmin>
       </body>
     </html>
   );

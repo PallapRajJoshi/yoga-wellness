@@ -6,10 +6,15 @@ import { CTABand } from "@/components/shared/CTABand";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { PageHero } from "@/components/shared/PageHero";
 import { TestimonialGrid } from "@/components/testimonials/TestimonialGrid";
+import { getSiteTestimonials } from "@/models/testimonialModel";
 
 export const metadata = pageMetadata({ ...copy.meta, path: "/testimonials" });
 
-export default function TestimonialsPage() {
+/** Re-check Supabase every five minutes; saving in the admin refreshes this page at once. */
+export const revalidate = 300;
+
+export default async function TestimonialsPage() {
+  const items = await getSiteTestimonials();
   const crumbs = [{ name: "Testimonials", path: "/testimonials" }];
   return (
     <>
@@ -19,7 +24,7 @@ export default function TestimonialsPage() {
         <h2 id="stories-heading" className="sr-only">
           All testimonials
         </h2>
-        <TestimonialGrid />
+        <TestimonialGrid testimonials={items} />
       </Section>
       <CTABand
         title="Begin your own story"

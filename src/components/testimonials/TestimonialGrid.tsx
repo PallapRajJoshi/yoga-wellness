@@ -2,13 +2,13 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import type { TestimonialType } from "@/types";
-import { testimonials, testimonialTypes } from "@/data/testimonials";
+import type { Testimonial, TestimonialType } from "@/types";
+import { testimonialTypes } from "@/data/testimonials";
 import { cn, EASE } from "@/lib/utils";
 import { TestimonialCard } from "@/components/shared/TestimonialCard";
 
 /** Masonry grid of testimonials, filterable by type. */
-export function TestimonialGrid() {
+export function TestimonialGrid({ testimonials }: { testimonials: Testimonial[] }) {
   const [type, setType] = useState<TestimonialType | "All">("All");
   const shown = testimonials.filter((t) => type === "All" || t.type === type);
 

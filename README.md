@@ -2,7 +2,8 @@
 
 *Breathe. Move. Belong.* This is the frontend for YogaWellness, built with Next.js (App Router), TypeScript, Tailwind CSS v4 and Motion.
 
-There is no backend. All content lives in typed files in `src/data/`, so you can connect a CMS or booking tool later.
+Content lives in typed files in `src/data/`. Blog posts and testimonials can also be managed from a
+Supabase-backed admin area at `/admin`; see [ADMIN.md](ADMIN.md). The site works without it.
 
 ## Run it
 

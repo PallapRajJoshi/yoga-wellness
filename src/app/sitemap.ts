@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/data/site";
 import { classes } from "@/data/classes";
 import { posts } from "@/data/posts";
+import { getPublishedPosts } from "@/models/blogModel";
 import { retreats } from "@/data/retreats";
 import { teachers } from "@/data/teachers";
 import { wellnessServices } from "@/data/wellness";
@@ -25,6 +26,7 @@ const staticRoutes = [
   "/about",
   "/pricing",
   "/journal",
+  "/blog",
   "/testimonials",
   "/contact",
   "/faq",
@@ -34,7 +36,10 @@ const staticRoutes = [
   "/cancellation-policy",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 60;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const blogPosts = await getPublishedPosts();
   const url = (path: string) => `${site.siteUrl}${path}`;
   const entry = (
     path: string,
@@ -54,5 +59,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...retreats.map((r) => entry(`/retreats/${r.slug}`, 0.8, "monthly")),
     ...teachers.map((t) => entry(`/teachers/${t.slug}`, 0.5, "monthly")),
     ...posts.map((p) => ({ ...entry(`/journal/${p.slug}`, 0.6, "yearly"), lastModified: p.date })),
+    ...blogPosts.map((p) => ({
+      ...entry(`/blog/${p.slug}`, 0.6, "monthly"),
+      lastModified: p.updated_at,
+    })),
   ];
 }

@@ -155,6 +155,46 @@
 .prose-calm p {
   margin-bottom: 1.25rem;
 }
+.prose-calm h3 {
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+.prose-calm ul,
+.prose-calm ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+.prose-calm ul {
+  list-style: disc;
+}
+.prose-calm ol {
+  list-style: decimal;
+}
+.prose-calm li {
+  margin-bottom: 0.4rem;
+}
+.prose-calm li::marker {
+  color: var(--color-leaf);
+}
+.prose-calm li > p {
+  margin-bottom: 0.4rem;
+}
+.prose-calm blockquote {
+  margin: 1.75rem 0;
+  border-left: 3px solid var(--color-leaf);
+  padding-left: 1.25rem;
+  font-style: italic;
+}
+.prose-calm a {
+  color: var(--color-sage-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-calm hr {
+  margin: 2rem 0;
+  border-color: rgb(46 46 46 / 0.15);
+}
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -250,9 +290,11 @@
       animation-range: cover 0% cover 60%;
     }
 
-    /* Leave the full-screen snap story to its own motion */
+    /* Leave the full-screen snap story to its own motion, and keep the admin screens still */
     [data-snap-story] h2,
-    [data-snap-story] article {
+    [data-snap-story] article,
+    article[data-blog-post],
+    [data-admin] h2 {
       animation: none;
     }
   }

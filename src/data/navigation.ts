@@ -84,6 +84,7 @@ export const aboutMenu: (NavLink & { description: string })[] = [
   { label: "Teachers", href: "/teachers", description: "Meet our team" },
   { label: "Testimonials", href: "/testimonials", description: "What students say" },
   { label: "Journal", href: "/journal", description: "Articles, guides and glossary" },
+  { label: "Blog", href: "/blog", description: "Latest posts from Jayanti" },
   { label: "FAQ", href: "/faq", description: "Answers to common questions" },
 ];
 
@@ -184,6 +185,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     links: [
       ...aboutNav,
       { label: "Journal", href: "/journal" },
+      { label: "Blog", href: "/blog" },
       { label: "Contact", href: "/contact" },
     ],
   },
