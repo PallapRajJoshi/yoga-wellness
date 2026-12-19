@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { site } from "@/data/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
-import { getPublishedPost, getPublishedPosts } from "@/models/blogModel";
+import { getPublishedPost, getPublishedPosts, getRelatedPosts } from "@/models/blogModel";
 import { BlogPostView } from "@/views/blog/BlogPostView";
 
 export const revalidate = 60;
@@ -34,6 +34,8 @@ export default async function BlogPostPage({ params }: Params) {
   const post = await getPublishedPost((await params).slug);
   if (!post) notFound();
 
+  const related = await getRelatedPosts(post.pillar, post.slug);
+
   const crumbs = [
     { name: "Blog", path: "/blog" },
     { name: post.title, path: `/blog/${post.slug}` },
@@ -42,7 +44,7 @@ export default async function BlogPostPage({ params }: Params) {
   return (
     <>
       <JsonLd data={breadcrumbSchema(crumbs)} />
-      <BlogPostView post={post} />
+      <BlogPostView post={post} related={related} />
       <CTABand
         title="Practise with us"
         text="Talk to Jayanti about your goals before choosing a program."

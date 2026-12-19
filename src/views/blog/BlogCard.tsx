@@ -6,7 +6,14 @@ import { formatDate } from "@/lib/format";
 import { pillarLabel } from "@/models/blogContent";
 import type { BlogCardData } from "@/models/blogModel";
 
-export function BlogCard({ post }: { post: BlogCardData }) {
+export function BlogCard({
+  post,
+  titleAs: Title = "h2",
+}: {
+  post: BlogCardData;
+  /** Use "h3" where the cards sit under their own section heading. */
+  titleAs?: "h2" | "h3";
+}) {
   return (
     <article className="group relative flex h-full flex-col">
       <div className="relative aspect-[3/2] overflow-hidden rounded-[var(--radius-image)] bg-sage-100">
@@ -25,14 +32,14 @@ export function BlogCard({ post }: { post: BlogCardData }) {
         )}
       </div>
       <p className="eyebrow mt-5">{pillarLabel(post.pillar)}</p>
-      <h2 className="mt-2 text-[1.75rem] leading-tight md:text-3xl">
+      <Title className="mt-2 text-[1.75rem] leading-tight md:text-3xl">
         <Link
           href={`/blog/${post.slug}`}
           className="after:absolute after:inset-0 group-hover:text-sage-deep"
         >
           {post.title}
         </Link>
-      </h2>
+      </Title>
       <p className="mt-2 text-base text-charcoal/85">{post.excerpt}</p>
       <p className="mt-3 text-sm text-charcoal/75">
         <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.minutes} min read

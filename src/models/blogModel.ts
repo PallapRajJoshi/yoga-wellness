@@ -116,6 +116,24 @@ export async function getPublishedPost(slug: string): Promise<BlogPost | null> {
   return post && { ...post, content: cleanHtml(post.content) };
 }
 
+/** A few other published posts from the same pillar, newest first. */
+export async function getRelatedPosts(pillar: Pillar, exceptSlug: string): Promise<BlogCardData[]> {
+  if (!isSupabaseConfigured) return [];
+  const { data, error } = await createPublicClient()
+    .from(TABLE)
+    .select("*")
+    .eq("published", true)
+    .eq("pillar", pillar)
+    .neq("slug", exceptSlug)
+    .order("created_at", { ascending: false })
+    .limit(3);
+  if (error) {
+    publicReadFailed("related blog posts", error.message);
+    return [];
+  }
+  return (data as BlogPost[]).map(toCard);
+}
+
 /* ---------- Admin (needs a logged-in admin) ---------- */
 
 export async function listPosts(): Promise<BlogPost[]> {

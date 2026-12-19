@@ -103,6 +103,10 @@ export function BlogFormView({ post }: { post: BlogPost | null }) {
             placeholder="Left empty, the first lines of the article are used."
           />
           <RichTextEditor name="content" initial={post?.content ?? ""} error={errors.content} />
+          <p className="text-sm text-charcoal/75">
+            Using the Quote button: a short quote is shown large, as a pull-quote. Start a quote
+            with &quot;Tip:&quot; or &quot;Key takeaway:&quot; to make a green box.
+          </p>
         </div>
 
         <div className={`${panelClasses} flex flex-col gap-6`}>

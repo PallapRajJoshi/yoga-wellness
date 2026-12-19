@@ -54,6 +54,30 @@ export const plainText = (html: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
+/** A quote that starts with one of these words becomes a green "takeaway" box. */
+const CALLOUT_START =
+  /^\s*<p>\s*(?:<strong>)?\s*(tip|key takeaway|takeaway|remember|note)\s*:\s*(?:<\/strong>)?\s*/i;
+/** A one-paragraph quote no longer than this is shown large, as a pull-quote. */
+const PULL_QUOTE_MAX = 160;
+
+/**
+ * Marks each quote in cleaned article HTML with how it should look. Writers only ever
+ * use the editor's "Quote" button; the rest is decided from the words.
+ */
+export const styleQuotes = (html: string) =>
+  html.replace(/<blockquote>([\s\S]*?)<\/blockquote>/g, (quote, inner: string) => {
+    const start = inner.match(CALLOUT_START);
+    if (start) {
+      const label = start[1].charAt(0).toUpperCase() + start[1].slice(1).toLowerCase();
+      // The label sits on its own line, so what follows starts with a capital.
+      const rest = inner.slice(start[0].length);
+      const text = rest.charAt(0).toUpperCase() + rest.slice(1);
+      return `<blockquote class="callout"><p><strong class="callout-label">${label}</strong>${text}</blockquote>`;
+    }
+    const oneLine = inner.match(/<p>/g)?.length === 1 && plainText(inner).length <= PULL_QUOTE_MAX;
+    return oneLine ? `<blockquote class="pull-quote">${inner}</blockquote>` : quote;
+  });
+
 /** A summary made from the article, for when the summary box is left empty. */
 export function makeExcerpt(html: string) {
   const text = plainText(html);
