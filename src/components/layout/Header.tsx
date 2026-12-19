@@ -30,7 +30,7 @@ import {
   Video,
 } from "lucide-react";
 import { AnimatePresence, motion, type Variants } from "motion/react";
-import { bookNowLink, mainNav, type NavItem } from "@/data/navigation";
+import { bookNowLink, loginLink, mainNav, type NavItem } from "@/data/navigation";
 import { useScrollDirection } from "@/hooks/useScrollDirection";
 import { cn, EASE } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
@@ -148,7 +148,7 @@ export function Header() {
   const pillTarget = hovered ?? menuOpen ?? activeHref;
 
   const linkClasses = cn(
-    "relative z-10 inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.95rem] font-medium transition-colors duration-300",
+    "relative z-10 inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-2 text-sm font-medium transition-colors duration-300 min-[1400px]:text-[0.9rem]",
     overHero ? "text-white" : "text-charcoal",
   );
 
@@ -210,7 +210,7 @@ export function Header() {
             aria-controls={panelId}
             onClick={() => (expanded ? setMenuOpen(null) : openMenu(link.href))}
             className={cn(
-              "relative z-10 grid size-9 place-items-center rounded-full transition-colors",
+              "relative z-10 grid size-7 place-items-center rounded-full transition-colors",
               overHero ? "text-white" : "text-charcoal",
             )}
           >
@@ -337,8 +337,8 @@ export function Header() {
             : "bg-sand/80 shadow-[0_8px_30px_-20px_rgb(46_46_46/0.35)] backdrop-blur-xl backdrop-saturate-150",
         )}
       >
-        <div className="mx-auto flex h-20 max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8">
-          <Logo light={overHero} />
+        <div className="mx-auto flex h-20 max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8 xl:gap-3 xl:px-5 min-[1400px]:px-8">
+          <Logo light={overHero} className="xl:[&>span]:text-[1.4rem]" />
           <nav aria-label="Main" className="hidden xl:block">
             <ul
               className={cn(
@@ -371,7 +371,24 @@ export function Header() {
             </ul>
           </nav>
           <div className="flex items-center gap-2">
-            <Button href={bookNowLink.href} className="hidden px-6 sm:inline-flex">
+            {/* No prefetch: visitors never need the admin page in advance. */}
+            <Link
+              href={loginLink.href}
+              prefetch={false}
+              className={cn(
+                "hidden min-h-12 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[0.95rem] font-medium transition-colors duration-300 sm:inline-flex",
+                overHero
+                  ? "border-white/60 text-white hover:bg-white hover:text-charcoal"
+                  : "border-charcoal/30 text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-white",
+              )}
+            >
+              <UserRound aria-hidden className="size-4" />
+              {loginLink.label}
+            </Link>
+            <Button
+              href={bookNowLink.href}
+              className="hidden whitespace-nowrap px-5 sm:inline-flex xl:px-4 xl:text-[0.95rem]"
+            >
               {bookNowLink.label}
             </Button>
             <button

@@ -84,7 +84,6 @@ export const aboutMenu: (NavLink & { description: string })[] = [
   { label: "Teachers", href: "/teachers", description: "Meet our team" },
   { label: "Testimonials", href: "/testimonials", description: "What students say" },
   { label: "Journal", href: "/journal", description: "Articles, guides and glossary" },
-  { label: "Blog", href: "/blog", description: "Latest posts from Jayanti" },
   { label: "FAQ", href: "/faq", description: "Answers to common questions" },
 ];
 
@@ -141,8 +140,12 @@ export const mainNav: NavItem[] = [
     feature: plansMenuFeature,
   },
   { label: "About Us", href: "/about", children: aboutMenu },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
+
+/** Sign-in for the admin area. Only accounts listed as admins can get in. */
+export const loginLink: NavLink = { label: "Login", href: "/admin/login" };
 
 export const aboutNav: NavLink[] = [
   { label: "Our story", href: "/about" },

@@ -5,11 +5,11 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
-import { bookNowLink, mainNav } from "@/data/navigation";
+import { bookNowLink, loginLink, mainNav } from "@/data/navigation";
 import { site } from "@/data/site";
 import { EASE } from "@/lib/utils";
 import { whatsappLink } from "@/lib/whatsapp";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 
 interface MobileMenuProps {
   open: boolean;
@@ -145,6 +145,14 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             <Button href={whatsappLink()} variant="whatsapp">
               Chat on WhatsApp
             </Button>
+            <Link
+              href={loginLink.href}
+              prefetch={false}
+              onClick={onClose}
+              className={buttonClasses("secondary")}
+            >
+              {loginLink.label}
+            </Link>
           </div>
         </motion.div>
       )}
